@@ -107,3 +107,21 @@
   run scripts/agree.py; when 7698 finishes: items -> sheets -> 2 label agents -> refine -> pass2; then build
   labels/amateur_v11_train.json (v6_newids + convert.py of all 8) -> the runner starts v11_H/C retrains automatically;
   evaluate with scripts/tune.py (cfg: v3b vs scorer_dir ckpt/lovo_H / lovo_C) + tboot, fresh with labels/fresh_d.json.
+- DECISION: v12 item D (kwyoke dataset, no licence) skipped / instead of eval-only use / sam's own rule says licensed data only
+  (the coordinator's eval-only suggestion conflicts with it; sam can override).
+- 2026-11-28 ~09:30 UTC: labels/v11_new.json = 8 videos (1,752 rows; refine for 0623/7698 pending, their unrefined gap/missed
+  hits are unsure_hit = ignored). amateur_v11_train.json (v6_newids + 8) and amateur_v11_eval.json (v6 + 8) written -> runner
+  starts v11_H / v11_C. (A first write with only 6 videos existed for ~1 min; renamed before the runner picked it up: state
+  still pending.)
+- 2026-11-28 21:01 UTC: runner started v11_H_retrain and v11_C_retrain (labels/amateur_v11_train.json, 19 own videos + qa6).
+  fb_build done overnight: 112 FineBadminton clips (1,472 hits) in /Volumes/T7/RallyIQ_training/cache/finebadminton.
+  Zenodo 14677727 assets.zip complete (14.46 GB). HeartFlow: not downloaded (sam's command not run yet). No court clicks yet.
+- 0623 refine/pass-2 agent stopped (stuck on an ffmpeg permission prompt); 7698 refine not written (pass 2 done). Unrefined
+  gap/missed hits of both stay unsure_hit (ignored in scoring and training). 0623 pass 2 redone by a Read-only agent.
+- Second pass so far (7 videos, 201 rows): hit/no-hit 169/176 decided rows (96%), time within 0.15 s 99/101, side 101/101,
+  hitter 100/100, stroke 75/94 (sure-sure 43/45). Disagreements are mostly GAP rows (4 coarse panels): 4 of 7.
+## DECISIONS (cont.)
+- Unrefined gap/missed hits kept as unsure_hit / instead of guessing their time / ignored rows cannot bias training.
+- Stopped the agent waiting on a permission prompt and re-ran its check Read-only / instead of waiting for sam.
+- v12-D (kwyoke, no licence) skipped / sam's licensed-data rule.
+- Speed ideas (single decode, Core ML FP16 TrackNet): not changed in shared pipeline code this round; noted for pipeline owners.

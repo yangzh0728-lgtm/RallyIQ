@@ -1,0 +1,128 @@
+# n | label | t | side | hitter | stroke | sure | reason
+252 | hit | 377.00 | far | P1 | lift | sure | P1 lunging low at the net, shuttle at his racket at -0.2/0, rises high toward the near court at +0.2/+0.4
+253 | not_a_hit | 377.90 | - | - | - | unsure:hit | P1's lift descending onto P2; P2 looks up with racket raised but shuttle keeps falling past his body to the floor at +0.2/+0.4 (rally ends 378.2), no clear contact
+254 | not_a_hit | 381.84 | - | - | - | sure | between rallies: P2 bent over resting, P1 standing at the net post handling the shuttle
+255 | not_a_hit | 382.14 | - | - | - | sure | P1 sends the shuttle over casually while P2 is bent over resting (passing back between rallies)
+256 | not_a_hit | 383.49 | - | - | - | sure | passed shuttle falls steeply to the floor beside P2 who stands relaxed, no swing
+257 | gap_none | 385.43 | - | - | - | sure | P2 bends and scoops the shuttle off the floor with the racket, P1 walking; no play
+258 | not_a_hit | 385.98 | - | - | - | sure | P2 standing relaxed bouncing the shuttle on his racket between rallies
+259 | not_a_hit | 387.35 | - | - | - | sure | P2 standing with shuttle at his hand, P1 walking; no rally
+260 | hit | 393.47 | near | P2 | long_serve | sure | serve: shuttle at P2 racket low at 0, rises high toward the far court at +0.2/+0.4
+261 | gap_none | 394.27 | - | - | - | sure | serve high in flight to the far back court, nobody near it
+262 | hit | 395.10 | far | P1 | drop | unsure:stroke | P1 overhead at 0 with shuttle at racket, at +0.2/+0.4 it descends toward P2 mid court (drop or slow smash)
+263 | gap_hit | 395.90 | near | P2 | net_shot | unsure:stroke | at 395.78 shuttle at P2 racket at waist height, racket follows through at 396.12 and P1 lunges to the net at 396.47 -> short reply
+264 | hit | 396.82 | near | P2 | unknown | unsure:stroke | P2 lunges forward-right, shuttle at his racket at -0.2/0, racket raised after contact at +0.2; last shot of rally
+264 | missed_hit | 396.45 | far | P1 | unknown | unsure:hit | in gap #263 panel 396.47 P1 lunges to the net with racket out between P2's short reply and P2's lunge at #264; shuttle not visible
+265 | hit | 399.15 | near | P2 | long_serve | unsure:stroke | first hit of rally: P2 follow-through at 0 with shuttle just off his racket, rises high toward far back at +0.2/+0.4
+266 | hit | 400.18 | far | P1 | smash | sure | P1 overhead, shuttle at racket at 0, fast down toward P2 at +0.2/+0.4
+266 | missed_hit | 400.50 | near | P2 | unknown | unsure:hit | at +0.4 of #266 P2 has swung and the track leaves his racket area to the right (possibly framed out wide); unclear
+267 | gap_none | 404.12 | - | - | - | sure | between rallies: P2 walking/bending, scoops shuttle with racket at 405.04; no exchange
+268 | not_a_hit | 408.34 | - | - | - | sure | P2 standing relaxed, shuttle dropping beside him (handling between rallies)
+269 | not_a_hit | 409.45 | - | - | - | sure | P2 standing with shuttle at his side, P1 bending to pick up; no play
+270 | not_a_hit | 410.27 | - | - | - | sure | P1 picks shuttle off the floor and pushes it low toward P2 who stands hand on hip (passing back)
+271 | not_a_hit | 413.13 | - | - | - | sure | P2 relaxed, hand on hip, tossing shuttle to P1 before the serve
+272 | hit | 414.34 | far | P1 | short_serve | unsure:stroke | serve: shuttle at P1 racket at 0, rises toward the near court at +0.2/+0.4; reaches P2 at head height mid court (could be a flick)
+273 | hit | 415.26 | near | P2 | net_shot | unsure:stroke | shuttle descends to P2 racket at head height at 0, leaves back toward net at +0.2/+0.4; P1 then lunges at the net (#274)
+274 | hit | 416.20 | far | P1 | lift | sure | P1 lunging low at the net, shuttle at racket at 0, rises high to the near court at +0.2/+0.4
+275 | gap_none | 417.06 | - | - | - | sure | P1's lift high in flight toward P2, P2 preparing overhead; contact is #276
+276 | hit | 418.00 | near | P2 | drop | unsure:stroke | P2 jumps overhead, shuttle at racket around 0, at +0.2 it falls short toward the net; P1 plays it at the net (#277)
+277 | hit | 418.82 | far | P1 | net_shot | unsure:stroke | P1 low forehand at the net, shuttle at racket at 0, goes up just over the net toward P2 at +0.2/+0.4
+278 | hit | 419.78 | near | P2 | lift | sure | shuttle falls into P2 racket low at 0, rises high and deep at +0.2/+0.4
+279 | gap_none | 420.59 | - | - | - | sure | P2's lift high in flight to the far back, P1 waiting under it
+280 | hit | 421.40 | far | P1 | unknown | unsure:stroke | P1 overhead, shuttle at racket at 0, leaves toward P2 at +0.2/+0.4 (direction/speed unclear: smash or flat clear)
+281 | hit | 422.59 | far | P1 | drive | sure | shuttle arrives from P2 side at -0.2, at P1 racket low at 0, flat and fast to P2 at +0.2/+0.4
+281 | missed_hit | 422.05 | near | P2 | unknown | unsure:hit | at #281 -0.2 shuttle travels from P2's side toward P1, so P2 returned P1's #280 shot between 421.8 and 422.3; contact not visible
+282 | not_a_hit | 423.25 | - | - | - | sure | P1's drive passes along the net and drops to the floor in front of P2 who does not swing (rally end)
+283 | not_a_hit | 426.68 | - | - | - | sure | P2 relaxed bouncing shuttle on racket between rallies
+284 | not_a_hit | 427.03 | - | - | - | sure | P2 juggling shuttle on racket between rallies, P1 standing
+285 | not_a_hit | 430.21 | - | - | - | sure | P2 holding shuttle preparing to serve; serve contact is #286
+286 | hit | 430.55 | near | P2 | long_serve | sure | serve: shuttle at P2 racket low at 0, rises high to the far court at +0.2/+0.4
+287 | gap_none | 431.36 | - | - | - | sure | serve high in flight to far back, no contact
+288 | hit | 432.20 | far | P1 | smash | unsure:stroke | P1 overhead, shuttle at racket at 0, goes steeply down toward the net/mid at +0.2/+0.4; P2 does not react (rally end)
+289 | gap_none | 438.47 | - | - | - | sure | between rallies: P2 holding shuttle, both walking
+290 | hit | 445.85 | near | P2 | long_serve | sure | serve: shuttle at P2 racket low at 0, high toward far court at +0.2
+291 | hit | 447.42 | far | P1 | clear | sure | P1 overhead, shuttle at racket at 0, rises high and deep to the near court at +0.2/+0.4
+292 | hit | 448.55 | near | P2 | clear | sure | P2 overhead at 0 under descending shuttle, it rises high to the far back at +0.2/+0.4
+293 | hit | 450.00 | far | P1 | smash | sure | P1 overhead at 0, shuttle goes fast and down to P2 at +0.2/+0.4
+294 | hit | 450.45 | near | P2 | drive | unsure:stroke | smash arrives at P2 racket at 0, reverses flat-upward toward P1 at +0.2/+0.4
+295 | hit | 451.22 | far | P1 | unknown | unsure:stroke | shuttle at P1 racket at head height at 0, leaves toward P2 at +0.2/+0.4 and later reaches P2 low at the front (push/drop)
+296 | hit | 452.37 | near | P2 | lift | sure | P2 low, shuttle at racket near knee at 0, rises high to the far back at +0.2/+0.4
+297 | hit | 463.97 | far | P1 | long_serve | sure | serve: shuttle at P1 racket at 0, rises steeply high to the near court at +0.2/+0.4, P2 prepares overhead
+298 | not_a_hit | 467.57 | - | - | - | sure | P2 bent picking up / scooping shuttle with racket, P1 standing; no rally
+299 | not_a_hit | 468.41 | - | - | - | sure | P2 bouncing shuttle on his racket while walking between rallies
+300 | not_a_hit | 470.98 | - | - | - | sure | P2 bent scooping shuttle off the floor with the racket
+301 | not_a_hit | 471.56 | - | - | - | sure | P2 walking relaxed, tapping the shuttle up near his shoulder (handling between rallies)
+302 | not_a_hit | 471.88 | - | - | - | sure | P2 casually sends the shuttle over to P1 (passing back), P1 standing relaxed and catches it at #303
+303 | not_a_hit | 473.05 | - | - | - | sure | P1 catches the passed shuttle with his hand, no swing
+304 | not_a_hit | 473.45 | - | - | - | sure | P1 holding shuttle, P2 walking; detection near P2 is spurious
+305 | gap_none | 476.37 | - | - | - | sure | P1 preparing to serve, P2 waiting; serve is #306
+306 | hit | 477.00 | far | P1 | long_serve | unsure:stroke | serve: shuttle at P1 racket at 0, rises steeply toward near court at +0.2 (flick/high), P2 smashes it 0.7 s later
+307 | hit | 477.72 | near | P2 | smash | sure | P2 overhead at 0, shuttle fast to P1 by +0.4
+308 | unsure_hit | 478.10 | far | P1 | block | unsure:hit | smash reaches P1 at -0.2, track then goes left/down away from him at 0/+0.2; cannot tell if racket touched it; P2 stops playing after
+309 | not_a_hit | 478.97 | - | - | - | sure | after rally: P1 handling the shuttle near his head, P2 walking away
+310 | not_a_hit | 479.32 | - | - | - | sure | shuttle drops from P1 to the floor, both relaxed
+311 | not_a_hit | 491.22 | - | - | - | sure | both standing upright relaxed, P2 taps shuttle up to P1 (passing back), P1 catches at #312
+312 | not_a_hit | 492.15 | - | - | - | sure | P1 catches the passed shuttle, no swing
+313 | not_a_hit | 495.41 | - | - | - | sure | P1 and P2 standing together chatting at the net, shuttle in hand
+314 | not_a_hit | 495.91 | - | - | - | sure | P1 and P2 standing together, shuttle handled by hand
+315 | hit | 511.66 | far | P1 | short_serve | unsure:stroke | serve: shuttle at P1 racket at 0, travels toward near court at +0.2/+0.4, P2 takes it low at the front (#316)
+316 | hit | 512.56 | near | P2 | lift | sure | shuttle descends into P2 racket at waist at 0, rises high to far back at +0.2/+0.4
+317 | not_a_hit | 514.08 | - | - | - | sure | P2's lift still descending toward P1; contact comes at #318 (+0.28 s)
+318 | hit | 514.36 | far | P1 | lift | unsure:stroke | shuttle low at P1 at 0 (let it drop at the back), rises high toward near court at +0.2/+0.4 (underarm clear/lift)
+319 | hit | 515.63 | near | P2 | clear | sure | P2 overhead at 0 under falling shuttle, rises high and deep to far court at +0.2/+0.4
+320 | hit | 517.05 | far | P1 | lift | unsure:stroke | shuttle falls low to P1 at the back at 0, rises high toward near court at +0.2/+0.4 (underarm clear)
+321 | not_a_hit | 518.28 | - | - | - | sure | P1's shot high descending toward P2, P2 preparing; contact is #322
+322 | hit | 518.70 | near | P2 | clear | sure | P2 overhead at 0 with shuttle at racket, goes high toward far back at +0.2/+0.4
+323 | hit | 519.87 | far | P1 | clear | sure | P1 overhead at 0, shuttle rises high toward the near court at +0.2/+0.4
+324 | not_a_hit | 520.17 | - | - | - | sure | P1's clear high in flight, P2 moving back; no contact
+325 | hit | 521.68 | near | P2 | drop | unsure:stroke | P2 overhead at back right at 0, shuttle goes toward P1 descending at +0.2/+0.4, P1 takes it low (#326)
+326 | hit | 522.36 | far | P1 | lift | sure | shuttle at P1 racket at waist at 0, rises high to near court at +0.2/+0.4
+327 | gap_none | 524.26 | - | - | - | sure | P1's lift falls to the floor beside P2 at 523.8 without a swing, P2 picks it up at 525.4
+328 | not_a_hit | 526.16 | - | - | - | sure | P2 juggling shuttle on racket between rallies
+329 | gap_none | 528.24 | - | - | - | sure | between rallies, shuttle being passed/handled, nobody in play
+330 | not_a_hit | 530.32 | - | - | - | sure | P1 picking up shuttle near the net post
+331 | not_a_hit | 531.40 | - | - | - | sure | P1 handling/juggling shuttle, P2 standing relaxed
+332 | not_a_hit | 532.72 | - | - | - | sure | P2 picking up / scooping shuttle low, relaxed
+333 | gap_none | 534.05 | - | - | - | sure | both standing relaxed between rallies
+334 | not_a_hit | 535.39 | - | - | - | sure | P2 holding shuttle; detection on the right is another court
+335 | hit | 536.07 | far | P1 | long_serve | sure | serve: shuttle at P1 racket at 0, rises high toward near court at +0.2/+0.4, P2 smashes next
+336 | hit | 537.10 | near | P2 | smash | sure | P2 jump overhead at 0, shuttle fast to P1 at +0.2/+0.4
+337 | hit | 537.46 | far | P1 | block | sure | smash arrives at P1 racket at 0, comes back softly over the net toward P2 at +0.2/+0.4
+338 | hit | 538.39 | near | P2 | lift | sure | shuttle falls into P2 racket low at 0, rises high at +0.2/+0.4
+339 | hit | 539.85 | far | P1 | smash | unsure:stroke | P1 overhead under shuttle at -0.2/0, at +0.2 shuttle crosses near net top toward P2 and keeps going deep at +0.4
+340 | not_a_hit | 540.18 | - | - | - | sure | P1's shot flies past P2 (upright, racket down) and down to the floor on the right; no swing
+341 | not_a_hit | 542.95 | - | - | - | sure | P2 bent low picking the shuttle off the floor, P1 standing relaxed; no rally
+342 | not_a_hit | 543.38 | - | - | - | sure | P2 bent picking up shuttle; track at top right is another court
+343 | not_a_hit | 544.25 | - | - | - | sure | P2 standing tossing shuttle, P1 relaxed
+344 | not_a_hit | 544.68 | - | - | - | sure | P2 relaxed handling shuttle; detections at right are another court
+345 | hit | 550.41 | near | P2 | long_serve | sure | serve: shuttle at P2 racket low at 0, rises high to far court at +0.2/+0.4
+346 | gap_none | 551.21 | - | - | - | sure | serve high in flight to far back
+347 | hit | 552.01 | far | P1 | smash | unsure:stroke | P1 overhead, shuttle at racket at 0, goes steeply down toward the net at +0.2/+0.4
+348 | gap_none | 556.90 | - | - | - | sure | between rallies: P1 and P2 at the net, P2 picks up and handles shuttle
+349 | not_a_hit | 557.55 | - | - | - | sure | P2 walking, tossing shuttle by hand/racket between rallies
+350 | not_a_hit | 559.77 | - | - | - | sure | P2 holding shuttle ready to serve; serve is #351
+351 | hit | 560.43 | near | P2 | long_serve | sure | serve: shuttle at P2 racket low at 0, high to far court at +0.2/+0.4
+352 | gap_none | 561.26 | - | - | - | sure | serve high in flight to far back
+353 | hit | 562.10 | far | P1 | smash | unsure:stroke | P1 overhead at 0 with shuttle at racket, descends toward P2 mid court at +0.2/+0.4; lands without P2 reaching it (gap #354)
+354 | gap_none | 563.75 | - | - | - | sure | P1's shot drops to the floor at mid court left of P2 without a swing, P2 picks it up at 564.75
+355 | not_a_hit | 565.41 | - | - | - | sure | P2 juggling shuttle on racket between rallies
+356 | hit | 568.13 | near | P2 | long_serve | sure | serve: shuttle at P2 racket low at 0, high toward far court at +0.2/+0.4
+357 | gap_none | 568.93 | - | - | - | sure | serve high in flight to far back
+358 | hit | 569.80 | far | P1 | clear | unsure:stroke | P1 overhead at 0, at +0.4 shuttle high in the air rising toward the near court (not a smash)
+359 | not_a_hit | 570.01 | - | - | - | sure | same flight as P1's clear (#358), shuttle high mid-air, P2 far from it
+360 | hit | 570.85 | near | P2 | clear | sure | P2 overhead at 0, shuttle goes high to the far back at +0.2/+0.4
+361 | gap_none | 571.66 | - | - | - | sure | clear high in flight to far back
+362 | hit | 572.47 | far | P1 | smash | sure | P1 overhead at 0, shuttle fast and downward to P2 at +0.2/+0.4
+363 | hit | 572.87 | near | P2 | drive | unsure:stroke | smash arrives at P2 racket at shoulder at 0, reverses back upward toward P1 at +0.2/+0.4
+364 | hit | 573.60 | far | P1 | drop | sure | P1 contacts at head height at 0, shuttle slow toward the net at +0.2/+0.4, P2 lunges to the front (#365)
+365 | hit | 574.53 | near | P2 | lift | sure | P2 lunging low, shuttle at racket at 0, rises high at +0.2/+0.4
+366 | hit | 575.95 | far | P1 | smash | sure | P1 overhead at 0, shuttle fast down to P2 by +0.4
+367 | not_a_hit | 576.90 | - | - | - | sure | smash falls past P2's body to the floor at his feet, no swing (rally end)
+368 | gap_none | 588.12 | - | - | - | sure | P2 sitting on the floor (fallen), P1 beside him; shuttles are on other courts
+369 | not_a_hit | 588.90 | - | - | - | sure | P2 on the floor, P1 helping; detection is a shuttle on a neighbouring court
+370 | not_a_hit | 589.27 | - | - | - | sure | P2 on the floor, P1 bending over him; detection on a neighbouring court
+371 | gap_none | 591.16 | - | - | - | sure | play stopped (P2 sitting), shuttle on a neighbouring court
+372 | not_a_hit | 591.82 | - | - | - | sure | play stopped, someone walking; shuttle on a neighbouring court
+373 | not_a_hit | 596.54 | - | - | - | sure | play stopped, players huddled; detection is a neighbouring court
+374 | gap_none | 597.72 | - | - | - | sure | play stopped, players huddled; shuttles on neighbouring courts
+375 | not_a_hit | 598.90 | - | - | - | sure | play stopped, players huddled; detection is a neighbouring court

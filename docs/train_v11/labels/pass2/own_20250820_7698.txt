@@ -1,0 +1,39 @@
+# n | label | t | side | hitter | stroke | sure | reason
+22 | not_a_hit | 62.92 | - | - | - | sure | rally over: shuttle drops beside P2 who is walking away with racket down, no swing; caught/landed at his left side
+23 | not_a_hit | 65.13 | - | - | - | sure | between rallies: P2 bends and scoops the shuttle off the floor with the racket, then catches it in his hand
+40 | hit | 86.42 | far | P1 | long_serve | sure | P1 drops shuttle from waist, underhand swing; streak rises steeply toward near court right after 86.42, P2 looks up
+51 | not_a_hit | 100.87 | - | - | - | sure | between rallies: P1 has just picked the shuttle up (bent down at ~100.0) and carries/balances it on the racket face; P2 relaxed
+53 | not_a_hit | 101.54 | - | - | - | sure | between rallies: P1 gently taps the shuttle up/over to hand it back to P2; nobody in ready position
+57 | not_a_hit | 103.32 | - | - | - | sure | P2 receives the handed-back shuttle at his waist; no rally
+60 | hit | 106.27 | far | P1 | drop | unsure:stroke | overhead contact at racket tip ~106.27, shuttle then drifts slowly down toward near forecourt and P2 lunges forward
+65 | hit | 113.49 | near | P2 | short_serve | sure | shuttle dropped from left hand, racket meets it at ~113.49, it moves low over the net to P1
+70 | gap_hit | 124.92 | near | P2 | unknown | unsure:stroke | shuttle high in flight from P1's shot at ~123.2 through the gap; P2 overhead contact only at ~124.92, at the very end of the gap (may be the candidate bounding it)
+89 | gap_hit | 146.75 | far | P1 | long_serve | sure | P1 holds shuttle at chest, underhand swing, streak rises at 146.78; shuttle high in later panels and comes down to P2
+96 | hit | 153.93 | near | P2 | lift | sure | P2 lunges, low forehand at shuttle falling at his right; shuttle rises high toward far court at +0.2/+0.4
+100 | not_a_hit | 157.10 | - | - | - | sure | between rallies: P2 walking/waving, P1 idle; detected shuttle belongs to the neighbouring court
+107 | hit | 164.48 | near | P2 | smash | sure | overhead contact at ~164.48, shuttle goes steeply down to P1 within 0.4 s
+120 | hit | 185.52 | far | P1 | drive | unsure:stroke | shuttle arrives at P1's racket at head height, leaves flat toward P2 at net-tape height from ~185.55
+163 | hit | 242.10 | near | P2 | smash | unsure:stroke | overhead by P2, shuttle travels fast and descending to P1 by +0.4, P2 racket in follow-through low
+178 | hit | 263.45 | near | P2 | smash | sure | shuttle at P2's raised racket at 0, then fast descending path to P1 at +0.2/+0.4
+179 | hit | 263.96 | far | P1 | lift | sure | P1 low racket meets the smash (shuttle lowest ~263.96), then shuttle rises toward near court at +0.2/+0.4
+186 | not_a_hit | 271.41 | - | - | - | sure | detection is a shuttle on the neighbouring court; P2 walking/picking up, no swing
+190 | hit | 287.65 | near | P2 | lift | sure | shuttle comes down to P2 near the net, after contact rises high toward far back court
+192 | hit | 289.63 | near | P2 | lift | unsure:stroke | flat shot from P1 reaches P2's racket at waist on his right; then shuttle rises high (+0.2/+0.4)
+195 | not_a_hit | 294.65 | - | - | - | sure | detection is a shuttle on the neighbouring court (player at right); our players not hitting
+209 | not_a_hit | 308.50 | - | - | - | sure | rally over: P2 walks toward net bouncing the shuttle on his racket
+214 | hit | 315.08 | far | P1 | lift | sure | P1 lunges at the net, shuttle falling at his racket at 0, rises high at +0.2/+0.4
+216 | hit | 316.33 | far | P1 | unknown | unsure:stroke | P1 swings at push arriving on his left; at ~316.33 shuttle reverses and pops up slightly at the racket (mis-hit), then falls at his feet
+217 | not_a_hit | 316.63 | - | - | - | sure | shuttle falling to the floor beside P1 after his mis-hit at ~316.33
+246 | hit | 370.78 | far | P1 | lift | sure | P1 lunges forward near net, shuttle falling at racket, then rises toward near court
+252 | hit | 377.03 | far | P1 | lift | sure | P1 lunging, shuttle at racket at 0 then rises high at +0.2/+0.4
+253 | hit | 377.92 | near | P2 | smash | unsure:stroke | P2 jumps and swings overhead at the descending shuttle ~377.92; shuttle then travels toward P1 who lunges; straight-down trail at +0.2 looks like a false detection
+292 | hit | 448.58 | near | P2 | clear | sure | overhead by P2 at shuttle descending above him; shuttle goes high toward far court
+294 | hit | 450.48 | near | P2 | drive | unsure:stroke | shuttle from P1 reaches P2's racket at shoulder on his right, leaves back flat-high toward P1
+307 | hit | 477.88 | near | P2 | smash | sure | P2 jump overhead swing ~477.88, shuttle descends fast to P1 by +0.4
+311 | not_a_hit | 491.22 | - | - | - | sure | between rallies: P2 walking, tosses the shuttle up; P1 standing relaxed
+323 | hit | 519.92 | far | P1 | clear | sure | P1 overhead under descending shuttle, shuttle then rises high toward near back court
+336 | hit | 537.12 | near | P2 | smash | sure | P2 jumps, shuttle at racket at 0, fast descending path to P1 at +0.2/+0.4
+340 | not_a_hit | 540.18 | - | - | - | sure | shuttle passes above P2's right shoulder on an unchanged path and continues out; P2 leaves it
+353 | hit | 562.12 | far | P1 | drop | unsure:stroke | overhead contact ~562.12, shuttle then floats slowly down toward the near forecourt
+363 | hit | 572.90 | near | P2 | lift | unsure:stroke | P2 lunges, shuttle at racket at right side, then rises up-left above P1's head
+370 | not_a_hit | 589.27 | - | - | - | sure | rally over, a player sitting on the floor; detection is a neighbouring-court shuttle

@@ -61,3 +61,36 @@ Only if the H/S results point to it, and pre-registered here before running.
   broadcast TCN). S (stroke residual) is handed to the strokes thread unrun; its labels are published in
   /Volumes/T7/RallyIQ_training/DATA_INDEX.md. H and C (hit scorer) proceed as pre-registered.
 - FineBadminton (pre-registration to follow before any FineBadminton result) will target the hit models only.
+
+## F: FineBadminton-20K as extra hit-detection training data (pre-registered 2026-11-28 ~09:10 UTC, before any F result)
+- Data: /Volumes/T7/datasets/FineBadminton (annotations Apache-2.0 per dataset card; BWF broadcast video, research use).
+  Leakage guard: every FB match whose player pair (surname sets) equals a ShuttleSet match's pair (any of the 44 matches,
+  train or test) is dropped; FB is never used as a test set.
+- Sample (compute-bounded, seed 11): from each eligible match up to 2 windows of whole rallies, <= 40 s each, starting at
+  the rally 1/3 and 2/3 into the annotations. Hit time = annotation segment start_frame (verified on the data: median offset
+  to the pipeline's shuttle direction changes; if |median| >= 2 frames all labels shift by the median, decided on FB only).
+  Side: hitter bottom = near, top = far.
+- Pipeline: same code and settings as the ShuttleSet train clips (auto calibration, players stride 2), artifacts and labels
+  under /Volumes/T7/RallyIQ_training/cache/finebadminton/.
+- F1 (broadcast TCN): R3 protocol unchanged (grouped 5-fold by ShuttleSet match, inner threshold choice, production path
+  decode), arm F adds all FB clips to every fold's training set. Ship for the broadcast profile if the production-path
+  per-match CI of F - R3 is > 0.
+- F2 (own scorer): like C, FB clips added to the ShuttleSet train set of the v3b recipe (own labels as H). Own LOVO, same gates
+  and ship rule as H/C; if several pass, the highest pooled own F1 (stated as a post-hoc choice among pre-registered arms).
+
+## v12 pre-registration (2026-11-28 ~09:25 UTC, before any A-C result; research input PR #92)
+Common: base = the v3b-recipe arm that wins (or the shipped v3b recipe if none of H/C wins), same v11 own labels and candidate
+caches; evaluation as H (own nested LOVO over all labelled own videos + per-video bootstrap 5,000, fresh, qa6 untouched,
+ShuttleSet test clips); ship only if CI > 0 and no gate drops. One variant per idea unless listed; no tuning on test.
+- A (camera-independent direction): add to the scorer features dir_in/out expressed (i) relative to the hitter->net
+  direction in the image and (ii) in court-plane coordinates via the calibration homography (court_xy filled where H exists).
+  Arms A-rel (relative only replacing image dirs), A-both (image + relative + court). Ship at most one (the higher pooled own
+  F1 among those that pass).
+- B (swing evidence): scorer features wrist speed + p_swing of the nearest player on each side within +-150 ms (pose_hits
+  swing curve) with a missing flag (B1). B2 = B1 + post-merge: at most one hit per swing segment where pose exists.
+- C (post-processing): per-rally candidate probability series smoothed with a Gaussian (sigma 3 frames at 30 fps-equivalent;
+  2 and 4 as a nested inner choice on the training videos of each fold), peaks kept before the existing resolve_sequence.
+  Own implementation (idea credit lRomul in EXTERNAL.md; no code copied).
+- D (kwyoke/Badminton-hit-detection): NOT used: no licence, and sam's standing rule (2026-11-28 08:03) is licensed data only;
+  recorded in DECISIONS.
+- E (RGB spotting model): planned only after A-C report.
