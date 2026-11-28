@@ -123,7 +123,9 @@ def _run_stages(store: Store, job: Job, ctx: StageContext, cancel: threading.Eve
         try:
             manual = store.load_artifact(job.video_id, MANUAL_CALIBRATION, CourtCalibration)
             if name == "calibration" and manual is not None:
-                result = manual
+                from ..perception.calibration.stage import apply_manual
+
+                result = apply_manual(manual, ctx.video_path) if ctx.video_path else manual
             else:
                 result = load_stage(name)(ctx)
             store.save_artifact(job.video_id, name, result)
