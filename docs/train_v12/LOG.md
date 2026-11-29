@@ -152,3 +152,5 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
   own profile 450; tests/events/test_one_swing.py, tests/pipeline/test_profiles.py.
 - DECISION: B2 in the own profile only / instead of the default / the gain was measured on own footage; broadcast keeps the
   seq model path untouched.
+- B2 fix (coordinator review of b05a0e1): swing_merge renumbered kept hits from 0; the pipeline numbers hits from 1
+  (_to_hit, dead_ball, pose_hits, seqhits). Now enumerate(start=1); test expectations 1-based. F1 unaffected (ids only).

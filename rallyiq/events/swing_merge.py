@@ -50,7 +50,7 @@ def merge_same_swing(rallies: list[RallySegment], poses: Sequence[PoseFrame], on
             kept.append(h)
             sides.append(sd)
         if len(kept) != len(r.hits):
-            for k, h in enumerate(kept):
+            for k, h in enumerate(kept, start=1):  # 1-based like _to_hit / dead_ball / seqhits
                 h.index_in_rally = k
                 h.hit_id = f"{r.rally_id}_S{k:02d}"
         r.hits = kept
