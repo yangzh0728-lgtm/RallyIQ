@@ -145,3 +145,28 @@ ShuttleSet test clips); ship only if CI > 0 and no gate drops. One variant per i
   Scored once per round, no error analysis on test; reported per session with a session-level bootstrap.
 - Gates from now on: dev nested LOVO CI > 0 (dev = the 25 minus the 0820 hall, i.e. 21 videos) + the locked test reported
   (not tuned on). The fresh "not lower" gate is retired; fresh is reported as dev with window 1 of 0009 dropped.
+
+## Z under the split (2026-11-29 ~22:15 UTC, before any Z result)
+- Z label check: estimate_offset on 60 AICUP clips: median candidate-label gap 0.0 frames -> no shift.
+- Z2 trains on DEV labels only (labels/own_dev_train.json) + ShuttleSet + 300 AICUP clips; compared with the shipped v3b on the
+  21 dev videos with the dev-only rule (nested LOVO, per-video CI > 0) and per session; the locked test is not scored for it.
+- Z1 as pre-registered (ShuttleSet grouped 5-fold by match; repeated matches counted in the bootstrap).
+
+## v13 pre-registration (2026-11-29 ~22:15 UTC; DEV only; before any v13 result)
+Protocol for every item: DEV videos only (evaluation/own_split.json); any parameter chosen by nested leave-one-SESSION-out
+(each held-out session's videos scored with the value best on the other sessions); per-session table + session-level
+bootstrap (5,000) of the pooled dev F1 difference vs the current own pipeline (v3b, own profile). Ship only if CI > 0;
+the locked test is scored once at the end of the round for whatever ships.
+- F (rally split at serve anchors): split a detected rally at a gap > T_gap without a predicted hit when, inside the gap,
+  one player stands still (foot speed < 0.3 m/s) inside a service box and the opponent inside the diagonal box for >= 0.4 s
+  (RTMO foot_court points); the hit after the gap is then the first hit of a new rally (serve). T_gap chosen in {2.5, 3.25, 4.0} s
+  (nested). Measured on hit F1 and on rally boundaries (rally count error vs labelled rallies where windows allow).
+- B3 (pose-only timing): weighted joint speed s(t) = 0.5 wrist + 0.3 elbow + 0.2 shoulder (body heights/s, max over the
+  candidate's side players); new scorer-free rule: move each predicted hit's time to the s(t) peak within +-w ms when the
+  peak is >= q x the rally median (w in {80, 120} ms, q in {2, 3}, nested). Compared with the same rule on pose_hits.swing_curve.
+- I (rally-length prior): flag rallies whose predicted hit count is < 0.5 x duration_s; in them admit the best candidate
+  in each gap > 2 s with scorer prob >= p_low (p_low in {0.15, 0.2}, nested).
+- G (audio): skipped unless it differs from train_v8 J/J2 (which already used SuperFlux onsets > 2 kHz with the measured
+  +86 ms median offset): planned difference = per-video offset estimated from high-confidence hits + onset-match features in a
+  post-rule (no retrain). Pre-registered as G-post: drop a predicted hit with scorer prob < 0.5 when no onset lies within
+  +-60 ms of (t + video offset), only for videos with audio; no parameters.

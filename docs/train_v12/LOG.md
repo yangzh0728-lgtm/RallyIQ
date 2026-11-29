@@ -184,3 +184,14 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
 ## DECISIONS (cont.)
 - B2 off in the own profile / instead of keeping it / under the dev-only split its CI lower bound is 0.0000, not > 0.
 - Test labels for the hard-view videos will be a dense pass incl. serves + independent second pass, hashed before scoring.
+
+## v13 (dev only)
+- G-post (audio, pre-registered, scripts/g_post.py): 17 dev videos with audio, 6 sessions: 0.8604 -> 0.8029, session-level
+  CI [-0.078, -0.041]; every session lower. The estimated per-video offsets came out 0 ms (the onset grid and the hit times
+  agree to a frame), so the loss is the rule itself: many true low-confidence hits have no onset >= 4 within +-60 ms (quiet
+  contacts: net shots, blocks, far player). Not shipped; G closed for this thread (v8 J/J2 + this).
+- Z: 300 AICUP clips built (cache/aicup, 1 label check: median candidate-label gap 0 frames). Z2 (dev-only own labels) and
+  Z1 (after runs/G) queued in the runner.
+- I (rally-length prior, pre-registered, scripts/i_rule.py): 21 dev videos, 6 sessions, p_low nested by session (0.2 chosen
+  everywhere): 0.8490 -> 0.8418, session CI [-0.011, -0.002]; 5 of 6 sessions lower. Admitted low-probability candidates
+  in sparse rallies are mostly not hits (sparse rallies are sparse because of pickups/feeds, not missed hits). Not shipped.
