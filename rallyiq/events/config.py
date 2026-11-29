@@ -127,6 +127,9 @@ class EventsConfig:
     # 0302 / 0310 (other gyms): the 5 rallies it dropped were all checked by eye as false. Own-footage batches
     # set 2500 in their events settings; the code default stays off (broadcast footage is untested).
     min_no_hit_rally_ms: float = 0.0
+    # train_v12 B2: two consecutive same-side hits closer than this are one swing (keep the more confident); 0 = off.
+    # The own profile sets 450 (own footage +0.002 F1, CI [+0.0004, +0.0046]; swing_merge.py).
+    one_swing_ms: float = 0.0
 
     # --- decisions ---
     min_candidate_conf: float = 0.3  # below this a candidate is not reported at all

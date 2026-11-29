@@ -3,7 +3,8 @@
 ``own``: sam's own (amateur, fixed phone/DJI camera) footage. Turns on the own-footage stroke residual
 (``strokes.residual = "auto"``, train_v4): leave-one-video-out on 138 trusted own stroke labels 65.9% -> 76.1%
 (train_v8, CI over videos [+5, +16] points) and 44% -> 56% on 78 held-out fresh hits, but it costs 5-8 points on broadcast
-ShuttleSet clips, so it is never on by default.
+ShuttleSet clips, so it is never on by default. It also merges two same-side hits closer than one swing
+(``events.one_swing_ms = 450``, train_v12 B2): own footage hit F1 0.8786 -> 0.8808 (25 videos, CI [+0.0004, +0.0046]).
 
 ``broadcast``: TV broadcast footage. Uses the rally sequence hit model (``events.hit_model = "seq"``, train_v10): grouped
 5-fold by match over 43 ShuttleSet matches, production code path, hit F1 0.787 -> 0.811 (per-match CI [+0.012, +0.037]).
@@ -23,7 +24,7 @@ from typing import Any
 
 PROFILES: dict[str, dict[str, Any]] = {
     "broadcast": {"events": {"hit_model": "seq"}},
-    "own": {"strokes": {"residual": "auto"}},
+    "own": {"strokes": {"residual": "auto"}, "events": {"one_swing_ms": 450.0}},
 }
 
 
