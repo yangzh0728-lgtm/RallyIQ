@@ -1,8 +1,9 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { GROUP_LABEL, GROUP_ORDER, groupOf, HEAD_PLAYER, MoreButton, PlayerCompare, RallyTable, ScoreFlow, type GroupId } from "../components/MatchFlow";
 import { MemoryCommit } from "../components/MemoryCommit";
-import { Empty, Icon, Page, PageHeader, SideBadge, VideoTabs } from "../components/ui";
+import { ErrorState, Icon, Loading, Page, PageHeader, SideBadge, VideoTabs } from "../components/ui";
 import { api } from "../lib/api";
+import { briefError, explainError } from "../lib/errors";
 import { download } from "../lib/export";
 import { compareRows } from "../lib/flow";
 import { colorOf, labelOf } from "../lib/players";
@@ -190,6 +191,7 @@ export function Report({ videoId }: { videoId: string }) {
   const [teamTab, setTeamTab] = useState<DataTab>("overview");
 
   const load = useCallback(() => {
+    setError(null);
     Promise.all([api.getVideo(videoId), api.getReport(videoId)]).then(
       ([v, r]) => {
         setVideo(v);
@@ -271,7 +273,7 @@ export function Report({ videoId }: { videoId: string }) {
       const coach = await api.generateCoach(videoId);
       setReport((r) => (r ? { ...r, coach, coach_stale: coach.stats_fingerprint !== r.stats.fingerprint } : r));
     } catch (e) {
-      setCoachError((e as Error).message);
+      setCoachError(briefError((e as Error).message));
     } finally {
       setGenerating(false);
     }
@@ -344,11 +346,18 @@ export function Report({ videoId }: { videoId: string }) {
     return (
       <Page header={header}>
         <section className="card">
-          <Empty icon="alert" title="无法生成报告">
-            {error}
-            <br />
-            需要先完成分析（回合与击球事件）。<a href={`#/videos/${encodeURIComponent(videoId)}`}>回到工作台</a>
-          </Empty>
+          <ErrorState message={error} what="报告" onRetry={load}>
+            {/* An unfinished analysis is followed in the workbench; a missing video has no workbench to go to. */}
+            {explainError(error).kind === "notfound" ? (
+              <a className="btn" href="#/">
+                返回比赛库
+              </a>
+            ) : (
+              <a className="btn" href={`#/videos/${encodeURIComponent(videoId)}`}>
+                去工作台看分析进度
+              </a>
+            )}
+          </ErrorState>
         </section>
       </Page>
     );
@@ -357,9 +366,7 @@ export function Report({ videoId }: { videoId: string }) {
     return (
       <Page header={header}>
         <section className="card">
-          <Empty icon="report" title="正在加载报告…">
-            正在汇总回合、击球和球员数据。
-          </Empty>
+          <Loading>正在汇总回合、击球和球员数据…</Loading>
         </section>
       </Page>
     );

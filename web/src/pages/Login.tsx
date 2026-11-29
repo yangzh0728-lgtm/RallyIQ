@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BrandMark, CourtGlyph, Icon, type IconName } from "../components/ui";
 import { api, type PublicConfig, type User } from "../lib/api";
+import { briefError } from "../lib/errors";
 
 /** What the product does, shown on the brand side of the sign-in screen. */
 const POINTS: { icon: IconName; title: string; text: string }[] = [
@@ -26,7 +27,7 @@ export function Login({ config, onDone }: { config: PublicConfig; onDone: (u: Us
       const u = mode === "login" ? await api.login(email, password) : await api.signup(email, password, invite);
       onDone(u);
     } catch (err) {
-      setError((err as Error).message.replace(/^\d+\s*/, ""));
+      setError(briefError((err as Error).message).replace(/^\d+\s*/, ""));
     } finally {
       setBusy(false);
     }

@@ -43,6 +43,8 @@ npm run dev          # http://localhost:5173 ，/api 代理到 :8000（RALLYIQ_A
 
 不启动后端也能看界面：打开 `http://localhost:5173/?mock`（或 `VITE_USE_MOCK=1 npm run dev`），使用前端生成的合成数据，修正存在浏览器 localStorage。
 
+后端没启动或中途断开时，页面会说明原因并给出下一步（重试、返回比赛库、进入演示模式）；比赛库每 5 秒自动重连一次，连上后列表自己出现。错误文案的归类在 `src/lib/errors.ts`。
+
 ```bash
 npm test             # vitest：纠错逻辑与后端 contracts/examples 一致性、单应性、热力图、CSV
 npm run build        # 类型检查 + 生产构建到 web/dist

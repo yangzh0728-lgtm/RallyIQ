@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { CourtGlyph, Empty, Icon, Page, PageHeader, StatTile, type IconName } from "../components/ui";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CourtGlyph, Empty, ErrorState, Icon, Loading, Page, PageHeader, StatTile, type IconName } from "../components/ui";
 import { api } from "../lib/api";
 import { formatMs } from "../lib/corrections";
 import { colorOf } from "../lib/players";
@@ -85,7 +85,7 @@ export function Profile({ person }: { person: string | null }) {
   const [opp, setOpp] = useState<OpponentReport | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
     api.listPeople().then(setPeople, () => setPeople([]));
     setProfile(null);
     setOpp(null);
@@ -93,6 +93,7 @@ export function Profile({ person }: { person: string | null }) {
     api.getProfile(person).then(setProfile, (e: Error) => setError(e.message));
     if (person) api.getOpponent(person).then(setOpp, () => setOpp(null));
   }, [person]);
+  useEffect(load, [load]);
 
   // With many people the switcher scrolls sideways: keep the current one in view.
   const tabsRef = useRef<HTMLElement>(null);
@@ -118,22 +119,20 @@ export function Profile({ person }: { person: string | null }) {
   );
 
   return (
-    <Page className="wide profile" header={<PageHeader crumbs={[{ label: "比赛库", href: "#/" }]} title={person ? `${person} 的档案` : "我的档案"} actions={switcher || undefined} />}>
+    <Page className="profile" header={<PageHeader crumbs={[{ label: "比赛库", href: "#/" }]} title={person ? `${person} 的档案` : "我的档案"} actions={switcher || undefined} />}>
       {error ? (
         <section className="card">
-          <Empty icon="user" title="档案加载失败">
-            {error}
+          <ErrorState message={error} what="档案" onRetry={load}>
             {person && (
-              <>
-                {" "}
-                <a href="#/profile">回到我的档案</a>
-              </>
+              <a className="btn" href="#/profile">
+                回到我的档案
+              </a>
             )}
-          </Empty>
+          </ErrorState>
         </section>
       ) : !profile ? (
         <section className="card">
-          <p className="muted">加载中…</p>
+          <Loading>正在加载档案…</Loading>
         </section>
       ) : profile.videos.length === 0 ? (
         <section className="card">

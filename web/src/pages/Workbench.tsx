@@ -6,10 +6,11 @@ import { MiniMap } from "../components/MiniMap";
 import { QualityPanel } from "../components/QualityPanel";
 import { StrokePanel } from "../components/StrokePanel";
 import { Timeline } from "../components/Timeline";
-import { Empty, Icon, Page, PageHeader, VideoTabs, type Crumb } from "../components/ui";
+import { ErrorState, Icon, Loading as Spinner, Page, PageHeader, VideoTabs, type Crumb } from "../components/ui";
 import { VideoStage } from "../components/VideoStage";
 import { api, type MatchFormatSetting } from "../lib/api";
 import { PlaybackClock } from "../lib/clock";
+import { briefError } from "../lib/errors";
 import { rallyAt } from "../lib/corrections";
 import { CORNER_NAMES } from "../lib/court";
 import { download, exportCsv, exportJson } from "../lib/export";
@@ -23,7 +24,8 @@ export function Workbench({ videoId, startMs = null }: { videoId: string; startM
   const [video, setVideo] = useState<Video | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [jobId, setJobId] = useState<string | null>(null);
-  useEffect(() => {
+  const load = useCallback(() => {
+    setLoadError(null);
     api.getVideo(videoId).then(
       (v) => {
         setVideo(v);
@@ -32,20 +34,21 @@ export function Workbench({ videoId, startMs = null }: { videoId: string; startM
       (e: Error) => setLoadError(e.message),
     );
   }, [videoId]);
+  useEffect(load, [load]);
   const { value: job, error: jobError } = useJob(jobId);
   const [startError, setStartError] = useState<string | null>(null);
   const start = () => {
     setStartError(null);
     api.startAnalysis(videoId).then(
       (j) => setJobId(j.job_id),
-      (e: Error) => setStartError(e.message),
+      (e: Error) => setStartError(briefError(e.message)),
     );
   };
 
   if (loadError)
     return (
       <Shell video={null}>
-        <Failed title="无法加载视频">{loadError}</Failed>
+        <Failed message={loadError} what="视频" onRetry={load} />
       </Shell>
     );
   if (!video)
@@ -75,7 +78,7 @@ export function Workbench({ videoId, startMs = null }: { videoId: string; startM
     );
   if (!job)
     return (
-      <Shell video={video}>{jobError ? <Failed title="任务状态获取失败">{jobError}</Failed> : <Loading>获取任务状态…</Loading>}</Shell>
+      <Shell video={video}>{jobError ? <Failed message={jobError} what="分析任务" autoRetry /> : <Loading>获取任务状态…</Loading>}</Shell>
     );
   if (job.state !== "succeeded")
     return (
@@ -105,18 +108,20 @@ function Shell({ video, children }: { video: Video | null; children: ReactNode }
 
 function Loading({ children }: { children: ReactNode }) {
   return (
-    <section className="card wb-loading" role="status">
-      {children}
+    <section className="card">
+      <Spinner>{children}</Spinner>
     </section>
   );
 }
 
-function Failed({ title, children }: { title: string; children: ReactNode }) {
+function Failed({ message, what, onRetry, autoRetry }: { message: string; what: string; onRetry?: () => void; autoRetry?: boolean }) {
   return (
-    <section className="card" role="alert">
-      <Empty icon="alert" title={title}>
-        {children}
-      </Empty>
+    <section className="card">
+      <ErrorState message={message} what={what} onRetry={onRetry} autoRetry={autoRetry}>
+        <a className="btn" href="#/">
+          返回比赛库
+        </a>
+      </ErrorState>
     </section>
   );
 }
@@ -142,7 +147,8 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
   const [selRally, setSelRally] = useState<string | null>(null);
   const [selShot, setSelShot] = useState<string | null>(null);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(null);
     Promise.all([api.getOverlay(video.video_id), api.getEvents(video.video_id), api.listCorrections(video.video_id)]).then(
       ([o, e, c]) => {
         setOverlay(o);
@@ -152,6 +158,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
       (e: Error) => setError(e.message),
     );
   }, [video.video_id]);
+  useEffect(load, [load]);
 
   const duration = overlay?.video.duration_ms;
   const clock = useMemo(() => (duration ? new PlaybackClock(duration) : null), [duration]);
@@ -190,7 +197,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
           if (added) setSelShot(added.shot_id);
         }
       } catch (e) {
-        setActionError(`保存失败：${(e as Error).message}`);
+        setActionError(`保存失败：${briefError((e as Error).message)}`);
       } finally {
         setBusy(false);
       }
@@ -207,7 +214,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
       setFormatSetting(f);
       onRerun(await api.setMatchFormat(video.video_id, f));
     } catch (e) {
-      setActionError(`切换单/双打失败：${(e as Error).message}`);
+      setActionError(`切换单/双打失败：${briefError((e as Error).message)}`);
     }
   };
 
@@ -217,7 +224,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
     try {
       onRerun(await api.setManualCalibration(video.video_id, corners, otherCourts));
     } catch (e) {
-      setActionError(`标定失败：${(e as Error).message}`);
+      setActionError(`标定失败：${briefError((e as Error).message)}`);
     }
   };
 
@@ -368,7 +375,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
   if (error)
     return (
       <Shell video={video}>
-        <Failed title="加载分析结果失败">{error}</Failed>
+        <Failed message={error} what="分析结果" onRetry={load} />
       </Shell>
     );
   if (!overlay || !events || !clock)

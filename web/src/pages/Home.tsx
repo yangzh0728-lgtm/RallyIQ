@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { formatMs } from "../lib/corrections";
+import { briefError } from "../lib/errors";
 import { isVideoFile, VIDEO_EXT } from "../lib/files";
 import type { Video } from "../lib/types";
 import { HardExamples } from "../components/HardExamples";
 import { JobBadge } from "../components/JobProgress";
-import { CourtGlyph, Empty, Icon, Page, PageHeader, StatTile, type IconName } from "../components/ui";
+import { CourtGlyph, Empty, ErrorState, Icon, Page, PageHeader, StatTile, type IconName } from "../components/ui";
 
 type Sort = "new" | "old" | "name" | "long";
 
@@ -46,6 +47,8 @@ const when = (iso: string) => new Date(iso).toLocaleString("zh-CN", { month: "nu
 
 export function Home() {
   const [videos, setVideos] = useState<Video[] | null>(null);
+  // `loadError`: the list itself could not be fetched. `error`: something about an upload or a delete.
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [upload, setUpload] = useState<{ name: string; progress: number; index: number; total: number } | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
@@ -58,12 +61,18 @@ export function Home() {
     api.listVideos().then(
       (v) => {
         setVideos(v);
-        setError(null);
+        setLoadError(null);
       },
-      (e: Error) => setError(e.message),
+      (e: Error) => setLoadError(e.message),
     );
   }, []);
   useEffect(refresh, [refresh]);
+  // While the service is unreachable keep trying, so the library appears by itself once it is up.
+  useEffect(() => {
+    if (!loadError) return;
+    const t = setInterval(refresh, 5000);
+    return () => clearInterval(t);
+  }, [loadError, refresh]);
 
   // Every file is uploaded in turn; with one file the workbench opens, with several the list stays.
   const onFiles = async (files: FileList | null) => {
@@ -81,7 +90,7 @@ export function Home() {
         const v = await api.uploadVideo(file, (p) => setUpload({ name: file.name, progress: p, index: i + 1, total: ok.length }));
         last = v.video_id;
       } catch (e) {
-        errors.push(`${file.name}：${(e as Error).message}`);
+        errors.push(`${file.name}：${briefError((e as Error).message)}`);
       }
       refresh();
     }
@@ -141,6 +150,8 @@ export function Home() {
         />
       }
     >
+      {loadError && <ErrorState banner autoRetry message={loadError} what="视频列表" onRetry={refresh} />}
+
       <div className="stat-strip">
         <StatTile
           icon="video"
@@ -283,15 +294,7 @@ export function Home() {
             {error && (
               <p className="error small upload-error" role="alert">
                 <Icon name="alert" />
-                <span>
-                  {error}
-                  {api.mode === "live" && (
-                    <>
-                      {" "}
-                      · 后端没启动？可以先用 <a href="?mock#/">演示模式</a> 查看界面。
-                    </>
-                  )}
-                </span>
+                <span>{error}</span>
               </p>
             )}
           </div>
@@ -321,9 +324,9 @@ export function Home() {
           )}
         </div>
         {!videos ? (
-          error ? (
-            <Empty icon="alert" title="无法加载视频列表">
-              原因见上方的提示，后端恢复后刷新页面即可。
+          loadError ? (
+            <Empty icon="video" title="视频列表暂时看不到">
+              连接恢复后，你上传过的视频会自动出现在这里。
             </Empty>
           ) : (
             <div className="video-list" role="status" aria-busy="true" aria-label="正在加载视频列表">
@@ -404,7 +407,7 @@ export function Home() {
                       aria-label={`删除「${v.filename}」`}
                       onClick={() => {
                         if (!confirm(`删除「${v.filename}」及其全部分析结果？此操作不能撤销。`)) return;
-                        api.deleteVideo(v.video_id).then(refresh, (e: Error) => setError(e.message));
+                        api.deleteVideo(v.video_id).then(refresh, (e: Error) => setError(`删除失败：${briefError(e.message)}`));
                       }}
                     >
                       <Icon name="trash" />
@@ -416,7 +419,8 @@ export function Home() {
           </div>
         )}
       </section>
-      <HardExamples />
+      {/* Without the service there is nothing to count; the banner above already says why. */}
+      {!(loadError && !videos) && <HardExamples />}
     </Page>
   );
 }

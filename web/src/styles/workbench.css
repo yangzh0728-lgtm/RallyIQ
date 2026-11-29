@@ -1,6 +1,5 @@
 /* Page-specific styles for workbench; shared tokens and components live in ../styles.css. */
 
-.wb-loading { color: var(--muted); text-align: center; padding: 40px 20px; }
 .wb .panel-head > .icon { color: var(--muted); }
 .wb .panel-head .pill { height: 18px; padding: 0 7px; }
 .wb .kv > .muted { font-size: 12px; }

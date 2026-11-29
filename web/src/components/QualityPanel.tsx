@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { briefError } from "../lib/errors";
 import { capabilityHeadline, sortChecks } from "../lib/quality";
 import type { VideoQuality } from "../lib/types";
 import { StatusPill } from "./CorrectionPanel";
@@ -12,7 +13,7 @@ export function QualityPanel({ videoId, refreshKey }: { videoId: string; refresh
     let live = true;
     api.getQuality(videoId).then(
       (v) => live && (setQ(v), setError(null)),
-      (e: Error) => live && setError(e.message),
+      (e: Error) => live && setError(briefError(e.message)),
     );
     return () => {
       live = false;

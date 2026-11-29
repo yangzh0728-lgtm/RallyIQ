@@ -254,8 +254,8 @@ td.num, th.num { text-align: right; }
 .subnav button:hover:not(:disabled) { background: transparent; color: var(--text); }
 .subnav button.on { color: var(--text); border-bottom-color: var(--accent); }
 .page-scroll { flex: 1; min-height: 0; overflow-y: auto; scroll-behavior: smooth; }
-.page { max-width: 1120px; margin: 0 auto; padding: 24px 24px 56px; display: grid; gap: 16px; }
-.page.wide, .page.report { max-width: 1280px; }
+/* One column width for every page, so the left edge does not jump when switching between them. */
+.page { max-width: 1280px; margin: 0 auto; padding: 24px 24px 56px; display: grid; gap: 16px; }
 .page.narrow { max-width: 640px; }
 
 /* ------------------------------------------------------------------ cards & data */
@@ -280,6 +280,32 @@ td.num, th.num { text-align: right; }
 .empty .glyph { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-3); color: var(--text-2); margin-bottom: 4px; }
 .empty b { color: var(--text); font-size: 14px; font-weight: 600; }
 .empty p { max-width: 460px; }
+.empty button:not(.primary) { color: var(--text); }
+
+.loading { display: grid; justify-items: center; gap: 12px; padding: 44px 16px; color: var(--muted); font-size: 13px; animation: appear 0.2s 0.25s both; }
+.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+  .page-scroll { scroll-behavior: auto; }
+}
+
+/* a failed load: centred in a card, or one row across the top of a page */
+.error-state .msg { display: grid; justify-items: center; gap: 8px; }
+.error-state .actions { justify-content: center; margin-top: 6px; }
+.error-state .glyph, .error-banner .glyph { background: rgba(255, 112, 112, 0.1); color: var(--bad); }
+.error-state .raw, .error-banner .raw { font-family: var(--font-mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.error-state .raw { margin-top: 2px; }
+.error-banner {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 16px;
+  border: 1px solid rgba(255, 112, 112, 0.32); border-radius: var(--r-lg); background: rgba(255, 112, 112, 0.06);
+}
+.error-banner .glyph { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; }
+.error-banner .msg { flex: 1 1 280px; min-width: 0; display: grid; gap: 2px; }
+.error-banner .msg b { font-size: 14px; font-weight: 600; }
+.error-banner .msg p { color: var(--text-2); }
+.error-banner .actions { flex: none; gap: 8px; }
 
 .caveats { color: var(--text-2); line-height: 1.65; font-size: 13px; }
 .caveats li + li { margin-top: 2px; }

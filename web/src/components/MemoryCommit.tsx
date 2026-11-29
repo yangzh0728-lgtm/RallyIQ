@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { briefError } from "../lib/errors";
 import { colorOf } from "../lib/players";
 import type { PeopleAssignment, PlayerId } from "../lib/types";
 import { Icon } from "./ui";
@@ -10,7 +11,7 @@ export function MemoryCommit({ videoId, playerIds }: { videoId: string; playerId
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   useEffect(() => {
-    api.getPeople(videoId).then(setA, (e: Error) => setMsg({ ok: false, text: e.message }));
+    api.getPeople(videoId).then(setA, (e: Error) => setMsg({ ok: false, text: briefError(e.message) }));
   }, [videoId]);
   if (!a)
     return (
@@ -39,7 +40,7 @@ export function MemoryCommit({ videoId, playerIds }: { videoId: string; playerId
         setMsg({ ok: true, text: "已从档案中撤下这场比赛（日志里保留撤下记录）。" });
       }
     } catch (e) {
-      setMsg({ ok: false, text: (e as Error).message });
+      setMsg({ ok: false, text: briefError((e as Error).message) });
     } finally {
       setBusy(false);
     }

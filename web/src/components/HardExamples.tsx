@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "../lib/api";
 import type { HardExampleSummary } from "../lib/types";
-import { Empty, Icon } from "./ui";
+import { Empty, ErrorState, Icon, Loading } from "./ui";
 
 const CONDITION_ZH: Record<string, string> = {
   camera_view: "机位", camera_height: "机位高度", fps: "帧率", resolution: "分辨率", light: "光照", match_format: "单/双打",
@@ -17,9 +17,11 @@ const MODULE_ZH: Record<string, string> = { hits: "击球", rallies: "回合", p
 export function HardExamples() {
   const [s, setS] = useState<HardExampleSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError(null);
     api.getHardExampleSummary().then(setS, (e: Error) => setError(e.message));
   }, []);
+  useEffect(load, [load]);
   const url = api.hardExamplesUrl();
   const hasData = !error && !!s && s.total > 0;
   // Bars compare the listed conditions with each other; the percentage beside them is the real rate.
@@ -37,9 +39,9 @@ export function HardExamples() {
         )}
       </div>
       {error ? (
-        <Empty icon="alert" title="无法加载难例统计">{error}</Empty>
+        <ErrorState message={error} what="难例统计" onRetry={load} />
       ) : !s ? (
-        <p className="muted small">加载中…</p>
+        <Loading>正在统计难例…</Loading>
       ) : s.total === 0 ? (
         <Empty icon="target" title="还没有难例">
           在工作台修正时勾选“记为难例”（默认勾选），修正会自动收进评估集，并按机位、帧率、光照分组统计。

@@ -1,5 +1,7 @@
 // Shared building blocks of the redesigned shell: icons, page frame, headers, tiles, empty states.
 import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { api } from "../lib/api";
+import { explainError } from "../lib/errors";
 import { colorOf } from "../lib/players";
 
 const ICONS = {
@@ -35,6 +37,7 @@ const ICONS = {
   court: "M5 3.5h14v17H5zM5 12h14M12 3.5v5.5M12 15v5.5M5 9h14M5 15h14",
   edit: "M4.5 19.5h4L19 9l-4-4L4.5 15.5zM13.5 6.5l4 4",
   sidebar: "M3.5 5h17v14h-17zM9 5v14",
+  plug: "M9 3.5v5M15 3.5v5M6.5 8.5h11v3a5.5 5.5 0 0 1-11 0zM12 17v3.5",
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1",
   swap: "M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5",
   heat: "M12 21a6 6 0 0 0 6-6c0-3.5-2.5-5-3.5-8-2 1-3 3-3 4.5C10 9.5 9.5 7 8 6c-1 2.5-2 4.5-2 9a6 6 0 0 0 6 6z",
@@ -178,6 +181,72 @@ export function Empty({ icon, title, children }: { icon: IconName; title: string
       </span>
       <b>{title}</b>
       {children && <p className="small">{children}</p>}
+    </div>
+  );
+}
+
+/** Spinner and a line of text for a card or page that is still fetching. Stays invisible for a moment so a fast load does not flash. */
+export function Loading({ children }: { children: ReactNode }) {
+  return (
+    <div className="loading" role="status">
+      <span className="spinner" aria-hidden="true" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
+/**
+ * A failed load, explained: what went wrong, what to do next, and the original message for whoever debugs it.
+ * `banner` lays it out as one row for the top of a page that still has other content to show.
+ */
+export function ErrorState({
+  message,
+  what,
+  onRetry,
+  autoRetry,
+  banner,
+  children,
+}: {
+  message: string;
+  /** The thing that failed to load, as it reads after "找不到这个" / "无法加载". */
+  what: string;
+  onRetry?: () => void;
+  /** The caller keeps retrying by itself, so the text says so. */
+  autoRetry?: boolean;
+  banner?: boolean;
+  children?: ReactNode;
+}) {
+  const e = explainError(message, what);
+  const offline = e.kind === "offline";
+  const retry = onRetry && e.kind !== "notfound" && e.kind !== "auth";
+  const demo = offline && api.mode === "live";
+  const detail = offline && autoRetry ? "后端没有响应。请确认分析服务已经启动，连上后页面会自动恢复。" : e.detail;
+  return (
+    <div className={banner ? "error-banner" : "empty error-state"} role="alert">
+      <span className="glyph">
+        <Icon name={offline ? "plug" : "alert"} className="lg" />
+      </span>
+      <div className="msg">
+        <b>{e.title}</b>
+        <p className="small">{detail}</p>
+        {e.raw && <code className="raw">{e.raw}</code>}
+      </div>
+      {(retry || demo || children) && (
+        <div className="row actions">
+          {retry && (
+            <button onClick={onRetry}>
+              <Icon name="refresh" />
+              {autoRetry ? "立即重试" : "重试"}
+            </button>
+          )}
+          {children}
+          {demo && (
+            <a className="btn" href="?mock#/">
+              先看演示模式
+            </a>
+          )}
+        </div>
+      )}
     </div>
   );
 }
