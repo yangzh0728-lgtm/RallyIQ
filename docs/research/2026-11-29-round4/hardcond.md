@@ -322,7 +322,7 @@
 
 ### 4.8 参考实现与两个合成玩具实验（本报告自做，非论文结果）
 
-代码位于 `sims/flicker.py`（频闪合成与逐行增益去闪烁）、`test_flicker.py`、`codec_toy_lowc.py`。核心函数如下：
+代码位于 `sims/flicker.py`（频闪合成与逐行增益去闪烁）、`run_flicker_check.py`、`codec_toy_lowc.py`。核心函数如下：
 
 ```python
 def synth_flicker(frames, fps, f_mains=50.0, readout_ms=20.0, exposure_ms=2.0,
