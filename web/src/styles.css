@@ -314,7 +314,7 @@ td.num, th.num { text-align: right; }
 .video-row:hover { background: rgba(255, 255, 255, 0.02); }
 .video-thumb { width: 84px; height: 52px; border-radius: 8px; background: linear-gradient(160deg, #173a2b, #0f241b); border: 1px solid #23483a; display: grid; place-items: center; color: rgba(255, 255, 255, 0.55); position: relative; overflow: hidden; }
 .video-thumb svg { width: 46px; height: 34px; }
-.video-thumb .fmt { position: absolute; left: 4px; bottom: 4px; font-size: 10px; font-weight: 600; padding: 0 5px; line-height: 15px; border-radius: 4px; background: rgba(0, 0, 0, 0.55); color: #fff; }
+.video-thumb .fmt { position: absolute; left: 4px; bottom: 4px; font-size: 11px; font-weight: 600; padding: 0 5px; line-height: 16px; border-radius: 4px; background: rgba(0, 0, 0, 0.55); color: #fff; }
 .video-row .title { font-weight: 600; color: var(--text); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .video-row .title:hover { color: var(--accent); text-decoration: none; }
 .video-row .meta { font-size: 12px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
@@ -404,7 +404,7 @@ td.num, th.num { text-align: right; }
 .flow-game { border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--r); padding: 8px 14px; min-width: 120px; }
 .flow-game .value { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
 .flow-chart { width: 100%; height: auto; display: block; }
-.flow-chart .axis { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.flow-chart .axis { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .flow-chart rect { transition: opacity 0.12s; }
 .flow-chart rect:hover { opacity: 0.75; }
 .rally-len { display: flex; align-items: center; gap: 8px; min-width: 130px; }
@@ -503,7 +503,7 @@ td.num, th.num { text-align: right; }
 .timecode span { color: var(--muted); font-weight: 400; font-size: 13px; }
 .keys { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
 .keys > span { display: inline-flex; align-items: center; gap: 4px; }
-.tl-ruler { position: relative; height: 16px; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; user-select: none; }
+.tl-ruler { position: relative; height: 16px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; user-select: none; }
 .tl-ruler span { position: absolute; top: 0; padding-left: 4px; border-left: 1px solid var(--line-strong); height: 12px; line-height: 12px; }
 .timeline { position: relative; height: 66px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; user-select: none; overflow: hidden; }
 .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 33px; height: 1px; background: var(--line); }

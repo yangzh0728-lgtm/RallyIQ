@@ -1,5 +1,5 @@
 // Shared building blocks of the redesigned shell: icons, page frame, headers, tiles, empty states.
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { colorOf } from "../lib/players";
 
 const ICONS = {
@@ -83,6 +83,8 @@ export interface Crumb {
 
 interface HeaderProps {
   title: ReactNode;
+  /** Which view of the title this page is ("赛后报告"); only used in the browser tab title. */
+  view?: string;
   crumbs?: Crumb[];
   /** Shown between the title and the actions (e.g. the workbench / report switch). */
   center?: ReactNode;
@@ -90,7 +92,17 @@ interface HeaderProps {
   dense?: boolean;
 }
 
-export function PageHeader({ title, crumbs, center, actions, dense }: HeaderProps) {
+const APP_TITLE = "RallyIQ · 羽毛球比赛分析平台";
+
+export function PageHeader({ title, view, crumbs, center, actions, dense }: HeaderProps) {
+  // The browser tab names the page, so several matches open side by side can be told apart.
+  useEffect(() => {
+    if (typeof title !== "string") return;
+    document.title = [title, view, "RallyIQ"].filter(Boolean).join(" · ");
+    return () => {
+      document.title = APP_TITLE;
+    };
+  }, [title, view]);
   return (
     <header className={`page-header${dense ? " dense" : ""}`}>
       <div className="titles">

@@ -395,6 +395,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
         dense
         crumbs={CRUMBS}
         title={video.filename}
+        view="回放与纠错"
         center={<VideoTabs videoId={video.video_id} active="workbench" />}
         actions={
           <>

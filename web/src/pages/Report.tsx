@@ -309,6 +309,7 @@ export function Report({ videoId }: { videoId: string }) {
     <PageHeader
       crumbs={[{ label: "比赛库", href: "#/" }]}
       title={video?.filename ?? "赛后报告"}
+      view={video?.filename ? "赛后报告" : undefined}
       center={<VideoTabs videoId={videoId} active="report" />}
       actions={
         ready ? (
