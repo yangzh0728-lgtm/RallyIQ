@@ -535,6 +535,9 @@ td.num, th.num { text-align: right; }
 .timeline { position: relative; height: 66px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; user-select: none; overflow: hidden; }
 .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 33px; height: 1px; background: var(--line); }
 .tl-rally { position: absolute; top: 5px; height: 24px; border-radius: 5px; background: var(--surface-4); border: 1px solid #3a4352; font-size: 11px; font-weight: 600; line-height: 22px; padding: 0 5px; overflow: hidden; white-space: nowrap; color: var(--text-2); box-shadow: inset 0 -2px 0 var(--wc, transparent); }
+/* Narrow blocks: first the number loses its padding, then (a whole match on screen) only the block is left, at its true width. */
+.tl-rally.snug { padding: 0; text-align: center; border-radius: 4px; }
+.tl-rally.slim { padding: 0; min-width: 3px; border-radius: 2px; }
 .tl-rally:hover { border-color: var(--text-2); }
 .tl-rally.selected { background: #343d4b; border-color: var(--accent); color: var(--text); }
 .tl-rally.needs_review { border-style: dashed; border-color: var(--warn); }
@@ -545,7 +548,11 @@ td.num, th.num { text-align: right; }
 .tl-shot:hover { transform: scaleY(1.2); }
 .tl-shot.needs_review::after { content: ""; position: absolute; top: -5px; left: -1px; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
 .tl-shot.selected { outline: 2px solid #fff; outline-offset: 1px; }
-.tl-type { position: absolute; top: 54px; transform: translateX(-50%); font-size: 9px; white-space: nowrap; pointer-events: none; }
+/* A whole match on screen: shots are hairlines that show where the play was, and clicks go to the lane. */
+.timeline.dense .tl-shot { top: 41px; height: 10px; width: 1px; margin-left: -0.5px; border-radius: 0; opacity: 0.65; pointer-events: none; }
+.timeline.dense .tl-shot::after { display: none; }
+.timeline.dense .tl-shot.selected { top: 38px; height: 16px; width: 3px; margin-left: -1.5px; opacity: 1; }
+.tl-type { position: absolute; top: 57px; transform: translateX(-50%); font-size: 11px; line-height: 14px; white-space: nowrap; pointer-events: none; }
 .tl-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; box-shadow: 0 0 8px rgba(198, 242, 78, 0.55); }
 .tl-head::before { content: ""; position: absolute; top: 0; left: -4px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--accent); }
 

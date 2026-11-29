@@ -50,8 +50,18 @@
 .tl { display: grid; grid-template-columns: 34px minmax(0, 1fr); row-gap: 2px; }
 .tl-ruler i { position: absolute; bottom: 2px; width: 1px; height: 4px; background: var(--line-strong); }
 .tl-lanes { display: grid; grid-template-rows: 34px 32px; align-items: center; font-size: 11px; color: var(--muted); user-select: none; }
-.tl.zoomed .timeline { height: 76px; }
-.tl.zoomed .tl-lanes { grid-template-rows: 34px 42px; }
+.tl.typed .timeline { height: 78px; }
+.tl.typed .tl-lanes { grid-template-rows: 34px 44px; }
+/* the whole match in one strip, shown while the lanes below cover only part of it */
+.tl-lane { align-self: center; font-size: 11px; color: var(--muted); user-select: none; }
+.tl-overview { position: relative; height: 14px; margin-bottom: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.tl-overview::after { content: ""; position: absolute; inset: -5px 0; }
+.tl-overview i { position: absolute; top: 4px; height: 4px; min-width: 1px; border-radius: 1px; background: #4b5565; }
+.tl-overview i.needs_review { background: var(--warn); opacity: 0.85; }
+.tl-overview i.human { background: var(--accent); opacity: 0.75; }
+.tl-overview .win { position: absolute; top: -1px; bottom: -1px; min-width: 6px; border: 1px solid var(--accent); border-radius: 4px; background: rgba(198, 242, 78, 0.1); pointer-events: none; }
+.tl-overview .tl-head { width: 1px; margin-left: 0; box-shadow: none; }
+.tl-overview .tl-head::before { display: none; }
 
 /* shortcut help */
 .keys-modal table td { padding: 9px 4px; }

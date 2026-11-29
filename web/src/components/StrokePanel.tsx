@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { PlaybackClock } from "../lib/clock";
 import { formatMs } from "../lib/corrections";
 import { colorOf, labelOf } from "../lib/players";
@@ -18,10 +18,14 @@ interface Props {
 export function StrokePanel({ shots, rally, rallyNo, clock }: Props) {
   const t = useClockMs(clock);
   const [scope, setScope] = useState<"all" | "rally">("all");
-  const inScope = scope === "rally" && rally ? shots.filter((s) => s.rally_id === rally.rally_id) : shots;
-  const stats = strokeStats(inScope, PLAYER_IDS);
-  const latest = rally ? [...shots].reverse().find((s) => s.rally_id === rally.rally_id && s.t_ms <= t + 1) : undefined;
-  const anyTyped = shots.some((s) => s.stroke);
+  // This panel re-renders on every frame for the "latest stroke" line: everything that only depends on the
+  // shots is worked out once, so a full match (a thousand shots or more) costs no more per frame than a clip.
+  const rallyId = rally?.rally_id;
+  const rallyShots = useMemo(() => (rallyId ? shots.filter((s) => s.rally_id === rallyId) : []), [shots, rallyId]);
+  const stats = useMemo(() => strokeStats(scope === "rally" && rallyId ? rallyShots : shots, PLAYER_IDS), [scope, rallyId, rallyShots, shots]);
+  const anyTyped = useMemo(() => shots.some((s) => s.stroke), [shots]);
+  let latest: ShotEvent | undefined;
+  for (const s of rallyShots) if (s.t_ms <= t + 1) latest = s;
 
   return (
     <div className="panel small">
