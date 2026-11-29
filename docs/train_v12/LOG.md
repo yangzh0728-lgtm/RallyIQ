@@ -154,3 +154,10 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
   seq model path untouched.
 - B2 fix (coordinator review of b05a0e1): swing_merge renumbered kept hits from 0; the pipeline numbers hits from 1
   (_to_hit, dead_ball, pose_hits, seqhits). Now enumerate(start=1); test expectations 1-based. F1 unaffected (ids only).
+- Error analysis of v3b + B2 on the 25 own videos (scripts/err.py): predictions 1,254 on true hits, 89 on not-a-hit rows,
+  72 on unsure rows, 25 within 0.25-0.5 s of a hit (timing), 14 elsewhere; misses 144 plain, 34 timing (0.25-0.5 s),
+  28 in fast exchanges (< 0.6 s). Timing errors are both early (9) and late (17), no constant bias -> no time-shift rule.
+- DECISION: hard-view batch queued right after the AICUP build (runner GPU cap; z_build not interrupted).
+- 2026-11-29 ~06:10 UTC (usage limit): hard-view transcodes (7, first 600 s) to the T7 src; courts converted to
+  courts/courts_v1 (segment start/end frames as keys); runner job hardview_batch_G (runs/G) queued after z_build.
+  NEXT: when runs/G done -> items/sheets/labels (rule J order) -> hard-view F1 (a); Z1/Z2 after z_build.

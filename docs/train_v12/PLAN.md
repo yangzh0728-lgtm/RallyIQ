@@ -106,3 +106,28 @@ ShuttleSet test clips); ship only if CI > 0 and no gate drops. One variant per i
   of sigma 2-4 frames (67-133 ms) on the candidate score series gives neighbour weights exp(-(280/sigma)^2/2) <= 0.11: peaks
   are unchanged. Per-frame scoring + smoothing is what the v10 TCN does (R: lost on own footage). C is dropped, not run.
 - Base for A and B2: the shipped v3b (no v11 arm won). A is a retrain -> it must also beat v3b, not just H.
+
+## v12 amendment 2 (2026-11-29 ~05:40 UTC; before any A-court or Z result)
+- A-court dropped: at a hit the shuttle is airborne (1-3 m); its ground projection through the floor homography mixes height
+  into court position and is not a court-plane direction. The camera-independent variant that is meaningful (shuttle motion
+  relative to the hitter) is already in v3b. Not run.
+- Z (pre-registered): Zenodo 14677727 / AICUP 2023 clips (CC BY 4.0 record; 720p30 fixed high rear camera; HitFrame = contact
+  frame, hitter A/B with image positions). 300 of the 800 labelled train clips (seed 11) through the same pipeline as the
+  ShuttleSet clips. Side per hit: near if HitterLocationY > DefenderLocationY (image), else far. No time shift unless
+  estimate_offset gives |median| >= 2 frames (same rule as F).
+  Z1 (broadcast TCN): R3 protocol (grouped 5-fold by ShuttleSet match, inner threshold choice), arm Z adds the AICUP clips to
+  every training set; harness first, ship for the broadcast profile only if the production-path per-match CI > 0.
+  Z2 (own scorer): the v3b recipe + AICUP clips in the ShuttleSet train set vs the shipped v3b (+B2) on the 25 own videos,
+  same gates. AICUP val/test clips are not used.
+
+## Hard-view videos from the court thread (pre-registered 2026-11-29 ~05:50 UTC, before any of their results)
+- Videos: court_v1 courts own_20260302_01, own_20260302_05, own_20260312_01, own_20260420_0255/0256/0257, own_20250720_3505
+  (+ later batches, same handling). First 600 s of each (inside the court thread's checked span). Pipeline as the 8 v11 videos
+  (claude/train-v12 code, own batch config + own profile incl. B2); each court time segment's homography used for its frames.
+- Labels as v11 (every candidate row, refine, independent 10% second pass), rallies pre-labelled in order of hit-score entropy
+  (rule J; the labelling itself is unchanged).
+- Use (a), reported separately: per-video and pooled hit F1 of the shipped pipeline (v3b + B2, full scorer model since none of
+  these videos is in any training set) = the "hard-view" set. No decision depends on (a); it is a measurement.
+- Use (b): these videos join the own LOVO pool (as additional held-out videos and training videos) for every later scorer
+  retrain from this point (Z2 and later); the ship rule then applies to the enlarged pool, with the hard-view subset reported
+  separately. A-court stays dropped (reason above), so (b) applies to Z2 first.
