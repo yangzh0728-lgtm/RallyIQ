@@ -408,11 +408,13 @@ def run(ctx: StageContext) -> ShuttleTrack:
         candidates, size = _detect(ctx, detector, lambda p: ctx.report(0.95 * p))
     region = support = rest = strict = held = own = None
     if cfg.get("court_lock", "auto") != "off":
-        region, support, mode = court_lock(ctx.calibration, ctx.players)
-        rest = rest_area(ctx.calibration, ctx.players)
-        strict, held = contact_tests(ctx.players, meta, cfg.get("contact", "box"))
+        from rallyiq.perception.players.postprocess import without_bridged
+        players = without_bridged(ctx.players)  # boxes bridged over occlusions are not observations
+        region, support, mode = court_lock(ctx.calibration, players)
+        rest = rest_area(ctx.calibration, players)
+        strict, held = contact_tests(players, meta, cfg.get("contact", "box"))
         if cfg.get("ownership", "auto") != "off":
-            own = CourtOwnership(ctx.players, meta.fps, meta.width)
+            own = CourtOwnership(players, meta.fps, meta.width)
         log.info("shuttle: court lock using %s", mode)
     track, selected = build_track(meta, candidates, size[0], size[1], detector.name,
                                   tracker_config(cfg.get("tracker"), det_cfg.peak_threshold), region, support, rest, strict, held, own)

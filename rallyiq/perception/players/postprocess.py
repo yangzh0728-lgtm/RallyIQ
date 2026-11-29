@@ -64,6 +64,57 @@ def fill_short_gaps(frames: list[PlayerFrameResult], max_gap: int = 6) -> list[P
     return frames
 
 
+def _covered(b: np.ndarray, others: list[np.ndarray], min_frac: float = 0.3) -> bool:
+    """True when another box covers at least ``min_frac`` of ``b``."""
+    area = max((b[2] - b[0]) * (b[3] - b[1]), 1e-6)
+    for o in others:
+        w = min(b[2], o[2]) - max(b[0], o[0])
+        h = min(b[3], o[3]) - max(b[1], o[1])
+        if w > 0 and h > 0 and w * h / area >= min_frac:
+            return True
+    return False
+
+
+def fill_occluded_gaps(frames: list[PlayerFrameResult], max_gap: int) -> int:
+    """Bridge a player across a gap of at most ``max_gap`` processed frames when the box at either end of the gap
+    is largely covered by another player's box (hidden behind someone). Works across a re-acquisition (new
+    ``track_id``) because occlusions often outlast the tracker's lost limit. Returns the number of boxes added."""
+    order = sorted(frames, key=lambda f: f.frame)
+    obs: dict[str, list[tuple[int, PlayerState]]] = {}
+    for fi, f in enumerate(order):
+        for p in f.players:
+            if p.player_id is not None and not p.interpolated:
+                obs.setdefault(p.player_id, []).append((fi, p))
+    added = 0
+    for pid, seq in obs.items():
+        for (fa, a), (fb, b) in zip(seq, seq[1:]):
+            gap = fb - fa - 1
+            if gap <= 0 or gap > max_gap or a.side != b.side:
+                continue
+            oa = [q.bbox for q in order[fa].players if q.player_id != pid and not q.interpolated]
+            ob = [q.bbox for q in order[fb].players if q.player_id != pid and not q.interpolated]
+            if not (_covered(np.asarray(a.bbox), oa) or _covered(np.asarray(b.bbox), ob)):
+                continue
+            span = order[fb].frame - order[fa].frame
+            for g in range(fa + 1, fb):
+                f = order[g]
+                if any(q.player_id == pid for q in f.players):
+                    continue
+                t = (f.frame - order[fa].frame) / span
+                fc = _lerp(a.foot_court, b.foot_court, t)
+                kps = _lerp(a.keypoints, b.keypoints, t)
+                kps[:, 2] = 0.0
+                f.players.append(PlayerState(
+                    player_id=pid, track_id=a.track_id, side=a.side, bbox=_lerp(a.bbox, b.bbox, t), keypoints=kps,
+                    foot_px=_lerp(a.foot_px, b.foot_px, t), foot_court=fc,
+                    on_court=a.on_court if a.on_court == b.on_court else None,
+                    confidence=0.25 * min(a.confidence, b.confidence), interpolated=True, team=a.team))
+                added += 1
+    for f in frames:
+        f.players.sort(key=lambda p: p.player_id or "")
+    return added
+
+
 def drop_offcourt_runs(
     frames: list[PlayerFrameResult],
     play_area: PlayArea | None = None,
@@ -166,3 +217,20 @@ def apply_relabels(frames: list[PlayerFrameResult], relabels: dict[int, str]) ->
                     keep[p.player_id] = p
             f.players = list(keep.values())
     return n
+
+
+def is_bridged(p) -> bool:
+    """A box added by ``fill_occluded_gaps`` (contract ``PlayerDetection`` or ``PlayerState``): interpolated, no pose."""
+    kps = p.keypoints
+    return bool(p.interpolated) and kps is not None and len(kps) > 0 and all(float(k[2]) <= 0 for k in kps)
+
+
+def without_bridged(tracks):
+    """Copy of a ``PlayerTracks`` contract without the boxes bridged across occlusions, for stages that need
+    observed players (shuttle court lock / contact tests, events)."""
+    if tracks is None or not any(is_bridged(p) for f in tracks.frames for p in f.players):
+        return tracks
+    out = tracks.model_copy(deep=True)
+    for f in out.frames:
+        f.players = [p for p in f.players if not is_bridged(p)]
+    return out

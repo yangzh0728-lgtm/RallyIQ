@@ -15,7 +15,7 @@ from .geometry import far_court_roi, image_net_y
 from .match_format import FORMATS, FormatConfig, FormatDecision, decide_format
 from .models import PersonDetection, PlayerFrameResult
 from .pose import PoseEstimator
-from .postprocess import apply_relabels, drop_offcourt_runs, fill_short_gaps
+from .postprocess import apply_relabels, drop_offcourt_runs, fill_occluded_gaps, fill_short_gaps
 from .sides import SideConfig, stabilise_sides
 from .tracker import DoublesTracker, PlayerTracker, SinglesTracker, TrackerConfig
 
@@ -28,6 +28,13 @@ class PlayerTrackingConfig:
     filter: FilterConfig = field(default_factory=FilterConfig)
     tracker: TrackerConfig = field(default_factory=TrackerConfig)
     max_interp_gap: int = 6
+    # Doubles: a player who vanishes while overlapping another player's box (hidden behind a partner or the near
+    # player) is bridged across gaps up to this long (seconds; 0 = off). players thread 2026-11-28: 5% of the
+    # players in labelled rally frames had no detection at all, nearly all hidden behind someone. 2.5 s on 4 dev
+    # doubles videos (200 labelled frames): players covered 93.0 -> 97.3%, all four right 73 -> 89% of frames, hits and
+    # hitters unchanged; held-out 0302_06 (50 frames): 90.5 -> 95.0%, 66 -> 82%. Bridged boxes carry no pose
+    # (keypoint confidence 0) and are dropped again for the shuttle and events stages (postprocess.without_bridged).
+    max_occluded_gap_s: float = 2.5
     stride: int = 1  # run pose on every n-th frame (2 halves cost on 60 fps)
     # "auto" decides from the first ``format_probe_frames`` processed frames.
     match_format: str = "auto"
@@ -184,6 +191,8 @@ def track_players(
     gap = cfg.max_interp_gap // max(cfg.stride, 1)
     if gap > 0:
         fill_short_gaps(out, gap)
+    if cfg.max_occluded_gap_s > 0 and out.match_format == "doubles":
+        fill_occluded_gaps(out, int(cfg.max_occluded_gap_s * cfg.tracker.fps / max(cfg.stride, 1)))
     return out
 
 
