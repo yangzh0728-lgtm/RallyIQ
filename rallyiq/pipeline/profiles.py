@@ -3,7 +3,9 @@
 ``own``: sam's own (amateur, fixed phone/DJI camera) footage. Turns on the own-footage stroke residual
 (``strokes.residual = "auto"``, train_v4): leave-one-video-out on 138 trusted own stroke labels 65.9% -> 76.1%
 (train_v8, CI over videos [+5, +16] points) and 44% -> 56% on 78 held-out fresh hits, but it costs 5-8 points on broadcast
-ShuttleSet clips, so it is never on by default.
+ShuttleSet clips, so it is never on by default. strokes_s1 (2026-11-28) refit the residual on 17 own videos with blind Claude consensus labels
+(no model guess on the review sheets): LOVO 78.5% -> 87.8% on 270 blind-trusted rows (CI [+2.7, +14.8] pts), 65.1% -> 69.0%
+on all 671 typed rows, fresh 55.7% -> 67.2%.
 
 ``broadcast``: TV broadcast footage. Uses the rally sequence hit model (``events.hit_model = "seq"``, train_v10): grouped
 5-fold by match over 43 ShuttleSet matches, production code path, hit F1 0.787 -> 0.811 (per-match CI [+0.012, +0.037]).
