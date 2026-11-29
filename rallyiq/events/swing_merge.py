@@ -4,9 +4,10 @@ Two consecutive hits of a rally on the same side of the net closer than ``one_sw
 player (or pair) cannot swing twice that fast, and the opponent must have hit in between. The less confident one is
 dropped. Side = the hitter's pose side in the nearest pose frame (within 60 frames); hits with an unknown side are kept.
 
-Own-footage evaluation (train_v11 labels, 25 own videos, shipped v3b with leave-one-video-out scorers and nested
-dead-ball models): hit F1 0.8786 -> 0.8808, per-video bootstrap CI [+0.0004, +0.0046]; qa6 0.692 -> 0.698; fresh set
-unchanged (0.821). Off by default; the ``own`` pipeline profile turns it on.
+Own-footage evaluation (train_v11 labels, shipped v3b with leave-one-video-out scorers and nested dead-ball models):
+7 false hits removed, 0 true hits lost, 4 of 25 videos change. On the 21 dev videos (evaluation/own_split.json) hit F1
+0.8490 -> 0.8508, per-video CI [0.0000, +0.0052]: not > 0, so it stays off (default and own profile) until the locked
+test is scored. Risk case: true hits dropped in fast same-side doubles exchanges.
 """
 from __future__ import annotations
 

@@ -11,10 +11,14 @@ def test_own_profile_turns_residual_on(monkeypatch):
     monkeypatch.delenv("RALLYIQ_PIPELINE_CONFIG", raising=False)
     assert config_from_env() == {}
     assert config_from_env(profile="broadcast") == {"events": {"hit_model": "seq"}}
-    assert config_from_env(profile="own")["events"] == {"one_swing_ms": 450.0}  # train_v12 B2; rules hit model stays
-    assert "hit_model" not in config_from_env(profile="own")["events"]
-    assert config_from_env({"demo": True, "events": {"swing_veto": 0.1}}, "own") == {
-        "demo": True, "strokes": {"residual": "auto"}, "events": {"swing_veto": 0.1, "one_swing_ms": 450.0}}
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+    import amateur_hits as AH
+    ev = config_from_env(profile="own")["events"]
+    assert ev == AH.AMATEUR_BASE  # every own-footage number was measured with these (audit OWN-1)
+    assert "hit_model" not in ev and "one_swing_ms" not in ev  # rules hit model; B2 off (dev CI not > 0)
+    assert config_from_env({"demo": True}, "own")["demo"] is True
     monkeypatch.setenv("RALLYIQ_PIPELINE_PROFILE", "own")
     assert config_from_env()["strokes"]["residual"] == "auto"
 

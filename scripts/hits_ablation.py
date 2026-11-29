@@ -70,7 +70,8 @@ def ablate(video_dir: Path, peaks=PEAK, min_confs=MIN_CONF) -> list[dict]:
         det = [p for p in track.points if p.source == "detected"]
         for mc in min_confs:
             cfg = replace(EventsConfig(), min_shuttle_conf=mc)
-            rallies = segment_events(shuttle_from_contract(track), poses, cfg, video_end_ms=float(meta.duration_ms))
+            from rallyiq.events.stage import events_from_artifacts  # same call as the events stage (audit 2026-11-29)
+            rallies = events_from_artifacts(track, players, calib, meta, cfg)
             ev = events_to_contract(meta.video_id, rallies, fmt)
             not_ok = [s for s in ev.shots if s.status != "ok"]
             rows.append({

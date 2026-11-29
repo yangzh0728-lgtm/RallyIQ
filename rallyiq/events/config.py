@@ -53,10 +53,10 @@ class EventsConfig:
     pose_search_frames: int = 3  # look this many frames around a hit for a pose
     # A player missing from the pose frame at a hit but seen within this many ms before AND after it is bridged
     # (keypoints interpolated between the two sightings) and competes for the hit. On a low camera the far player
-    # is often hidden behind the near one for 1-2 s (DJI_0009: far player missing in 23% of frames); without the
+    # is often hidden behind the near one for 1-2 s (dev evidence: DJI_0009 = own_20260529_0009, a dev video (evaluation/own_split.json): far player missing in 23% of frames); without the
     # bridge the near player is the only candidate hitter, so the far player's hits go to the near player, break
     # alternation and are dropped as self-feeds. 0 disables.
-    # DJI_0009 30 fps (58 hand-labelled hits, scripts/hitter_eval.py), rules: hits found with the right hitter
+    # (dev evidence) DJI_0009 30 fps (58 hand-labelled hits, scripts/hitter_eval.py), rules: hits found with the right hitter
     # 32 -> 39, hit recall 64 -> 78%, precision 79 -> 78%, alternation 62 -> 71%; learned v2: 28 -> 29, precision
     # 86 -> 82%, alternation 58 -> 73%. 800 ms: 37 (rules); 3000 ms: 39.
     player_gap_fill_ms: float = 1500.0
@@ -128,7 +128,7 @@ class EventsConfig:
     # set 2500 in their events settings; the code default stays off (broadcast footage is untested).
     min_no_hit_rally_ms: float = 0.0
     # train_v12 B2: two consecutive same-side hits closer than this are one swing (keep the more confident); 0 = off.
-    # The own profile sets 450 (own footage +0.002 F1, CI [+0.0004, +0.0046]; swing_merge.py).
+    # 7 false hits removed, 0 true hits lost on 4 of 25 own videos; dev CI [0.0000, +0.0052] -> off everywhere (swing_merge.py).
     one_swing_ms: float = 0.0
 
     # --- decisions ---
@@ -172,7 +172,7 @@ class EventsConfig:
     # makes runs of "hits" by one side. In a real exchange the side alternates, so a hit whose previous AND
     # next hit in the rally are by its own side, both within this gap, is dropped (``self_feed``). Whole runs
     # (``self_feed_run``): also drop the two ends of a run of 3+. 0 disables.
-    # DJI_0009, 50 reviewed rule hits: 2000 ms removes 8 of the 26 non-hits left after the floor gate; the 2 real
+    # (dev evidence) DJI_0009, 50 reviewed rule hits: 2000 ms removes 8 of the 26 non-hits left after the floor gate; the 2 real
     # hits it also removes were both marked unsure by the reviewer. 14 ShuttleSet test clips: rules 65.0 -> 64.8%,
     # v2 76.0 -> 76.3%. Whole runs removed 5 real DJI hits and cost v2 0.8 pp, so ``self_feed_run`` stays off.
     self_feed_max_gap_ms: float = 2000.0
@@ -183,7 +183,7 @@ class EventsConfig:
     # with a slow incoming shuttle (next field), the shuttle is at the floor: a pickup, a bounce or a shuttle
     # pushed along the floor between rallies, never a stroke. Rules only (``hit_scorer="off"`` or no bundled
     # model): the learned scorer has these facts as features. 0 disables.
-    # DJI_0009, 50 reviewed rule hits: removes 6 of 32 non-hits (pickups, floor pushes) and none of the 18
+    # (dev evidence) DJI_0009, 50 reviewed rule hits: removes 6 of 32 non-hits (pickups, floor pushes) and none of the 18
     # real hits; 14 ShuttleSet test clips: rule hit F1 64.5 -> 65.0%.
     floor_contact_h: float = 0.3
     # ... and only when the shuttle arrives slowly (player heights per second over ``window_ms``): a shuttle lying

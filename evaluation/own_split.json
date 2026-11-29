@@ -1,0 +1,155 @@
+{
+ "note": "Own-footage evaluation split (train_v12 split amendment, audit 2026-11-29). test: locked, scored once per round with RALLYIQ_SCORE_TEST=1; test_secondary: same session as dev videos; dev: everything else. qa6 and the former fresh set are dev.",
+ "videos": {
+  "own_20260302_07": {
+   "split": "dev",
+   "session": "20260302"
+  },
+  "own_20260310_01": {
+   "split": "dev",
+   "session": "20260310"
+  },
+  "own_20260320_0239": {
+   "split": "dev",
+   "session": "20260320"
+  },
+  "own_20260324_0241": {
+   "split": "dev",
+   "session": "20260324"
+  },
+  "own_20260324_0245": {
+   "split": "dev",
+   "session": "20260324"
+  },
+  "own_20260906_0616": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260906_0617": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260906_0618": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260906_0619": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260906_0621": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260906_0622": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260529_0003": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "qa6"
+  },
+  "own_20260529_0004": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "qa6"
+  },
+  "own_20260529_0006": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "qa6"
+  },
+  "own_20260529_0008": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "qa6"
+  },
+  "own_20260906_0615": {
+   "split": "dev",
+   "session": "20260906",
+   "tag": "qa6"
+  },
+  "own_20260906_0620": {
+   "split": "dev",
+   "session": "20260906",
+   "tag": "qa6"
+  },
+  "own_20260529_0005": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "former_fresh"
+  },
+  "own_20260529_0007": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "former_fresh"
+  },
+  "own_20260529_0009": {
+   "split": "dev",
+   "session": "20260529",
+   "tag": "former_fresh",
+   "note": "= DJI_0009 (own_clips.yaml), a main-era tuning video; fresh window 1 (225-265 s) inside its tuning clip"
+  },
+  "own_20260310_03": {
+   "split": "dev",
+   "session": "20260310"
+  },
+  "own_20260310_06": {
+   "split": "dev",
+   "session": "20260310"
+  },
+  "own_20260302_06": {
+   "split": "dev",
+   "session": "20260302"
+  },
+  "own_20260906_0623": {
+   "split": "dev",
+   "session": "20260906"
+  },
+  "own_20260302_01": {
+   "split": "test_secondary",
+   "session": "20260302"
+  },
+  "own_20260302_05": {
+   "split": "test_secondary",
+   "session": "20260302"
+  },
+  "own_20250820_7695": {
+   "split": "test",
+   "session": "20250820"
+  },
+  "own_20250820_7696": {
+   "split": "test",
+   "session": "20250820"
+  },
+  "own_20250820_7697": {
+   "split": "test",
+   "session": "20250820"
+  },
+  "own_20250820_7698": {
+   "split": "test",
+   "session": "20250820"
+  },
+  "own_20260312_01": {
+   "split": "test",
+   "session": "20260312"
+  },
+  "own_20260420_0255": {
+   "split": "test",
+   "session": "20260420"
+  },
+  "own_20260420_0256": {
+   "split": "test",
+   "session": "20260420"
+  },
+  "own_20260420_0257": {
+   "split": "test",
+   "session": "20260420"
+  },
+  "own_20250720_3505": {
+   "split": "test",
+   "session": "20250720"
+  }
+ }
+}

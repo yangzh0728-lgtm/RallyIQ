@@ -131,3 +131,17 @@ ShuttleSet test clips); ship only if CI > 0 and no gate drops. One variant per i
 - Use (b): these videos join the own LOVO pool (as additional held-out videos and training videos) for every later scorer
   retrain from this point (Z2 and later); the ship rule then applies to the enlarged pool, with the hard-view subset reported
   separately. A-court stays dropped (reason above), so (b) applies to Z2 first.
+
+## Split amendment (2026-11-29 ~17:40 UTC; audit docs/train_v12/AUDIT.md; before Z2 and before any hard-view labelling)
+- LOCKED TEST: the 0820 hall (own_20250820_7695/7696/7697/7698; caveat: scripts/err.py already looked at them, and their v11
+  numbers were reported), hard-view own_20260312_01, own_20260420_0255/0256/0257, own_20250720_3505, and future court batches
+  from new sessions. test_secondary: own_20260302_01, own_20260302_05 (same session as dev 0302_06/07).
+- DEV: everything else: the old 17 (incl. qa6), the 0529 "fresh" videos (renamed dev: 0009 is DJI_0009, a main-era tuning
+  video; fresh window 1 lies inside its tuning clip), 0310_03, 0310_06, 0302_06, 0906_0623.
+- Hard-view use (b) is withdrawn: no test video enters any LOVO pool. Z2 and every later arm train and tune on DEV only.
+- Manifest evaluation/own_split.json (split + session per video); amateur_hits.load_truth and train_v11/scripts/tune.py
+  refuse test keys unless RALLYIQ_SCORE_TEST=1 (the once-per-round scoring).
+- Test labels: dense manual pass incl. serves + independent second pass, frozen with a sha256 before any arm is scored.
+  Scored once per round, no error analysis on test; reported per session with a session-level bootstrap.
+- Gates from now on: dev nested LOVO CI > 0 (dev = the 25 minus the 0820 hall, i.e. 21 videos) + the locked test reported
+  (not tuned on). The fresh "not lower" gate is retired; fresh is reported as dev with window 1 of 0009 dropped.

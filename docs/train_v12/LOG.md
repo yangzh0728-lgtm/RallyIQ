@@ -161,3 +161,26 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
 - 2026-11-29 ~06:10 UTC (usage limit): hard-view transcodes (7, first 600 s) to the T7 src; courts converted to
   courts/courts_v1 (segment start/end frames as keys); runner job hardview_batch_G (runs/G) queued after z_build.
   NEXT: when runs/G done -> items/sheets/labels (rule J order) -> hard-view F1 (a); Z1/Z2 after z_build.
+
+## Audit 2026-11-29 (docs/train_v12/AUDIT.md) - actions
+1. Split amendment (PLAN.md) + evaluation/own_split.json (35 videos: dev 24, test 9, test_secondary 2) +
+   amateur_hits.check_split (refuses test keys unless RALLYIQ_SCORE_TEST=1; tests/test_own_split.py). Dev label files
+   labels/own_dev_eval.json / own_dev_train.json (old 11 am7 + 0310_03/0310_06/0302_06/0906_0623; qa6 via hits_truth).
+2. "fresh" and qa6 are dev; the fresh "not lower" gate is retired. v7 fresh on the frozen v6 labels: 0.798 -> 0.814
+   (as quoted by the audit); fresh is reported as dev with 0009's window 1 dropped from now on.
+3. Own profile now sets AMATEUR_BASE (swing_veto 0.1, keep_exchange 2700, min_no_hit_rally 2500, landed 0) + test.
+   Re-measured through config_from_env(profile='own') alone on the 21 dev videos (LOVO scorers, nested dead-ball):
+   v3b 0.8490 (787/108/172), v3b+B2 0.8508 (787/104/172) = identical to the harness.
+4. Match bootstrap with repeated matches counted (scripts/match_boot.py; v10/v11 copies fixed in docs): v10 R3 production
+   path 0.787 -> 0.811 CI [+0.008, +0.041] (was [+0.012, +0.037]); harness [+0.059, +0.094]; v11 F1 (FineBadminton)
+   -0.097 CI [-0.123, -0.074]. Conclusions unchanged; profiles.py / train_v10 REPORT updated.
+5. B2 re-stated: 7 false hits removed, 0 true hits lost, 4 of 25 videos change. Dev-only (21 videos): 0.8490 -> 0.8508,
+   CI [0.0000, +0.0052] -> NOT > 0 under the new split -> B2 removed from the own profile (code kept, off by default).
+   Its risk case (fast same-side doubles exchanges) gets checked on the locked test when it is scored.
+6. learn_hits.py train: --out required (no default to the bundled scorer); its OOF rows say "thresholds tuned in-sample".
+   events/stage.events_from_artifacts (off-court mask + frame size as the stage) used by the stage, events_tune.py and
+   hits_ablation.py; AmClip gets frame_size (no effect on own numbers: frame_size only feeds the seq model).
+7. config.py / sides.py: DJI_0009 evidence marked "dev evidence"; train_v6 docs no longer say 0009 was never labelled.
+## DECISIONS (cont.)
+- B2 off in the own profile / instead of keeping it / under the dev-only split its CI lower bound is 0.0000, not > 0.
+- Test labels for the hard-view videos will be a dense pass incl. serves + independent second pass, hashed before scoring.
