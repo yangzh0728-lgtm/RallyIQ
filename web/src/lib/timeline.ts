@@ -20,12 +20,31 @@ export function viewsFor(durationMs: number): TimelineView[] {
 }
 
 /**
- * A clip opens showing everything. A full match opens in a window, because over a whole match a rally is a few
- * pixels wide and its shots touch: five minutes where the page is wide enough for that, otherwise one.
+ * The widest view in which single shots can still be picked on a lane `laneWidthPx` wide: the whole video when
+ * that is not dense (a clip), otherwise the longest window that is not (five minutes of a full match on a
+ * laptop, one minute on a narrow lane). When every offered view is dense, the closest one.
  */
-export function defaultView(durationMs: number, pageWidthPx = 1440): TimelineView {
-  if (durationMs <= 450_000) return "all";
-  return pageWidthPx >= 1100 ? "5m" : "1m";
+export function defaultView(durationMs: number, laneWidthPx = 1300): TimelineView {
+  const options = viewsFor(durationMs).filter((v) => v !== "rally");
+  return options.find((v) => (laneWidthPx / (windowSpan(v) ?? durationMs)) * 1000 >= DENSE_PX_PER_S) ?? options[options.length - 1];
+}
+
+/**
+ * The rally the "当前回合" view shows: the one under the playhead, or between two rallies the nearer one (the
+ * next one on a tie). It depends only on where the playhead is, so a jump across the match, or deleting the
+ * rally under the playhead, lands on a rally next to the playhead instead of one visited earlier.
+ */
+export function focusRallyId(rallies: { rally_id: string; start_ms: number; end_ms: number }[], t: number): string | null {
+  let best: string | null = null;
+  let bestGap = Infinity;
+  for (const r of rallies) {
+    const gap = t < r.start_ms ? r.start_ms - t : t > r.end_ms ? t - r.end_ms : 0;
+    if (gap < bestGap || (gap === bestGap && gap > 0)) {
+      best = r.rally_id;
+      bestGap = gap;
+    }
+  }
+  return best;
 }
 
 /** Where a window of `span` starts so the playhead sits a tenth of the way in, kept inside the video. */
@@ -37,6 +56,28 @@ export function windowStart(t: number, span: number, durationMs: number): number
 export const DENSE_PX_PER_S = 3;
 /** From this many pixels per second there is room for a stroke name under each shot. */
 export const TYPES_PX_PER_S = 36;
+
+/** A shot marker is this wide, and takes clicks up to this far to either side of it when nothing else is near. */
+export const SHOT_PX = 3;
+export const SHOT_SLOP_PX = 5;
+
+/**
+ * How far to either side of its bar a shot marker takes clicks: the full slop when it stands alone, less when
+ * the nearest shot is close, so that a click on one bar never lands on its neighbour's hit area.
+ */
+export function shotSlop(gapToNearestPx: number): number {
+  return Math.max(0, Math.min(SHOT_SLOP_PX, (gapToNearestPx - SHOT_PX) / 2));
+}
+
+/** Which labels (centre `x` and width `w` in px, left to right) to draw so that none runs into the one before it. */
+export function fitLabels(labels: { x: number; w: number }[], gapPx = 2): boolean[] {
+  let right = -Infinity;
+  return labels.map(({ x, w }) => {
+    if (x - w / 2 < right + gapPx) return false;
+    right = x + w / 2;
+    return true;
+  });
+}
 
 /**
  * How a rally block `widthPx` wide shows its number: with its normal padding, centred edge to edge, or not at

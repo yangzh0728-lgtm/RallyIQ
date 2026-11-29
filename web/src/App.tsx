@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BrandMark, Icon, type IconName } from "./components/ui";
+import { BrandMark, Icon, Loading, type IconName } from "./components/ui";
 import { api, UNAUTHORIZED_EVENT, type PublicConfig, type User } from "./lib/api";
 import { Home } from "./pages/Home";
 import { Login } from "./pages/Login";
@@ -23,18 +23,39 @@ function useSession() {
   const [s, setS] = useState<Session>({ state: "loading" });
   useEffect(() => {
     let alive = true;
-    api
-      .getConfig()
-      .then(async (config) => ({ config, user: config.auth ? await api.me() : null }))
-      .then(
-        ({ config, user }) => alive && setS({ state: "ready", config, user }),
-        // Backend unreachable: keep the old behaviour (pages show their own errors / demo link).
-        () => alive && setS({ state: "offline" }),
-      );
-    const onUnauthorized = () => setS((cur) => (cur.state === "ready" ? { ...cur, user: null } : cur));
+    let ready = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // The service may come up after the page (or drop while it loads). Until it has answered once, look again
+    // every few seconds: the pages recover by themselves, and without this a deployment with accounts would
+    // come back to a 401 with no sign-in screen to go to.
+    const check = () => {
+      clearTimeout(timer);
+      api
+        .getConfig()
+        .then(async (config) => ({ config, user: config.auth ? await api.me() : null }))
+        .then(
+          ({ config, user }) => {
+            if (!alive) return;
+            ready = true;
+            setS({ state: "ready", config, user });
+          },
+          () => {
+            if (!alive || ready) return;
+            // Pages show their own errors and the demo link meanwhile.
+            setS((cur) => (cur.state === "offline" ? cur : { state: "offline" }));
+            timer = setTimeout(check, 5000);
+          },
+        );
+    };
+    check();
+    const onUnauthorized = () => {
+      if (ready) setS((cur) => (cur.state === "ready" ? { ...cur, user: null } : cur));
+      else check(); // a 401 means the service is reachable after all, and that accounts are on
+    };
     window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     return () => {
       alive = false;
+      clearTimeout(timer);
       window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     };
   }, []);
@@ -151,7 +172,7 @@ export function App() {
         {session.state === "loading" ? (
           <div className="page-scroll">
             <main className="page">
-              <p className="muted">加载中…</p>
+              <Loading>正在连接…</Loading>
             </main>
           </div>
         ) : m ? (

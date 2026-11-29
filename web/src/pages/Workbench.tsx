@@ -147,8 +147,11 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
   const [selRally, setSelRally] = useState<string | null>(null);
   const [selShot, setSelShot] = useState<string | null>(null);
 
+  const [formatSetting, setFormatSetting] = useState<MatchFormatSetting | null>(null);
   const load = useCallback(() => {
     setError(null);
+    // Part of the same load, so "重试" after a dropped connection also brings back the singles / doubles setting.
+    api.getMatchFormat(video.video_id).then(setFormatSetting, () => setFormatSetting(null));
     Promise.all([api.getOverlay(video.video_id), api.getEvents(video.video_id), api.listCorrections(video.video_id)]).then(
       ([o, e, c]) => {
         setOverlay(o);
@@ -205,10 +208,6 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
     [video.video_id, hardExample],
   );
 
-  const [formatSetting, setFormatSetting] = useState<MatchFormatSetting | null>(null);
-  useEffect(() => {
-    api.getMatchFormat(video.video_id).then(setFormatSetting, () => setFormatSetting(null));
-  }, [video.video_id]);
   const changeFormat = async (f: MatchFormatSetting) => {
     try {
       setFormatSetting(f);

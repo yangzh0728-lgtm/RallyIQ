@@ -407,7 +407,14 @@ export function Home() {
                       aria-label={`删除「${v.filename}」`}
                       onClick={() => {
                         if (!confirm(`删除「${v.filename}」及其全部分析结果？此操作不能撤销。`)) return;
-                        api.deleteVideo(v.video_id).then(refresh, (e: Error) => setError(`删除失败：${briefError(e.message)}`));
+                        api.deleteVideo(v.video_id).then(
+                          () => {
+                            // An earlier failed attempt's message would otherwise outlive the delete that worked.
+                            setError((cur) => (cur?.startsWith("删除失败") ? null : cur));
+                            refresh();
+                          },
+                          (e: Error) => setError(`删除失败：${briefError(e.message)}`),
+                        );
                       }}
                     >
                       <Icon name="trash" />

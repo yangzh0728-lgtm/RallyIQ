@@ -1,9 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from "react";
 import type { PlaybackClock } from "../lib/clock";
 import { formatMs } from "../lib/corrections";
 import { colorOf } from "../lib/players";
 import { SHOT_TYPE_COLOR, SHOT_TYPE_ZH, typeLabel } from "../lib/strokes";
-import { DENSE_PX_PER_S, defaultView, rallyLabelRoom, rulerTicks, TYPES_PX_PER_S, VIEW_LABEL, viewsFor, windowSpan, windowStart, type TimelineView } from "../lib/timeline";
+import {
+  DENSE_PX_PER_S, defaultView, fitLabels, focusRallyId, rallyLabelRoom, rulerTicks, shotSlop, TYPES_PX_PER_S, VIEW_LABEL, viewsFor, windowSpan, windowStart,
+  type TimelineView,
+} from "../lib/timeline";
 import type { Rally, ShotEvent } from "../lib/types";
 import { useClockMs, useClockPlaying, useClockRate } from "../lib/useClock";
 import { Icon } from "./ui";
@@ -32,12 +35,17 @@ export function Timeline(p: Props) {
   const playing = useClockPlaying(p.clock);
   const rate = useClockRate(p.clock);
   const views = viewsFor(p.durationMs);
-  const [view, setView] = useState<TimelineView>(() => defaultView(p.durationMs, window.innerWidth));
-
-  // The rally view keeps showing the last rally while the playhead is between two rallies.
-  const lastRally = useRef<string | null>(null);
-  if (p.selectedRallyId) lastRally.current = p.selectedRallyId;
-  const focus = p.rallies.find((r) => r.rally_id === lastRally.current);
+  const lane = useRef<HTMLDivElement>(null);
+  const laneW = useWidth(lane);
+  // Until the person picks a range, the one that suits this video on this lane; settled at the first
+  // measurement so that resizing the window later does not change the range under them.
+  const [picked, setView] = useState<TimelineView | null>(null);
+  const suited = useRef<TimelineView | null>(null);
+  if (suited.current === null && laneW !== null) suited.current = defaultView(p.durationMs, laneW);
+  const fallback = suited.current ?? defaultView(p.durationMs);
+  const focus = useFocusRally(p.clock, p.rallies);
+  // With no rally left to show (all deleted), the rally view gives way to the suited one.
+  const view = picked === "rally" && !focus ? fallback : (picked ?? fallback);
 
   const span = windowSpan(view);
   const start = useFollowStart(p.clock, span, p.durationMs);
@@ -49,15 +57,17 @@ export function Timeline(p: Props) {
         : [0, p.durationMs];
   const partial = v0 > 0 || v1 < p.durationMs;
 
-  const lane = useRef<HTMLDivElement>(null);
-  const laneW = useWidth(lane);
-  const pxPerS = (laneW / (v1 - v0)) * 1000;
+  const pxPerS = ((laneW ?? 1000) / (v1 - v0)) * 1000;
   const dense = pxPerS < DENSE_PX_PER_S;
-  const showTypes = pxPerS >= TYPES_PX_PER_S;
+  // The rally view always names the strokes, as zooming into a rally always did; other views when there is room.
+  const showTypes = view === "rally" || pxPerS >= TYPES_PX_PER_S;
+  const shotsInView = p.shots.filter((s) => s.t_ms >= v0 && s.t_ms <= v1);
+  const typed = showTypes ? shotsInView.filter((s) => s.shot_type) : [];
+  // Stroke names are 11 px type; one that would run into the name before it is left out (its marker stays).
+  const typeFits = fitLabels(typed.map((s) => ({ x: ((s.t_ms - v0) / 1000) * pxPerS, w: 11 * SHOT_TYPE_ZH[s.shot_type!].length })));
 
   const pct = (ms: number) => `${((ms - v0) / (v1 - v0)) * 100}%`;
   const ofAll = (ms: number) => `${(ms / p.durationMs) * 100}%`;
-  const inView = (ms: number) => ms >= v0 && ms <= v1;
   const frameMs = 1000 / p.fps;
   const ticks = rulerTicks(v0, v1);
   // A label needs room to its right; the last few percent of the ruler only get the tick mark.
@@ -69,7 +79,7 @@ export function Timeline(p: Props) {
 
   return (
     <div className="tl-wrap">
-      <div className="transport">
+      <div className={`transport r${views.length}`}>
         <button className="play" aria-label={playing ? "暂停" : "播放"} title={playing ? "暂停（空格）" : "播放（空格）"} onClick={() => p.clock.toggle()}>
           <Icon name={playing ? "pause" : "play"} />
         </button>
@@ -168,13 +178,14 @@ export function Timeline(p: Props) {
                 </div>
               );
             })}
-          {p.shots
-            .filter((s) => inView(s.t_ms))
-            .map((s) => (
+          {shotsInView.map((s, i) => {
+            // Click room to either side shrinks when the neighbouring shot is close, so a click on one bar never selects the next.
+            const gapMs = Math.min(i > 0 ? s.t_ms - shotsInView[i - 1].t_ms : Infinity, i + 1 < shotsInView.length ? shotsInView[i + 1].t_ms - s.t_ms : Infinity);
+            return (
               <div
                 key={s.shot_id}
                 className={`tl-shot ${s.status}${s.shot_id === p.selectedShotId ? " selected" : ""}`}
-                style={{ left: pct(s.t_ms), background: colorOf(s.hitter) }}
+                style={{ left: pct(s.t_ms), background: colorOf(s.hitter), "--slop": `${shotSlop((gapMs / 1000) * pxPerS)}px` } as CSSProperties}
                 title={`${formatMs(s.t_ms)} · ${s.hitter ?? "击球者未知"} · 置信度 ${Math.round(s.confidence * 100)}%${
                   s.stroke ? ` · ${typeLabel(s.shot_type)}${s.stroke.source === "model" && s.stroke.status !== "ok" ? "（类型待复核）" : ""}` : ""
                 }`}
@@ -183,15 +194,16 @@ export function Timeline(p: Props) {
                   p.onSelectShot(s.shot_id);
                 }}
               />
-            ))}
-          {showTypes &&
-            p.shots
-              .filter((s) => inView(s.t_ms) && s.shot_type)
-              .map((s) => (
+            );
+          })}
+          {typed.map(
+            (s, i) =>
+              typeFits[i] && (
                 <span key={`t-${s.shot_id}`} className="tl-type" style={{ left: pct(s.t_ms), color: SHOT_TYPE_COLOR[s.shot_type!] }}>
                   {SHOT_TYPE_ZH[s.shot_type!]}
                 </span>
-              ))}
+              ),
+          )}
           <Playhead clock={p.clock} v0={v0} v1={v1} />
         </div>
       </div>
@@ -239,9 +251,16 @@ function useFollowStart(clock: PlaybackClock, span: number | null, durationMs: n
   return win.current.start;
 }
 
-/** Width of an element in CSS pixels, kept current as it resizes. Before the first measurement it assumes a typical lane. */
-function useWidth(ref: { current: HTMLElement | null }): number {
-  const [w, setW] = useState(1000);
+/** The rally the rally view shows (see focusRallyId). Re-renders when that rally changes, not on every frame. */
+function useFocusRally(clock: PlaybackClock, rallies: Rally[]): Rally | undefined {
+  const subscribe = useCallback((cb: () => void) => clock.subscribe(cb), [clock]);
+  const id = useSyncExternalStore(subscribe, () => focusRallyId(rallies, clock.ms));
+  return rallies.find((r) => r.rally_id === id);
+}
+
+/** Width of an element in CSS pixels, kept current as it resizes; null until it has been measured (before the first paint). */
+function useWidth(ref: { current: HTMLElement | null }): number | null {
+  const [w, setW] = useState<number | null>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;

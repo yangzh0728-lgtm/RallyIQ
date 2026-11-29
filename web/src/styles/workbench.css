@@ -43,7 +43,12 @@
 .panel .report-hint { margin-top: 8px; }
 
 /* transport + timeline */
-.tl-wrap { display: grid; gap: 4px; }
+.tl-wrap { display: grid; gap: 4px; container: tl / inline-size; }
+/* The shortcut hints are a reminder (the full list is behind "?"): where they would push the transport onto a
+   second row and take height from the video, they go. The widths are what one row needs with 2, 3 and 4 ranges. */
+@container tl (max-width: 960px) { .transport .keys { display: none; } }
+@container tl (max-width: 1020px) { .transport.r3 .keys { display: none; } }
+@container tl (max-width: 1076px) { .transport.r4 .keys { display: none; } }
 .step-btns { display: inline-flex; }
 .step-btns button:first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); }
 .step-btns button:last-child { border-radius: 0 var(--r-sm) var(--r-sm) 0; margin-left: -1px; }

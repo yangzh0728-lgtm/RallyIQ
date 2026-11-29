@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultView, rallyLabelRoom, rulerTicks, viewsFor, windowSpan, windowStart } from "./timeline";
+import { defaultView, fitLabels, focusRallyId, rallyLabelRoom, rulerTicks, shotSlop, viewsFor, windowSpan, windowStart } from "./timeline";
 
 describe("timeline views", () => {
   it("offers a window only when it is clearly shorter than the video", () => {
@@ -8,12 +8,17 @@ describe("timeline views", () => {
     expect(viewsFor(25 * 60_000)).toEqual(["all", "5m", "1m", "rally"]);
   });
 
-  it("opens a clip whole and a full match in the five-minute window", () => {
+  it("opens in the widest view where single shots can still be picked", () => {
     expect(defaultView(75_000)).toBe("all");
-    expect(defaultView(7 * 60_000)).toBe("all");
     expect(defaultView(25 * 60_000)).toBe("5m");
-    expect(defaultView(25 * 60_000, 820)).toBe("1m");
+    // a narrower lane: five minutes would be hairlines, so one minute
+    expect(defaultView(25 * 60_000, 880)).toBe("1m");
     expect(defaultView(75_000, 820)).toBe("all");
+    // seven minutes fits whole on a wide lane, and needs the one-minute window on a laptop
+    expect(defaultView(7 * 60_000, 1312)).toBe("all");
+    expect(defaultView(7 * 60_000, 1152)).toBe("1m");
+    // nothing closer is offered for a short clip on a tiny lane: it stays whole
+    expect(defaultView(80_000, 200)).toBe("all");
     // The default is always one of the offered views.
     for (const d of [10_000, 91_000, 450_000, 450_001, 3_600_000]) expect(viewsFor(d)).toContain(defaultView(d));
   });
@@ -35,6 +40,55 @@ describe("windowStart", () => {
     expect(windowStart(2_000, 60_000, D)).toBe(0);
     expect(windowStart(D - 1_000, 60_000, D)).toBe(D - 60_000);
     expect(windowStart(D, 300_000, D)).toBe(D - 300_000);
+  });
+});
+
+describe("focusRallyId", () => {
+  const rallies = [
+    { rally_id: "a", start_ms: 1_000, end_ms: 9_000 },
+    { rally_id: "b", start_ms: 15_000, end_ms: 22_000 },
+    { rally_id: "c", start_ms: 900_000, end_ms: 910_000 },
+  ];
+  it("is the rally under the playhead", () => {
+    expect(focusRallyId(rallies, 1_000)).toBe("a");
+    expect(focusRallyId(rallies, 20_000)).toBe("b");
+  });
+  it("between rallies is the nearer one, the next one on a tie", () => {
+    expect(focusRallyId(rallies, 10_000)).toBe("a");
+    expect(focusRallyId(rallies, 12_000)).toBe("b");
+    expect(focusRallyId(rallies, 14_000)).toBe("b");
+  });
+  it("follows a jump across the match instead of staying on a rally visited earlier", () => {
+    expect(focusRallyId(rallies, 899_000)).toBe("c");
+    expect(focusRallyId(rallies, 0)).toBe("a");
+    expect(focusRallyId(rallies, 1_500_000)).toBe("c");
+  });
+  it("moves to a neighbour when the rally under the playhead is deleted, and is null with no rallies", () => {
+    expect(focusRallyId([rallies[0], rallies[2]], 20_000)).toBe("a");
+    expect(focusRallyId([], 20_000)).toBeNull();
+  });
+});
+
+describe("shotSlop", () => {
+  it("gives a lone marker the full click room and a crowded one only what the spacing allows", () => {
+    expect(shotSlop(Infinity)).toBe(5);
+    expect(shotSlop(13)).toBe(5);
+    expect(shotSlop(5.5)).toBe(1.25);
+    expect(shotSlop(3)).toBe(0);
+    expect(shotSlop(2)).toBe(0);
+  });
+  it("never lets two neighbours' hit areas overlap", () => {
+    for (const gap of [3.5, 4.4, 6, 9, 12.9]) expect(2 * shotSlop(gap) + 3).toBeLessThanOrEqual(gap);
+  });
+});
+
+describe("fitLabels", () => {
+  it("draws every label when they are apart and skips one that would run into the one before", () => {
+    expect(fitLabels([{ x: 20, w: 22 }, { x: 60, w: 22 }, { x: 100, w: 33 }])).toEqual([true, true, true]);
+    expect(fitLabels([{ x: 20, w: 22 }, { x: 35, w: 22 }, { x: 60, w: 22 }])).toEqual([true, false, true]);
+  });
+  it("measures from the last label drawn, not the last one skipped", () => {
+    expect(fitLabels([{ x: 20, w: 22 }, { x: 30, w: 22 }, { x: 40, w: 22 }, { x: 50, w: 22 }])).toEqual([true, false, false, true]);
   });
 });
 

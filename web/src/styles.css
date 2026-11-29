@@ -544,7 +544,7 @@ td.num, th.num { text-align: right; }
 .tl-rally.needs_review.selected { border-style: solid; }
 .tl-rally.human { background: rgba(198, 242, 78, 0.13); border-color: var(--accent-line); }
 .tl-shot { position: absolute; top: 38px; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 2px; }
-.tl-shot::before { content: ""; position: absolute; inset: -5px -5px; }
+.tl-shot::before { content: ""; position: absolute; inset: -5px calc(-1 * var(--slop, 5px)); }
 .tl-shot:hover { transform: scaleY(1.2); }
 .tl-shot.needs_review::after { content: ""; position: absolute; top: -5px; left: -1px; width: 5px; height: 5px; border-radius: 50%; background: var(--warn); }
 .tl-shot.selected { outline: 2px solid #fff; outline-offset: 1px; }
