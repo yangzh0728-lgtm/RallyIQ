@@ -125,3 +125,20 @@
 - Stopped the agent waiting on a permission prompt and re-ran its check Read-only / instead of waiting for sam.
 - v12-D (kwyoke, no licence) skipped / sam's licensed-data rule.
 - Speed ideas (single decode, Core ML FP16 TrackNet): not changed in shared pipeline code this round; noted for pipeline owners.
+- F label alignment (pre-registered rule): learn_hits.estimate_offset on 40 FB clips: rule candidates a median 1.89 frames
+  after the FB start_frame (ShuttleSet clips: -1.0, as before) -> all FB hit times +2 frames (67 ms), in both label folders.
+  Leakage guard kept 56 of 70 FB matches (14 share a player pair with ShuttleSet). F2 queued in the runner after H.
+
+## H / C / F2 results (pre-registered; tune.py, nested dead-ball models, 25 own videos = old 17 + new 8)
+| arm | all 25 | old 17 | new 8 | qa6 |
+|---|---|---|---|---|
+| shipped v3b (LOVO lovo_B5; full.json for videos it never saw) | 0.8786 | 0.8604 | 0.8890 | 0.6920 |
+| H: v3b recipe on old + new labels (LOVO) | 0.8711 [-0.0175, +0.0024] | 0.8518 | 0.8823 | 0.6610 [-0.065, -0.003] |
+| C: H + 176 rotated/degraded ShuttleSet copies | 0.8721 [-0.0144, +0.0008] | 0.8508 | 0.8845 | 0.6639 [-0.045, -0.013] |
+| F2: H + 112 FineBadminton clips | 0.8684 [-0.0210, -0.0011] | 0.8496 | 0.8794 | 0.6580 |
+-> none ships (all point estimates below v3b, qa6 drops). Even on the 8 new videos, which v3b never saw, models that saw the
+other 7 new videos are not better. Fresh set not run (no arm passed the primary rule).
+- F1 (broadcast TCN, grouped 5-fold by match, harness decode): R3 arm reproduces v10 exactly (0.8626); + FineBadminton clips
+  0.7653, diff -0.0973 CI [-0.116, -0.078] -> not shipped. Likely cause (not tested): FB "start_frame" is a segment start, not
+  a contact frame, with a variable lead; a constant +2 frame shift does not fix per-hit timing noise of several frames, which
+  the +-1 frame TCN target punishes. Production-path check skipped (harness already far below).

@@ -94,3 +94,15 @@ ShuttleSet test clips); ship only if CI > 0 and no gate drops. One variant per i
 - D (kwyoke/Badminton-hit-detection): NOT used: no licence, and sam's standing rule (2026-11-28 08:03) is licensed data only;
   recorded in DECISIONS.
 - E (RGB spotting model): planned only after A-C report.
+
+## v12 amendment (2026-11-29 ~00:10 UTC, after H/C/F2 results, before any A-C result; code reading only)
+- A-rel already exists: the shipped v3b features include toward_in / away_out (shuttle motion relative to the best player,
+  learned.py EXTRA_FEATURES, train_v3). Only the court-plane variant is new -> A = A-court only: dir/speed in/out in court
+  metres via the calibration homography (shuttle height ignored, i.e. the ground projection), added to v2+all.
+- B1 already exists: v3b uses p_swing_hitter / p_swing_other (pose swing model) and the production swing veto; wv_* (wrist
+  speed) was tested in train_v8 (no gain). B2 (one hit per swing segment) overlaps the alternation programme, which already
+  removes same-side repeats; kept as a cheap post-rule test on v3b (B2 only).
+- C as stated does not apply: candidates are non-max-suppressed at >= min_hit_gap_ms (280 ms) BEFORE scoring, so a Gaussian
+  of sigma 2-4 frames (67-133 ms) on the candidate score series gives neighbour weights exp(-(280/sigma)^2/2) <= 0.11: peaks
+  are unchanged. Per-frame scoring + smoothing is what the v10 TCN does (R: lost on own footage). C is dropped, not run.
+- Base for A and B2: the shipped v3b (no v11 arm won). A is a retrain -> it must also beat v3b, not just H.
