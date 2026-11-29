@@ -1,3 +1,29 @@
+# STOPPED 2026-11-29 (23:40 UTC, on sam's request)
+
+**Finished**
+- v11: 8 new own videos labelled whole-length (962 hits, 10% second pass); H / C / F2 / F1 retrains all lost to v3b; nothing shipped.
+- v12 audit: locked split (evaluation/own_split.json), test guard in amateur_hits.py, B2 one-swing merge kept off (dev CI [0.0000,+0.0052]).
+- v13 on DEV only: I 0.8490 -> 0.8418 (CI [-0.011,-0.002]), B3 0.8490 -> 0.8474 (CI [-0.011,+0.003]), G-post lost; none shipped. Z2 retrain finished (not yet scored).
+- Locked-test hard-view videos (3505, 0255, 0256, 0257, 0312_01, 0302_01, 0302_05): dense pass incl. serves done for all rows
+  (2,474 lines; 1,002 hits) -> train_v11/labels/raw/<KEY>.txt (T7). Refine sheets (75 gap/missed rows) and 10% pass-2 sheets (249 rows) built.
+  NOT scored, not frozen yet.
+
+**Interrupted**
+- Z1 (broadcast TCN + AICUP, runner job z1_feats_kf): features built, final step crashed on a SyntaxError in
+  train_v11/scripts/kf_ac.py line 66 (unclosed parenthesis). Marked failed_or_stopped in queue/state.json.
+- Runner (pid 15156) stopped with kill; no runner child jobs left. Downloads: none running (HeartFlow still pending sam's yt-dlp command).
+- Test labels: refine pass and independent second pass not run; sha256 freeze not done.
+- v13 F (serve-anchor rally split) not started.
+
+**Resume steps**
+1. Fix kf_ac.py line 66, re-queue z1_feats_kf (runner: `cd /Volumes/T7/RallyIQ_training/queue && nohup python3 runner.py &`), check with match_boot.py.
+2. Score Z2 on dev (21 videos, labels/own_dev_eval.json, session bootstrap) vs v3b.
+3. Test labels: label review/sheets/<KEY>__refine (refine lines -> labels/raw/<KEY>.refine.txt) and <KEY>__pass2
+   (independent, -> labels/pass2/), run scripts/agree.py, then convert.py -> labels/test_hardview.json and record its sha256 in
+   PLAN.md before any scoring. Score test once per round only (RALLYIQ_SCORE_TEST=1). Sub-agents: Read-only, return text; I save it.
+4. Sheets need ~/RallyIQ/.venv/bin/python (system python3 has no cv2).
+5. v13 F, then REPORT for v12/v13.
+
 # train-v11 log (started ~22:00 UTC 2026-11-27; claude/train-v11 from claude/train-v10 fc0ba15). Plan: PLAN.md.
 
 ## Step 1: candidates
