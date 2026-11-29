@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { PlaybackClock } from "../lib/clock";
 import { formatMs } from "../lib/corrections";
 import { colorOf, labelOf } from "../lib/players";
@@ -18,39 +18,46 @@ interface Props {
 export function StrokePanel({ shots, rally, rallyNo, clock }: Props) {
   const t = useClockMs(clock);
   const [scope, setScope] = useState<"all" | "rally">("all");
-  const inScope = scope === "rally" && rally ? shots.filter((s) => s.rally_id === rally.rally_id) : shots;
-  const stats = strokeStats(inScope, PLAYER_IDS);
-  const latest = rally ? [...shots].reverse().find((s) => s.rally_id === rally.rally_id && s.t_ms <= t + 1) : undefined;
-  const anyTyped = shots.some((s) => s.stroke);
+  // This panel re-renders on every frame for the "latest stroke" line: everything that only depends on the
+  // shots is worked out once, so a full match (a thousand shots or more) costs no more per frame than a clip.
+  const rallyId = rally?.rally_id;
+  const rallyShots = useMemo(() => (rallyId ? shots.filter((s) => s.rally_id === rallyId) : []), [shots, rallyId]);
+  const stats = useMemo(() => strokeStats(scope === "rally" && rallyId ? rallyShots : shots, PLAYER_IDS), [scope, rallyId, rallyShots, shots]);
+  const anyTyped = useMemo(() => shots.some((s) => s.stroke), [shots]);
+  let latest: ShotEvent | undefined;
+  for (const s of rallyShots) if (s.t_ms <= t + 1) latest = s;
 
   return (
     <div className="panel small">
-      <div className="row" style={{ marginBottom: 6 }}>
-        <h3 style={{ margin: 0 }}>击球类型</h3>
+      <div className="panel-head">
+        <h3>击球类型</h3>
         <span className="spacer" />
-        <button className={scope === "all" ? "active" : ""} onClick={() => setScope("all")}>
-          整场
-        </button>
-        <button className={scope === "rally" ? "active" : ""} disabled={!rally} onClick={() => setScope("rally")}>
-          {rally ? `回合 ${rallyNo}` : "当前回合"}
-        </button>
+        <span className="seg" role="group" aria-label="范围">
+          <button className={scope === "all" ? "on" : ""} aria-pressed={scope === "all"} onClick={() => setScope("all")}>
+            整场
+          </button>
+          <button className={scope === "rally" ? "on" : ""} aria-pressed={scope === "rally"} disabled={!rally} onClick={() => setScope("rally")}>
+            {rally ? `回合 ${rallyNo}` : "当前回合"}
+          </button>
+        </span>
       </div>
       {!anyTyped && <div className="muted">还没有击球类型结果（重新分析后会出现）。</div>}
       {anyTyped && (
         <>
-          <div className="row" style={{ marginBottom: 8 }}>
-            <span className="muted">最近一拍</span>
-            <span className="spacer" />
-            {latest ? (
-              <>
-                <span className="dot" style={{ background: colorOf(latest.hitter) }} />
-                <span>{labelOf(latest.hitter)}</span>
-                <TypeChip shot={latest} />
-                <span className="muted mono">{formatMs(latest.t_ms)}</span>
-              </>
-            ) : (
-              <span className="muted">—</span>
-            )}
+          <div className="kv latest-shot">
+            <span className="k">最近一拍</span>
+            <span className="v">
+              {latest ? (
+                <>
+                  <span className="dot" style={{ background: colorOf(latest.hitter) }} />
+                  <span>{labelOf(latest.hitter)}</span>
+                  <TypeChip shot={latest} />
+                  <span className="muted mono">{formatMs(latest.t_ms)}</span>
+                </>
+              ) : (
+                <span className="muted">—</span>
+              )}
+            </span>
           </div>
           {latest?.stroke?.detail && (
             <div className="stroke-detail">
@@ -68,8 +75,8 @@ export function StrokePanel({ shots, rally, rallyNo, clock }: Props) {
           {stats.map((st) => {
             const max = Math.max(1, ...st.counts.map((c) => c.n));
             return (
-              <div key={st.player} style={{ marginBottom: 8 }}>
-                <div className="row">
+              <div key={st.player} className="stroke-player">
+                <div className="row nowrap">
                   <span className="dot" style={{ background: colorOf(st.player) }} />
                   <b>{labelOf(st.player)}</b>
                   <span className="spacer" />

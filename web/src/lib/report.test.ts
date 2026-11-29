@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyCorrections } from "./corrections";
-import { compareRows, leadSeries, rallyLog } from "./flow";
+import { compareRows, gameOfRallies, leadSeries, rallyLog } from "./flow";
 import { generateMock } from "./mock";
 import { clock, fmtValue, indexStats, isMetric, mockCoach, mockStats, reportMarkdown, styleMarkdown } from "./report";
 import type { EventsResult, PlayerStyle } from "./types";
@@ -104,6 +104,21 @@ describe("match flow", () => {
     expect(rallies[0].last_shot_type).toBe("杀球");
     expect(rallies[0].mean_interval_s).toBe(0.8);
     expect(leadSeries(rallies, ["P1", "P2"]).map((x) => x.lead).slice(0, 2)).toEqual([-1, -2]);
+  });
+
+  it("places a rally without a point in the game it was played in", () => {
+    const g = (...xs: (number | null)[]) => gameOfRallies(xs.map((game_no) => ({ game_no })));
+    // inside a game, and before the first point
+    expect(g(null, 1, null, 1)).toEqual([1, 1, 1, 1]);
+    // after the point that ended game 1 it is already game 2
+    expect(g(1, null, 2, 2)).toEqual([1, 2, 2, 2]);
+    // after the last point of the match it stays in that game
+    expect(g(1, 2, null, null)).toEqual([1, 2, 2, 2]);
+    expect(g(null, null)).toEqual([null, null]);
+    expect(g()).toEqual([]);
+    // on a rebuilt log: 21 points for game 1, one for game 2, then a rally nobody won
+    const { rallies } = rallyLog(ev([...Array(21).fill("P2"), null, "P1", null]));
+    expect(gameOfRallies(rallies).slice(20)).toEqual([1, 2, 2, 2]);
   });
 
   it("demo stats carry a rally log and a comparison", () => {
