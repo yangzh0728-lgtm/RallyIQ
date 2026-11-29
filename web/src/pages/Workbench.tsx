@@ -419,8 +419,9 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
           </>
         }
       />
-      <div className={`wb${showInfo ? "" : " no-info"}`}>
-        <aside className="wb-left" hidden={!showInfo}>
+      <main className={`wb${showInfo ? "" : " no-info"}`}>
+        <aside className="wb-left" aria-label="分析信息" hidden={!showInfo}>
+          <h2 className="sr-only">分析信息</h2>
           <div className="panel">
             <div className="panel-head">
               <h3>分析概览</h3>
@@ -462,6 +463,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
               <span className="v">
                 <select
                   className="small"
+                  aria-label="比赛类型"
                   value={formatSetting ?? "auto"}
                   disabled={formatSetting === null}
                   title="自动识别不对时手动指定；会从球员识别开始重新分析"
@@ -509,7 +511,8 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
           <StrokePanel shots={events.shots} rally={rally} rallyNo={rally ? rallyNo(rally.rally_id) : null} clock={clock} />
         </aside>
 
-        <section className="wb-center">
+        <section className="wb-center" aria-label="回放画面">
+          <h2 className="sr-only">回放画面</h2>
           <div className="stage-bar">
             <div className="seg" role="group" aria-label="画面" title="原画 / AI 标注切换">
               <button className={layers.ai ? "on" : ""} aria-pressed={layers.ai} onClick={() => setAi(true)}>
@@ -562,7 +565,8 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
           )}
         </section>
 
-        <aside className="wb-right">
+        <aside className="wb-right" aria-label="回合与击球修正">
+          <h2 className="sr-only">回合与击球修正</h2>
           <MiniMap overlay={overlay} clock={clock} />
           <CorrectionPanel
             rally={rally}
@@ -616,7 +620,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
           </div>
         </aside>
 
-        <footer className="wb-timeline">
+        <footer className="wb-timeline" aria-label="播放控制与时间轴">
           <Timeline
             durationMs={meta.duration_ms}
             rallies={events.rallies}
@@ -633,7 +637,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
             onSelectShot={seekShot}
           />
         </footer>
-      </div>
+      </main>
       {showKeys && <ShortcutHelp onClose={() => setShowKeys(false)} />}
     </>
   );

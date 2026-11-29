@@ -27,8 +27,9 @@ function clock(ms: number): string {
   return h ? `${h}:${pad2(m)}:${pad2(s % 60)}` : `${m}:${pad2(s % 60)}`;
 }
 
-/** Total footage: minutes below one hour, h:mm from there. */
+/** Total footage: seconds below one minute, minutes below one hour, h:mm from there. */
 function footage(ms: number): { value: string; unit: string } {
+  if (ms > 0 && ms < 59_500) return { value: String(Math.round(ms / 1000)), unit: "秒" };
   const min = ms / 60_000;
   if (min < 60) return { value: min > 0 && min < 10 ? (Math.round(min * 10) / 10).toString() : String(Math.round(min)), unit: "分钟" };
   const total = Math.round(min);
@@ -190,7 +191,6 @@ export function Home() {
             className={`dropzone ${over ? "over" : ""}${upload ? " busy" : ""}`}
             role="button"
             tabIndex={0}
-            aria-label="上传视频：拖入文件，或点击选择"
             onClick={pick}
             onKeyDown={(e) => {
               if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;

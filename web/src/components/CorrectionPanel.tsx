@@ -50,7 +50,7 @@ function StrokeEditor({ shot, busy, submit }: { shot: ShotEvent; busy: boolean; 
         {st?.source === "model" && <span className="muted mono">{Math.round(st.confidence * 100)}%</span>}
       </div>
       <div className="row small nowrap">
-        <select className="small grow" disabled={busy} value={shot.shot_type ?? ""} title="改成正确的击球类型（追加修正，原始预测保留）" onChange={(e) => set((e.target.value || null) as ShotType | null)}>
+        <select className="small grow" disabled={busy} value={shot.shot_type ?? ""} aria-label="击球类型" title="改成正确的击球类型（追加修正，原始预测保留）" onChange={(e) => set((e.target.value || null) as ShotType | null)}>
           <option value="">未判定</option>
           {SHOT_TYPES.map((t) => (
             <option key={t} value={t}>
@@ -145,6 +145,7 @@ export function CorrectionPanel(p: Props) {
             <span className="v">
               <select
                 className="small"
+                aria-label="得分方"
                 disabled={p.busy}
                 value={r.winner ?? ""}
                 onChange={(e) => p.submit({ op: "set_rally_winner", payload: { rally_id: r.rally_id, winner: (e.target.value || null) as PlayerId | TeamId | null } })}
@@ -189,7 +190,7 @@ export function CorrectionPanel(p: Props) {
           <h3>击球</h3>
           {p.shots.length > 0 && <span className="pill">{p.shots.length}</span>}
           <span className="spacer" />
-          <select className="small" disabled={p.busy} value="" title="模型漏掉了一拍（漏检）时使用：在当前帧补上这一拍" onChange={(e) => e.target.value && p.submit({ op: "add_shot", payload: { frame, hitter: e.target.value as PlayerId } })}>
+          <select className="small" disabled={p.busy} value="" aria-label="在当前帧加一拍：选择击球者" title="模型漏掉了一拍（漏检）时使用：在当前帧补上这一拍" onChange={(e) => e.target.value && p.submit({ op: "add_shot", payload: { frame, hitter: e.target.value as PlayerId } })}>
             <option value="">＋ 在当前帧加一拍</option>
             {PLAYER_IDS.map((id) => (
               <option key={id} value={id}>
@@ -260,6 +261,7 @@ export function CorrectionPanel(p: Props) {
           {doubles ? (
             <select
               className="small"
+              aria-label="从此帧起交换球员"
               disabled={p.busy}
               value=""
               title="球员 ID 跟错时使用：从当前帧起交换两人的 ID"

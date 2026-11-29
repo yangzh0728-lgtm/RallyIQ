@@ -97,7 +97,7 @@ export function App() {
   const videoBase = m ? `#/videos/${m[1]}` : null;
   return (
     <div className={`app${collapsed ? " nav-collapsed" : ""}`}>
-      <aside className="nav">
+      <aside className="nav" aria-label="主导航">
         <a href="#/" className="brand" title="RallyIQ">
           <BrandMark />
           <span className="hide-collapsed">
