@@ -49,7 +49,7 @@ from ..contracts import (
     ShotFootwork,
 )
 from .sole import PLAYER_LENGTH_M, Sole, angle_between, attach_feet, plant_sole, toe_angle_deg
-from .tracks import Run, _odd, _segments, build_runs, smooth
+from .tracks import Run, _odd, _segments, build_runs, smooth, topdown_ankles
 
 STEP_MIN_M = 0.18
 BASE = (COURT_WIDTH_M / 2, 3.6)  # own-half frame: centre line, ~1 m behind the short service line
@@ -245,7 +245,7 @@ class Footwork:
                  fps: float = 30.0, feet: FootLandmarks | None = None):
         self.events = events
         self.fps = fps
-        self.runs = build_runs(players, calibration, fps) if players is not None else []
+        self.runs = build_runs(players, calibration, fps, ankles=topdown_ankles(feet)) if players is not None else []
         attach_feet(self.runs, feet)
         self.by_pid: dict[str, list[Run]] = {}
         for r in self.runs:

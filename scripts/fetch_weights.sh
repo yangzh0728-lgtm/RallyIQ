@@ -2,7 +2,8 @@
 # Download every model the analysis worker needs into $WEIGHTS_DIR (default ./weights):
 #   pose.onnx               RTMO (Apache-2.0), variant $POSE_VARIANT = rtmo-s | rtmo-m
 #   shuttle/heatmap.pt      shuttle heatmap checkpoint (MIT, rallyiq/perception/shuttle/LICENSE-THIRD-PARTY)
-#   feet.tflite             heel / toe landmarks: BlazePose GHUM "heavy" from MediaPipe's model bucket (Apache-2.0)
+#   feet.onnx               ankle / heel / toe: RTMPose-m halpe26 256x192 top-down (OpenMMLab; preferred by the feet stage)
+#   feet.tflite             heel / toe landmarks: BlazePose GHUM "heavy" from MediaPipe's model bucket (Apache-2.0, fallback)
 # Used by docker/worker.Dockerfile; scripts/mac_e2e.sh does the same for a local Mac.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -51,6 +52,32 @@ EOF
   rm -rf "$tmp"
 fi
 echo "feet: $WEIGHTS_DIR/feet.tflite"
+
+# Ankle / heel / toe, preferred: RTMPose-m halpe26 (top-down, 26 keypoints incl. heels and toes). Code
+# Apache-2.0; the body7 training mix includes Halpe, whose terms are non-commercial (same caveat as the RTMO
+# body7 weights above). Set FEET_TOPDOWN=0 to skip it and use BlazePose only.
+FEET_ONNX_URL="https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7-halpe26_700e-256x192-4d3e73dd_20230605.zip"
+FEET_ONNX_SHA256=26f3a19e61304a600dfb82d1001d41d24343b89fc70a33ffc84657e0b0bf2ecf
+if [ "${FEET_TOPDOWN:-1}" = "1" ] && ! python - "$WEIGHTS_DIR/feet.onnx" "$FEET_ONNX_SHA256" <<'EOF'
+import hashlib, sys
+try:
+    sys.exit(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != sys.argv[2])
+except OSError:
+    sys.exit(1)
+EOF
+then
+  tmp="$(mktemp -d)"
+  curl -fL --retry 3 -o "$tmp/feet.zip" "$FEET_ONNX_URL"
+  unzip -q -o "$tmp/feet.zip" -d "$tmp/x"
+  f="$(find "$tmp/x" -name end2end.onnx | head -1)"
+  python - "$f" "$FEET_ONNX_SHA256" <<'EOF' || { echo "feet.onnx: unexpected checksum" >&2; exit 1; }
+import hashlib, sys
+sys.exit(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest() != sys.argv[2])
+EOF
+  mv "$f" "$WEIGHTS_DIR/feet.onnx"
+  rm -rf "$tmp"
+fi
+[ -s "$WEIGHTS_DIR/feet.onnx" ] && echo "feet (top-down): $WEIGHTS_DIR/feet.onnx"
 
 if [ ! -s "$WEIGHTS_DIR/shuttle/heatmap.pt" ]; then
   python -m pip install -q gdown

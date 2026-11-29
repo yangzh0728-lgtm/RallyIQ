@@ -551,13 +551,14 @@ class FeetFrame(Contract):
 
 
 class FootLandmarks(Contract):
-    """Stage ``feet`` output: heel and toe keypoints of every tracked player during the rallies, from a
-    single-person landmark model run on each player's box (BlazePose GHUM, Apache-2.0). Empty when the
-    model is not installed; footwork then falls back to the ankles."""
+    """Stage ``feet`` output: ankle, heel and toe keypoints of every tracked player during the rallies, from a
+    single-person model run on each player's box (RTMPose halpe26 top-down, or BlazePose GHUM). With an
+    ``rtmpose`` model its ankles also replace the full-frame pose ankles in footwork. Empty when no model
+    is installed; footwork then falls back to the pose model's ankles."""
 
     schema_version: str = SCHEMA_VERSION
     video_id: str
-    model: str | None = Field(default=None, description="foot model name@version; null = not run")
+    model: str | None = Field(default=None, description="foot model name:file (rtmpose-halpe26 or blazepose-*); null = not run")
     frames: list[FeetFrame] = Field(default_factory=list)
 
 

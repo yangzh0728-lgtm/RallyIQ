@@ -1,4 +1,4 @@
-"""Stage ``feet``: heel and toe keypoints of each tracked player, during the rallies.
+"""Stage ``feet``: ankle, heel and toe keypoints of each tracked player, during the rallies.
 
 Runs the foot landmark model (``model.py``) on every player box from the ``players`` stage, on the
 frames of each rally (plus ``MARGIN_S`` either side; the whole video when there are no rallies yet).
@@ -95,15 +95,15 @@ def run(ctx: StageContext) -> FootLandmarks:
     players = ctx.players
     if players is None or not players.frames or demo_mode(ctx) or str(ctx.config.get("feet", "auto")).lower() == "off":
         return empty
-    from .model import FootLandmarker, find_foot_model, model_name, runtime_available
+    from .model import find_foot_model, is_topdown, load_landmarker, model_name, runtime_available
 
     path = find_foot_model(ctx.config.get("foot_model"))
-    if not path or not runtime_available():
+    if not path or not runtime_available(path):
         log.warning("feet: %s; footwork will use the ankles only",
                     "no foot model (scripts/fetch_weights.sh or RALLYIQ_FOOT_MODEL)" if not path
-                    else "no TFLite runtime (pip install ai-edge-litert)")
+                    else "no onnxruntime" if is_topdown(path) else "no TFLite runtime (pip install ai-edge-litert)")
         return empty
-    lm = FootLandmarker(path)
+    lm = load_landmarker(path)
     events = ctx.events
     spans = [(r.start_frame, r.end_frame) for r in events.rallies] if events is not None else []
     wanted = wanted_frames(spans, meta.fps, meta.frame_count)

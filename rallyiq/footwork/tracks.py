@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from ..contracts import CourtCalibration, PlayerTracks
+from ..contracts import CourtCalibration, FootLandmarks, PlayerTracks
 
 L_ANKLE, R_ANKLE = 15, 16
 MIN_ANKLE_CONF = 0.3
@@ -194,9 +194,25 @@ def _fix_swaps(feet: np.ndarray) -> np.ndarray:
     return out
 
 
+def topdown_ankles(feet: FootLandmarks | None) -> dict[tuple[int, str], np.ndarray]:
+    """Ankles from a top-down foot model (``FootLandmarks.model`` starting with ``rtmpose``), keyed by
+    (frame, player id): (2, 3) [x, y, conf], model left / right. Empty for BlazePose or no feet stage.
+
+    The top-down model sees each player at the crop's full resolution instead of RTMO's 640 px frame,
+    so its ankles sit still on a planted foot: on sam's footage the planted-foot wander drops from 0.036
+    to 0.022 m (near) and 0.089 to 0.061 m (far), see ``README.md``."""
+    if feet is None or not feet.frames or not str(feet.model or "").startswith("rtmpose"):
+        return {}
+    return {(f.frame, p.player_id): np.asarray(p.ankle, dtype=float)
+            for f in feet.frames for p in f.players if p.player_id}
+
+
 def build_runs(players: PlayerTracks, calibration: CourtCalibration | None, fps: float,
-               player_ids: tuple[str, ...] = ("P1", "P2", "P3", "P4")) -> list[Run]:
-    """Foot tracks of every identified player, split where tracking or the camera breaks."""
+               player_ids: tuple[str, ...] = ("P1", "P2", "P3", "P4"),
+               ankles: dict[tuple[int, str], np.ndarray] | None = None) -> list[Run]:
+    """Foot tracks of every identified player, split where tracking or the camera breaks.
+
+    ``ankles`` (from ``topdown_ankles``) replace the pose model's ankles in the frames it covers."""
     if calibration is None:
         return []
     per: dict[str, list[tuple[int, np.ndarray, np.ndarray]]] = {}
@@ -205,8 +221,10 @@ def build_runs(players: PlayerTracks, calibration: CourtCalibration | None, fps:
             if p.player_id not in player_ids or p.interpolated or len(p.keypoints) < 17 or p.on_court is False:
                 continue
             k = np.asarray(p.keypoints, dtype=float)
-            feet = k[[L_ANKLE, R_ANKLE], :2].copy()
-            feet[k[[L_ANKLE, R_ANKLE], 2] < MIN_ANKLE_CONF] = np.nan
+            a = ankles.get((pf.frame, p.player_id)) if ankles else None
+            ak = a if a is not None else k[[L_ANKLE, R_ANKLE]]
+            feet = ak[:, :2].copy()
+            feet[ak[:, 2] < MIN_ANKLE_CONF] = np.nan
             per.setdefault(p.player_id, []).append((pf.frame, feet, np.asarray(p.bbox, dtype=float)))
     runs: list[Run] = []
     max_fill = max(1, int(round(MAX_FILL_S * fps)))

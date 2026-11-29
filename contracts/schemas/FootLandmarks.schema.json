@@ -113,7 +113,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Stage ``feet`` output: heel and toe keypoints of every tracked player during the rallies, from a\nsingle-person landmark model run on each player's box (BlazePose GHUM, Apache-2.0). Empty when the\nmodel is not installed; footwork then falls back to the ankles.",
+  "description": "Stage ``feet`` output: ankle, heel and toe keypoints of every tracked player during the rallies, from a\nsingle-person model run on each player's box (RTMPose halpe26 top-down, or BlazePose GHUM). With an\n``rtmpose`` model its ankles also replace the full-frame pose ankles in footwork. Empty when no model\nis installed; footwork then falls back to the pose model's ankles.",
   "properties": {
     "schema_version": {
       "default": "0.2.0",
@@ -134,7 +134,7 @@
         }
       ],
       "default": null,
-      "description": "foot model name@version; null = not run",
+      "description": "foot model name:file (rtmpose-halpe26 or blazepose-*); null = not run",
       "title": "Model"
     },
     "frames": {
