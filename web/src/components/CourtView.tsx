@@ -2,15 +2,20 @@ import type { ReactNode } from "react";
 import { COURT_L, COURT_W, courtLinesM, NET_LINE_M } from "../lib/court";
 
 const PAD = 0.6;
+/** Height of the caption strip under the court, in screen pixels. */
+const LABEL_PX = 18;
 
 /**
  * Top-down court. Children draw in court metres (y = 0 near baseline); the group is flipped so the
  * near side (camera side) is at the bottom, matching the video.
  */
 export function CourtView({ children, height = 300 }: { children?: ReactNode; height?: number }) {
+  // The drawing is in metres, so the caption is sized through the scale to stay 11 px at any height.
+  const mPerPx = (COURT_L + PAD * 2) / Math.max(1, height - LABEL_PX);
+  const band = LABEL_PX * mPerPx;
   return (
     <svg
-      viewBox={`${-PAD} ${-PAD} ${COURT_W + PAD * 2} ${COURT_L + PAD * 2}`}
+      viewBox={`${-PAD} ${-PAD} ${COURT_W + PAD * 2} ${COURT_L + PAD * 2 + band}`}
       className="court-svg"
       style={{ height }}
     >
@@ -31,7 +36,7 @@ export function CourtView({ children, height = 300 }: { children?: ReactNode; he
           strokeDasharray="0.15 0.08"
         />
       </g>
-      <text x={-PAD + 0.15} y={COURT_L + PAD - 0.15} fontSize={0.35} fill="#ffffff80">
+      <text x={COURT_W / 2} y={COURT_L + PAD + band - 6 * mPerPx} fontSize={11 * mPerPx} textAnchor="middle" fill="#ffffffb3">
         近端（机位）
       </text>
     </svg>
