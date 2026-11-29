@@ -246,13 +246,20 @@ const COMPARE_ROWS = 12;
 export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId: string; id?: string }) {
   const rallies = stats.rallies ?? [];
   const [filter, setFilter] = useState<Filter>("all");
+  // A match of several games can be read one game at a time; null is the whole match.
+  const [game, setGame] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
   const sides = useMemo(() => [...new Set(rallies.map((r) => r.winner).filter((w): w is NonNullable<typeof w> => !!w))].sort(), [rallies]);
+  const games = useMemo(() => [...new Set(rallies.map((r) => r.game_no).filter((g): g is number => g != null))].sort((a, b) => a - b), [rallies]);
   if (!rallies.length) return null;
   const maxShots = Math.max(1, ...rallies.map((r) => r.shots));
-  const shown = rallies.filter((r: RallyLine) =>
-    filter === "all" ? true : filter === "long" ? r.shots >= 7 : filter === "short" ? r.shots <= 4 : r.winner === filter,
+  const inGame = games.length > 1 && game != null && games.includes(game) ? game : null;
+  const shown = rallies.filter(
+    (r: RallyLine) =>
+      (inGame == null || r.game_no === inGame) &&
+      (filter === "all" ? true : filter === "long" ? r.shots >= 7 : filter === "short" ? r.shots <= 4 : r.winner === filter),
   );
+  const narrowed = filter !== "all" || inGame != null;
   // A full match has 60+ rallies: start with the first rows, the button below shows the rest.
   const foldable = shown.length > RALLY_ROWS + 4;
   const visible = foldable && !expanded ? shown.slice(0, RALLY_ROWS) : shown;
@@ -272,6 +279,22 @@ export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId:
         <h2>逐回合</h2>
         <span className="sub">点时间跳回视频；柱长是拍数，颜色是得分方</span>
         <span className="spacer" />
+        {games.length > 1 && (
+          <select
+            className="small"
+            aria-label="按局筛选"
+            title="只看某一局；没有标注胜负的回合不属于任何一局"
+            value={inGame ?? ""}
+            onChange={(e) => setGame(e.target.value ? Number(e.target.value) : null)}
+          >
+            <option value="">全部局</option>
+            {games.map((g) => (
+              <option key={g} value={g}>
+                第 {g} 局
+              </option>
+            ))}
+          </select>
+        )}
         <div className="seg" role="group" aria-label="筛选回合">
           {options.map((o) => (
             <button key={o.value} className={filter === o.value ? "on" : ""} aria-pressed={filter === o.value} title={o.title} onClick={() => setFilter(o.value)}>
@@ -281,7 +304,7 @@ export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId:
           ))}
         </div>
       </div>
-      {((firstLen != null && secondLen != null && half >= 3) || filter !== "all") && (
+      {((firstLen != null && secondLen != null && half >= 3) || narrowed) && (
         <div className="rally-note">
           {firstLen != null && secondLen != null && half >= 3 && (
             <span>
@@ -290,7 +313,7 @@ export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId:
             </span>
           )}
           <span className="spacer" />
-          {filter !== "all" && (
+          {narrowed && (
             <span className="mono">
               符合条件 {shown.length} / {rallies.length} 个回合
             </span>
