@@ -33,7 +33,7 @@ def cc(c,hs):
 cnt={nm:{c.cid:cc(c,res[nm][c.cid]) for c in clips} for nm in res}
 match={c.cid:idx[c.cid]['match_id'] for c in clips}; M=sorted(set(match.values()))
 def F(nm,ms):
-    ks=[c for c in cnt[nm] if match[c] in ms]; tp=sum(cnt[nm][k]['tp'] for k in ks); fp=sum(cnt[nm][k]['fp'] for k in ks); fn=sum(cnt[nm][k]['fn'] for k in ks)
+    w={c:list(ms).count(match[c]) for c in cnt[nm]}; tp=sum(cnt[nm][k]['tp']*w[k] for k in w); fp=sum(cnt[nm][k]['fp']*w[k] for k in w); fn=sum(cnt[nm][k]['fn']*w[k] for k in w)  # repeated matches count (audit)
     return 2*tp/max(2*tp+fp+fn,1)
 rng=random.Random(0); ds=sorted(F('seq',s)-F('rules',s) for s in ([rng.choice(M) for _ in M] for _ in range(5000)))
 print('matches',len(M),'diff %+.4f per-match 95%% CI [%+.4f, %+.4f]'%(F('seq',M)-F('rules',M),ds[125],ds[4875]))

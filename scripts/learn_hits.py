@@ -402,8 +402,8 @@ def cmd_train(a: argparse.Namespace) -> int:
           "| scorer | precision | recall | F1 | F1 (any side) | ok hits | ok precision |", "|---|---|---|---|---|---|---|",
           row(f"rules (hit frame offset {base.hit_frame_offset:+d})", rules),
           row(f"rules, re-thresholded (keep={rules_t[1]}, min={rules_t[2]})", rules_t[0]),
-          row(f"learned (hidden={hidden}, l2={l2}), out-of-fold", cv),
-          row(f"learned + side model (threshold {side_thr}), out-of-fold", cv_side), "",
+          row(f"learned (hidden={hidden}, l2={l2}), out-of-fold probs, thresholds tuned in-sample", cv),
+          row(f"learned + side model (threshold {side_thr}), out-of-fold probs, thresholds tuned in-sample", cv_side), "",
           f"Side model {'used' if use_side else 'not used'}: by side among correctly timed hits "
           f"right {cv_side['side_ok']}, missing {cv_side['side_missing']}, wrong {cv_side['side_wrong']}", "",
           f"Chosen thresholds: {json.dumps(th)}", "",
@@ -642,7 +642,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("train")
     t.add_argument("--data", type=Path, default=Path("~/rallyiq-data/public/shuttleset_train"))
-    t.add_argument("--out", type=Path, default=BUNDLED)
+    t.add_argument("--out", type=Path, required=True,
+                   help="output JSON (never defaults to the bundled scorer, audit 2026-11-29 LH-9)")
     t.add_argument("--tol", type=float, default=3, help="frames between a candidate and a labelled hit for a positive")
     t.add_argument("--folds", type=int, default=5)
     t.add_argument("--hidden", type=int, nargs="+", default=[0, 8, 16])

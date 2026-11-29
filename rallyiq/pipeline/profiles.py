@@ -3,10 +3,11 @@
 ``own``: sam's own (amateur, fixed phone/DJI camera) footage. Turns on the own-footage stroke residual
 (``strokes.residual = "auto"``, train_v4): leave-one-video-out on 138 trusted own stroke labels 65.9% -> 76.1%
 (train_v8, CI over videos [+5, +16] points) and 44% -> 56% on 78 held-out fresh hits, but it costs 5-8 points on broadcast
-ShuttleSet clips, so it is never on by default.
+ShuttleSet clips, so it is never on by default. It also carries the own batch events settings (swing veto, short no-hit rallies dropped)
+that every own-footage hit number was measured with.
 
 ``broadcast``: TV broadcast footage. Uses the rally sequence hit model (``events.hit_model = "seq"``, train_v10): grouped
-5-fold by match over 43 ShuttleSet matches, production code path, hit F1 0.787 -> 0.811 (per-match CI [+0.012, +0.037]).
+5-fold by match over 43 ShuttleSet matches, production code path, hit F1 0.787 -> 0.811 (per-match CI [+0.008, +0.041], bootstrap with repeated matches counted; was reported as [+0.012, +0.037]).
 On own footage that model is 0.07 worse, so ``own`` and unset keep the rules hit detector. Unset: the defaults.
 
 Selection: ``RALLYIQ_PIPELINE_PROFILE=own`` (demo API worker, ``python -m rallyiq.pipeline worker``), or
@@ -23,7 +24,11 @@ from typing import Any
 
 PROFILES: dict[str, dict[str, Any]] = {
     "broadcast": {"events": {"hit_model": "seq"}},
-    "own": {"strokes": {"residual": "auto"}},
+    # events: the own batch settings every own-footage number was measured with (scripts/amateur_hits.AMATEUR_BASE;
+    # audit 2026-11-29 OWN-1). one_swing_ms (B2) is off here: on the dev split its CI is [0.0000, +0.0052] (not > 0).
+    "own": {"strokes": {"residual": "auto"},
+            "events": {"swing_veto": 0.1, "swing_veto_keep_exchange_ms": 2700.0, "min_no_hit_rally_ms": 2500.0,
+                       "landed_ms": 0.0}},
 }
 
 
