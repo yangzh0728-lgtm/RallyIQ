@@ -10,13 +10,13 @@ import os, sys, json, math, pickle, random
 from pathlib import Path
 import numpy as np
 S1 = Path('/Volumes/T7/RallyIQ_training/strokes_s1')
-d = pickle.load(open(S1 / 'ckpt/rows_v1.pkl', 'rb')); rows, C = d['rows'], d['classes']; K = len(C)
+d = pickle.load(open(S1 / os.environ.get('ROWS', 'ckpt/rows_v1.pkl'), 'rb')); rows, C = d['rows'], d['classes']; K = len(C)
 E = np.load(S1 / os.environ.get('EMB', 'ckpt/emb_dinov2s.npz')); EM, OK = E['E'], E['ok']
 FR = [int(x) for x in os.environ.get('FRAMES', '1,2,3,4,5').split(',')]; KP = int(os.environ.get('K', 32))
 LAMS = [float(x) for x in os.environ.get('LAMS', '0.003,0.01,0.03,0.1').split(',')]; UW = 0.5
 y = np.full(len(rows), -1); sure = np.zeros(len(rows), bool)
 if os.environ.get('LABELS', 'old') == 'blind':
-    bl = json.load(open(S1 / 'labels/blind_v1.json'))
+    bl = json.load(open(S1 / os.environ.get('BLIND', 'labels/blind_v1.json')))
     for i, r in enumerate(rows):
         b = bl.get(str(i))
         if b and b['label'] in C: y[i] = C.index(b['label']); sure[i] = b['trusted']
@@ -32,8 +32,7 @@ def zr(r):
         z += [0.0 if miss else float(np.clip(v, -3, 3)), float(miss)]
     return z
 ZR = np.asarray([zr(r) for r in rows])
-okf = OK[:, FR].astype(float)
-V = (EM[:, FR] * okf[:, :, None]).reshape(len(rows), -1)
+V = (EM[:, FR] * OK[:, FR].astype(float)[:, :, None]).reshape(len(EM), -1) if len(EM) == len(rows) else None
 w = np.where(sure, 1.0, UW)
 
 def fit(L, Z, y, w, lam, iters=1500):

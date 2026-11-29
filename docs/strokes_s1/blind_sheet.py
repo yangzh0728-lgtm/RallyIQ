@@ -7,15 +7,21 @@ Layout (1440 px wide):
  with the shuttle track from contact to that moment (red -> blue) and the hitter (white box) / receiver (green box).
  text: hit time, hitter side, shot number in the rally (from the labelled hits), time to previous / next labelled hit.
 Hits = the label file's hits (status reviewed_*/unsure_hit) so 'next hit' is the labelled next contact."""
-import sys, json, pickle, bisect
+import sys, os, json, pickle, bisect
 from pathlib import Path
 import numpy as np, cv2, gzip
 def jl(p):
     p = Path(p)
     return json.load(gzip.open(str(p) + '.gz', 'rt')) if not p.exists() and Path(str(p) + '.gz').exists() else json.load(open(p))
 S1 = Path('/Volumes/T7/RallyIQ_training/strokes_s1'); D = Path.home() / 'Desktop/RallyIQ'; RUNS = D / 'train_v11/inputs/new_runs'
-OUT = S1 / 'review/blind'; OUT.mkdir(parents=True, exist_ok=True)
-rows = pickle.load(open(S1 / 'ckpt/rows_v1.pkl', 'rb'))['rows']
+OUT = S1 / os.environ.get('OUTDIR', 'review/blind'); OUT.mkdir(parents=True, exist_ok=True)
+rows = pickle.load(open(S1 / os.environ.get('ROWS', 'ckpt/rows_v1.pkl'), 'rb'))['rows']
+NEWONLY = os.environ.get('NEWONLY')
+if NEWONLY:
+    _old = {(r['key'], round(r['t'], 2)) for r in pickle.load(open(S1 / 'ckpt/rows_v1.pkl', 'rb'))['rows']}
+    _skip = {i for i, r in enumerate(rows) if (r['key'], round(r['t'], 2)) in _old}
+else:
+    _skip = set()
 lab = json.load(open(D / 'train_v11/labels/amateur_v11_eval.json'))['hits']
 fresh_hits = json.load(open(D / 'train_v11/labels/fresh_d.json'))['hits']
 HIT = ('reviewed_sure', 'reviewed_unsure', 'unsure_hit')
@@ -24,7 +30,8 @@ def hit_times(key):
     return sorted((h['t'], h.get('side'), h.get('hitter')) for h in hs if h.get('status') in HIT)
 only = set(sys.argv[1:])
 items = []; by = {}
-for i, r in enumerate(rows): by.setdefault(r['key'], []).append(i)
+for i, r in enumerate(rows):
+    if i not in _skip: by.setdefault(r['key'], []).append(i)
 for key, ix in by.items():
     if only and key not in only: continue
     d = RUNS / key; fps = float(jl(d / 'probe.json')['fps'])
