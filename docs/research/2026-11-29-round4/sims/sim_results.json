@@ -1,0 +1,1996 @@
+[
+ {
+  "noise_free": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, behind baseline 2.0m, h=1.2m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    204.1,
+    204.1,
+    0.3,
+    0.3
+   ],
+   "kp_disp_px_max": 204.0501843216809,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 8.6,
+    "kp30_cm_max": 38.5,
+    "grid_cm_mean": 10.6,
+    "grid_1m_of_corners_cm_mean": 6.5,
+    "grid_1m_of_corners_cm_p95": 20.2
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     16.9,
+     16.9,
+     2.7,
+     2.7
+    ],
+    "kp30_cm_mean": 5.2,
+    "kp30_cm_max": 22.0,
+    "grid_cm_mean": 5.4,
+    "grid_1m_of_corners_cm_mean": 5.2,
+    "grid_1m_of_corners_cm_p95": 20.5
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.5,
+     0.1,
+     0.1
+    ],
+    "kp30_cm_mean": 0.2,
+    "kp30_cm_max": 0.5,
+    "grid_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_mean": 0.3,
+    "grid_1m_of_corners_cm_p95": 0.9
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     1.5,
+     1.5,
+     0.2,
+     0.2
+    ],
+    "kp30_cm_mean": 0.4,
+    "kp30_cm_max": 1.8,
+    "grid_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_p95": 2.0
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     3.0,
+     2.9,
+     5.4,
+     6.5
+    ],
+    "kp30_cm_mean": 3.3,
+    "kp30_cm_max": 6.5,
+    "grid_cm_mean": 3.0,
+    "grid_1m_of_corners_cm_mean": 3.9,
+    "grid_1m_of_corners_cm_p95": 7.3
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.9,
+     3.6,
+     1.0
+    ],
+    "kp30_cm_mean": 1.0,
+    "kp30_cm_max": 3.6,
+    "grid_cm_mean": 0.7,
+    "grid_1m_of_corners_cm_mean": 1.3,
+    "grid_1m_of_corners_cm_p95": 3.5
+   },
+   "F_fit_f_relerr_median": 0.000181923606763279,
+   "F_fit_k_median": [
+    0.2985729860794743,
+    -0.07197363988111768
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, behind baseline 2.0m, h=1.2m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    204.1,
+    204.1,
+    0.3,
+    0.3
+   ],
+   "kp_disp_px_max": 204.0501843216809,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     2.0,
+     2.0,
+     43.1,
+     48.1
+    ],
+    "kp30_cm_mean": 25.3,
+    "kp30_cm_max": 67.3,
+    "grid_cm_mean": 22.7,
+    "grid_1m_of_corners_cm_mean": 27.4,
+    "grid_1m_of_corners_cm_p95": 87.8
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     16.3,
+     16.6,
+     10.7,
+     9.9
+    ],
+    "kp30_cm_mean": 7.9,
+    "kp30_cm_max": 23.0,
+    "grid_cm_mean": 7.0,
+    "grid_1m_of_corners_cm_mean": 9.1,
+    "grid_1m_of_corners_cm_p95": 23.9
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     2.7,
+     2.6,
+     10.0,
+     9.4
+    ],
+    "kp30_cm_mean": 4.7,
+    "kp30_cm_max": 14.0,
+    "grid_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_mean": 5.6,
+    "grid_1m_of_corners_cm_p95": 18.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.2,
+     0.2,
+     1.9,
+     1.7
+    ],
+    "kp30_cm_mean": 0.9,
+    "kp30_cm_max": 2.2,
+    "grid_cm_mean": 0.8,
+    "grid_1m_of_corners_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_p95": 3.2
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     2.0,
+     2.0,
+     44.7,
+     50.0
+    ],
+    "kp30_cm_mean": 20.8,
+    "kp30_cm_max": 66.4,
+    "grid_cm_mean": 17.5,
+    "grid_1m_of_corners_cm_mean": 23.7,
+    "grid_1m_of_corners_cm_p95": 90.4
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     2.6,
+     2.5,
+     10.0,
+     9.4
+    ],
+    "kp30_cm_mean": 4.7,
+    "kp30_cm_max": 14.0,
+    "grid_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_mean": 5.6,
+    "grid_1m_of_corners_cm_p95": 18.0
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     2.6,
+     2.7,
+     10.1,
+     9.4
+    ],
+    "kp30_cm_mean": 4.7,
+    "kp30_cm_max": 14.0,
+    "grid_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_mean": 5.6,
+    "grid_1m_of_corners_cm_p95": 18.1
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     3.0,
+     2.9,
+     4.6,
+     5.8
+    ],
+    "kp30_cm_mean": 3.1,
+    "kp30_cm_max": 6.0,
+    "grid_cm_mean": 2.9,
+    "grid_1m_of_corners_cm_mean": 3.5,
+    "grid_1m_of_corners_cm_p95": 7.8
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.8,
+     4.6,
+     1.6
+    ],
+    "kp30_cm_mean": 1.3,
+    "kp30_cm_max": 4.7,
+    "grid_cm_mean": 1.1,
+    "grid_1m_of_corners_cm_mean": 1.7,
+    "grid_1m_of_corners_cm_p95": 5.4
+   },
+   "F_fit_f_relerr_median": 0.0007711514088557525,
+   "F_fit_k_median": [
+    0.29807904626920845,
+    -0.0722246547342508
+   ]
+  }
+ },
+ {
+  "noise_free": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, behind baseline 3.0m, h=1.2m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    67.5,
+    67.5,
+    0.3,
+    0.3
+   ],
+   "kp_disp_px_max": 67.54950926006026,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 4.7,
+    "kp30_cm_max": 21.9,
+    "grid_cm_mean": 5.8,
+    "grid_1m_of_corners_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_p95": 11.6
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     9.3,
+     9.3,
+     1.6,
+     1.6
+    ],
+    "kp30_cm_mean": 2.9,
+    "kp30_cm_max": 13.0,
+    "grid_cm_mean": 3.0,
+    "grid_1m_of_corners_cm_mean": 3.0,
+    "grid_1m_of_corners_cm_p95": 11.1
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     0.4,
+     0.3,
+     0.1,
+     0.1
+    ],
+    "kp30_cm_mean": 0.1,
+    "kp30_cm_max": 0.4,
+    "grid_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_p95": 0.4
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     0.7,
+     0.7,
+     0.1,
+     0.1
+    ],
+    "kp30_cm_mean": 0.2,
+    "kp30_cm_max": 1.0,
+    "grid_cm_mean": 0.2,
+    "grid_1m_of_corners_cm_mean": 0.2,
+    "grid_1m_of_corners_cm_p95": 0.9
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     1.5,
+     1.4,
+     1.0,
+     1.7
+    ],
+    "kp30_cm_mean": 1.0,
+    "kp30_cm_max": 1.7,
+    "grid_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_mean": 1.1,
+    "grid_1m_of_corners_cm_p95": 2.1
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.6,
+     0.4,
+     2.6,
+     1.2
+    ],
+    "kp30_cm_mean": 0.8,
+    "kp30_cm_max": 2.6,
+    "grid_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_mean": 1.0,
+    "grid_1m_of_corners_cm_p95": 2.5
+   },
+   "F_fit_f_relerr_median": 0.0006361504693754849,
+   "F_fit_k_median": [
+    0.28654387055339686,
+    -0.056607970117600874
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, behind baseline 3.0m, h=1.2m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    67.5,
+    67.5,
+    0.3,
+    0.3
+   ],
+   "kp_disp_px_max": 67.54950926006026,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     3.1,
+     2.9,
+     53.8,
+     51.4
+    ],
+    "kp30_cm_mean": 25.8,
+    "kp30_cm_max": 74.4,
+    "grid_cm_mean": 22.6,
+    "grid_1m_of_corners_cm_mean": 28.6,
+    "grid_1m_of_corners_cm_p95": 97.0
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     8.8,
+     8.9,
+     11.4,
+     12.6
+    ],
+    "kp30_cm_mean": 7.1,
+    "kp30_cm_max": 18.2,
+    "grid_cm_mean": 5.9,
+    "grid_1m_of_corners_cm_mean": 8.4,
+    "grid_1m_of_corners_cm_p95": 22.0
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     3.3,
+     3.3,
+     11.0,
+     12.5
+    ],
+    "kp30_cm_mean": 5.7,
+    "kp30_cm_max": 16.2,
+    "grid_cm_mean": 4.6,
+    "grid_1m_of_corners_cm_mean": 6.9,
+    "grid_1m_of_corners_cm_p95": 22.1
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.3,
+     1.9,
+     1.8
+    ],
+    "kp30_cm_mean": 0.9,
+    "kp30_cm_max": 2.4,
+    "grid_cm_mean": 0.8,
+    "grid_1m_of_corners_cm_mean": 1.0,
+    "grid_1m_of_corners_cm_p95": 3.4
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     3.1,
+     2.9,
+     54.8,
+     52.3
+    ],
+    "kp30_cm_mean": 24.1,
+    "kp30_cm_max": 75.4,
+    "grid_cm_mean": 20.5,
+    "grid_1m_of_corners_cm_mean": 27.0,
+    "grid_1m_of_corners_cm_p95": 98.7
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     3.4,
+     3.3,
+     11.0,
+     12.5
+    ],
+    "kp30_cm_mean": 5.7,
+    "kp30_cm_max": 16.2,
+    "grid_cm_mean": 4.6,
+    "grid_1m_of_corners_cm_mean": 6.9,
+    "grid_1m_of_corners_cm_p95": 22.1
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     3.3,
+     3.2,
+     11.0,
+     12.5
+    ],
+    "kp30_cm_mean": 5.7,
+    "kp30_cm_max": 16.3,
+    "grid_cm_mean": 4.6,
+    "grid_1m_of_corners_cm_mean": 6.9,
+    "grid_1m_of_corners_cm_p95": 22.1
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     1.6,
+     1.6,
+     2.1,
+     2.0
+    ],
+    "kp30_cm_mean": 1.4,
+    "kp30_cm_max": 3.0,
+    "grid_cm_mean": 1.3,
+    "grid_1m_of_corners_cm_mean": 1.5,
+    "grid_1m_of_corners_cm_p95": 4.0
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.7,
+     0.5,
+     3.1,
+     1.8
+    ],
+    "kp30_cm_mean": 1.2,
+    "kp30_cm_max": 3.6,
+    "grid_cm_mean": 1.0,
+    "grid_1m_of_corners_cm_mean": 1.4,
+    "grid_1m_of_corners_cm_p95": 4.3
+   },
+   "F_fit_f_relerr_median": 0.0014783506396272017,
+   "F_fit_k_median": [
+    0.2859548376987431,
+    -0.05527473676860349
+   ]
+  }
+ },
+ {
+  "noise_free": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, behind baseline 4.0m, h=1.5m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    27.9,
+    27.9,
+    0.2,
+    0.2
+   ],
+   "kp_disp_px_max": 27.8994276179949,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 2.8,
+    "kp30_cm_max": 13.8,
+    "grid_cm_mean": 3.6,
+    "grid_1m_of_corners_cm_mean": 2.3,
+    "grid_1m_of_corners_cm_p95": 7.4
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     5.7,
+     5.7,
+     1.1,
+     1.1
+    ],
+    "kp30_cm_mean": 1.8,
+    "kp30_cm_max": 8.3,
+    "grid_cm_mean": 1.9,
+    "grid_1m_of_corners_cm_mean": 1.9,
+    "grid_1m_of_corners_cm_p95": 6.9
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     0.2,
+     0.2,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.1,
+    "kp30_cm_max": 0.3,
+    "grid_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_p95": 0.3
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     0.4,
+     0.4,
+     0.1,
+     0.1
+    ],
+    "kp30_cm_mean": 0.1,
+    "kp30_cm_max": 0.6,
+    "grid_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_p95": 0.5
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.9,
+     0.8,
+     0.3,
+     0.7
+    ],
+    "kp30_cm_mean": 0.5,
+    "kp30_cm_max": 0.9,
+    "grid_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_p95": 1.1
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.6,
+     0.3,
+     1.9,
+     1.1
+    ],
+    "kp30_cm_mean": 0.6,
+    "kp30_cm_max": 1.9,
+    "grid_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_p95": 1.8
+   },
+   "F_fit_f_relerr_median": 0.0006710408673347157,
+   "F_fit_k_median": [
+    0.28610027351094736,
+    -0.058838912789425955
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, behind baseline 4.0m, h=1.5m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    27.9,
+    27.9,
+    0.2,
+    0.2
+   ],
+   "kp_disp_px_max": 27.8994276179949,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     3.6,
+     3.8,
+     46.3,
+     48.2
+    ],
+    "kp30_cm_mean": 22.5,
+    "kp30_cm_max": 66.5,
+    "grid_cm_mean": 19.4,
+    "grid_1m_of_corners_cm_mean": 25.2,
+    "grid_1m_of_corners_cm_p95": 91.1
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     5.8,
+     5.4,
+     10.2,
+     10.2
+    ],
+    "kp30_cm_mean": 5.7,
+    "kp30_cm_max": 15.2,
+    "grid_cm_mean": 4.8,
+    "grid_1m_of_corners_cm_mean": 6.7,
+    "grid_1m_of_corners_cm_p95": 19.1
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     2.8,
+     2.8,
+     10.2,
+     10.2
+    ],
+    "kp30_cm_mean": 5.0,
+    "kp30_cm_max": 14.4,
+    "grid_cm_mean": 4.0,
+    "grid_1m_of_corners_cm_mean": 5.9,
+    "grid_1m_of_corners_cm_p95": 19.2
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.4,
+     0.4,
+     1.7,
+     1.7
+    ],
+    "kp30_cm_mean": 0.9,
+    "kp30_cm_max": 2.2,
+    "grid_cm_mean": 0.8,
+    "grid_1m_of_corners_cm_mean": 1.0,
+    "grid_1m_of_corners_cm_p95": 3.2
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     3.6,
+     3.7,
+     46.7,
+     48.7
+    ],
+    "kp30_cm_mean": 21.7,
+    "kp30_cm_max": 66.9,
+    "grid_cm_mean": 18.4,
+    "grid_1m_of_corners_cm_mean": 24.5,
+    "grid_1m_of_corners_cm_p95": 91.9
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     2.8,
+     2.9,
+     10.2,
+     10.1
+    ],
+    "kp30_cm_mean": 5.0,
+    "kp30_cm_max": 14.4,
+    "grid_cm_mean": 4.0,
+    "grid_1m_of_corners_cm_mean": 5.9,
+    "grid_1m_of_corners_cm_p95": 19.2
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     2.8,
+     2.7,
+     10.2,
+     10.2
+    ],
+    "kp30_cm_mean": 5.0,
+    "kp30_cm_max": 14.4,
+    "grid_cm_mean": 4.0,
+    "grid_1m_of_corners_cm_mean": 5.9,
+    "grid_1m_of_corners_cm_p95": 19.2
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     1.2,
+     1.1,
+     1.9,
+     1.7
+    ],
+    "kp30_cm_mean": 1.1,
+    "kp30_cm_max": 2.6,
+    "grid_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_mean": 1.2,
+    "grid_1m_of_corners_cm_p95": 3.4
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.8,
+     0.5,
+     2.9,
+     1.7
+    ],
+    "kp30_cm_mean": 1.1,
+    "kp30_cm_max": 3.4,
+    "grid_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_mean": 1.3,
+    "grid_1m_of_corners_cm_p95": 4.2
+   },
+   "F_fit_f_relerr_median": 0.0017333977510953225,
+   "F_fit_k_median": [
+    0.288556991352215,
+    -0.06855971959325938
+   ]
+  }
+ },
+ {
+  "noise_free": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, side view 4.0m from sideline at net line, h=1.2m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    263.5,
+    17.0,
+    17.0,
+    263.5
+   ],
+   "kp_disp_px_max": 263.5198785351242,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 20.1,
+    "kp30_cm_max": 63.0,
+    "grid_cm_mean": 28.1,
+    "grid_1m_of_corners_cm_mean": 10.4,
+    "grid_1m_of_corners_cm_p95": 27.3
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     30.5,
+     10.9,
+     10.9,
+     30.5
+    ],
+    "kp30_cm_mean": 14.9,
+    "kp30_cm_max": 38.7,
+    "grid_cm_mean": 17.8,
+    "grid_1m_of_corners_cm_mean": 14.6,
+    "grid_1m_of_corners_cm_p95": 38.3
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     2.3,
+     0.4,
+     0.5,
+     2.0
+    ],
+    "kp30_cm_mean": 0.7,
+    "kp30_cm_max": 2.3,
+    "grid_cm_mean": 0.7,
+    "grid_1m_of_corners_cm_mean": 1.0,
+    "grid_1m_of_corners_cm_p95": 3.7
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     3.1,
+     1.0,
+     1.0,
+     3.1
+    ],
+    "kp30_cm_mean": 1.3,
+    "kp30_cm_max": 3.4,
+    "grid_cm_mean": 1.6,
+    "grid_1m_of_corners_cm_mean": 1.4,
+    "grid_1m_of_corners_cm_p95": 4.2
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     9.9,
+     4.2,
+     4.1,
+     10.0
+    ],
+    "kp30_cm_mean": 4.3,
+    "kp30_cm_max": 10.0,
+    "grid_cm_mean": 4.0,
+    "grid_1m_of_corners_cm_mean": 4.7,
+    "grid_1m_of_corners_cm_p95": 13.7
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     4.3,
+     1.5,
+     1.1,
+     3.9
+    ],
+    "kp30_cm_mean": 1.3,
+    "kp30_cm_max": 4.3,
+    "grid_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_mean": 2.0,
+    "grid_1m_of_corners_cm_p95": 6.0
+   },
+   "F_fit_f_relerr_median": 0.0012390217180821006,
+   "F_fit_k_median": [
+    0.29392862372006706,
+    -0.07039585843721965
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 72.4512465498822,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "DJI Action3 155deg, side view 4.0m from sideline at net line, h=1.2m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 700.3852349558812,
+   "D": [
+    0.2861970360865804,
+    -0.082654049832487,
+    0.07430356366951676,
+    -0.05868576832457399
+   ],
+   "corner_disp_px": [
+    263.5,
+    17.0,
+    17.0,
+    263.5
+   ],
+   "kp_disp_px_max": 263.5198785351242,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     8.2,
+     21.9,
+     23.3,
+     7.5
+    ],
+    "kp30_cm_mean": 27.3,
+    "kp30_cm_max": 73.8,
+    "grid_cm_mean": 32.6,
+    "grid_1m_of_corners_cm_mean": 19.3,
+    "grid_1m_of_corners_cm_p95": 41.4
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     30.4,
+     11.9,
+     11.7,
+     30.5
+    ],
+    "kp30_cm_mean": 15.4,
+    "kp30_cm_max": 39.7,
+    "grid_cm_mean": 18.0,
+    "grid_1m_of_corners_cm_mean": 15.2,
+    "grid_1m_of_corners_cm_p95": 39.3
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     2.2,
+     5.2,
+     5.2,
+     2.1
+    ],
+    "kp30_cm_mean": 2.9,
+    "kp30_cm_max": 7.3,
+    "grid_cm_mean": 2.3,
+    "grid_1m_of_corners_cm_mean": 3.3,
+    "grid_1m_of_corners_cm_p95": 8.7
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.7,
+     1.3,
+     1.4,
+     0.6
+    ],
+    "kp30_cm_mean": 0.8,
+    "kp30_cm_max": 1.8,
+    "grid_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_p95": 2.2
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     9.2,
+     24.7,
+     26.3,
+     8.5
+    ],
+    "kp30_cm_mean": 16.1,
+    "kp30_cm_max": 36.3,
+    "grid_cm_mean": 15.3,
+    "grid_1m_of_corners_cm_mean": 15.4,
+    "grid_1m_of_corners_cm_p95": 42.7
+   },
+   "D1_undist_wrongmode": {
+    "corner_cm_each(mean)": [
+     2.8,
+     5.3,
+     5.2,
+     2.5
+    ],
+    "kp30_cm_mean": 3.0,
+    "kp30_cm_max": 7.4,
+    "grid_cm_mean": 2.4,
+    "grid_1m_of_corners_cm_mean": 3.6,
+    "grid_1m_of_corners_cm_p95": 8.9
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     3.7,
+     5.4,
+     5.3,
+     3.7
+    ],
+    "kp30_cm_mean": 3.3,
+    "kp30_cm_max": 7.7,
+    "grid_cm_mean": 2.9,
+    "grid_1m_of_corners_cm_mean": 3.8,
+    "grid_1m_of_corners_cm_p95": 8.9
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     10.0,
+     5.2,
+     5.2,
+     10.1
+    ],
+    "kp30_cm_mean": 4.5,
+    "kp30_cm_max": 10.5,
+    "grid_cm_mean": 4.0,
+    "grid_1m_of_corners_cm_mean": 5.1,
+    "grid_1m_of_corners_cm_p95": 15.2
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     4.0,
+     2.3,
+     2.2,
+     3.6
+    ],
+    "kp30_cm_mean": 1.5,
+    "kp30_cm_max": 4.2,
+    "grid_cm_mean": 1.1,
+    "grid_1m_of_corners_cm_mean": 2.3,
+    "grid_1m_of_corners_cm_p95": 5.9
+   },
+   "F_fit_f_relerr_median": 0.0019296639730922993,
+   "F_fit_k_median": [
+    0.29087679231597496,
+    -0.06895664290820325
+   ]
+  }
+ },
+ {
+  "noise_free": {
+   "th_valid_deg": 89.9,
+   "grid_pts_eval": 1536,
+   "grid_pts_inside_img": 1536,
+   "name": "GoPro HERO10 Wide, behind baseline 2.0m, h=1.2m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 898.1604103447154,
+   "D": [
+    0.034213889574164644,
+    0.06767320765357862,
+    -0.07408969996955275,
+    0.029944425249175583
+   ],
+   "corner_disp_px": [
+    400.6,
+    400.6,
+    2.4,
+    2.4
+   ],
+   "kp_disp_px_max": 400.6067973114675,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 13.0,
+    "kp30_cm_max": 63.6,
+    "grid_cm_mean": 17.6,
+    "grid_1m_of_corners_cm_mean": 8.8,
+    "grid_1m_of_corners_cm_p95": 26.0
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     23.4,
+     23.4,
+     7.0,
+     7.0
+    ],
+    "kp30_cm_mean": 9.0,
+    "kp30_cm_max": 39.2,
+    "grid_cm_mean": 9.8,
+    "grid_1m_of_corners_cm_mean": 7.8,
+    "grid_1m_of_corners_cm_p95": 23.8
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     1.4,
+     1.4,
+     0.4,
+     0.4
+    ],
+    "kp30_cm_mean": 0.5,
+    "kp30_cm_max": 2.3,
+    "grid_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_p95": 1.4
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.8,
+     0.8,
+     5.5,
+     5.4
+    ],
+    "kp30_cm_mean": 1.9,
+    "kp30_cm_max": 5.5,
+    "grid_cm_mean": 1.3,
+    "grid_1m_of_corners_cm_mean": 2.7,
+    "grid_1m_of_corners_cm_p95": 5.6
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     1.0,
+     0.9,
+     4.4,
+     4.2
+    ],
+    "kp30_cm_mean": 1.5,
+    "kp30_cm_max": 4.4,
+    "grid_cm_mean": 1.1,
+    "grid_1m_of_corners_cm_mean": 2.2,
+    "grid_1m_of_corners_cm_p95": 4.5
+   },
+   "F_fit_f_relerr_median": 0.0010745974261545665,
+   "F_fit_k_median": [
+    0.041414564210990545,
+    0.013725170326975757
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 89.9,
+   "grid_pts_eval": 1536,
+   "grid_pts_inside_img": 1536,
+   "name": "GoPro HERO10 Wide, behind baseline 2.0m, h=1.2m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 898.1604103447154,
+   "D": [
+    0.034213889574164644,
+    0.06767320765357862,
+    -0.07408969996955275,
+    0.029944425249175583
+   ],
+   "corner_disp_px": [
+    400.6,
+    400.6,
+    2.4,
+    2.4
+   ],
+   "kp_disp_px_max": 400.6067973114675,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     1.9,
+     2.0,
+     36.6,
+     35.0
+    ],
+    "kp30_cm_mean": 23.9,
+    "kp30_cm_max": 69.7,
+    "grid_cm_mean": 23.9,
+    "grid_1m_of_corners_cm_mean": 24.0,
+    "grid_1m_of_corners_cm_p95": 68.6
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     22.9,
+     23.1,
+     11.0,
+     9.8
+    ],
+    "kp30_cm_mean": 10.3,
+    "kp30_cm_max": 39.6,
+    "grid_cm_mean": 10.4,
+    "grid_1m_of_corners_cm_mean": 10.0,
+    "grid_1m_of_corners_cm_p95": 24.8
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     2.2,
+     2.1,
+     7.8,
+     8.2
+    ],
+    "kp30_cm_mean": 3.8,
+    "kp30_cm_max": 11.1,
+    "grid_cm_mean": 3.0,
+    "grid_1m_of_corners_cm_mean": 4.7,
+    "grid_1m_of_corners_cm_p95": 14.8
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.2,
+     0.2,
+     1.4,
+     1.3
+    ],
+    "kp30_cm_mean": 0.7,
+    "kp30_cm_max": 1.7,
+    "grid_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_mean": 0.7,
+    "grid_1m_of_corners_cm_p95": 2.7
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     1.9,
+     2.0,
+     39.1,
+     37.3
+    ],
+    "kp30_cm_mean": 16.8,
+    "kp30_cm_max": 52.8,
+    "grid_cm_mean": 14.1,
+    "grid_1m_of_corners_cm_mean": 19.5,
+    "grid_1m_of_corners_cm_p95": 72.2
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     2.2,
+     2.2,
+     7.9,
+     8.1
+    ],
+    "kp30_cm_mean": 3.9,
+    "kp30_cm_max": 11.2,
+    "grid_cm_mean": 3.1,
+    "grid_1m_of_corners_cm_mean": 4.7,
+    "grid_1m_of_corners_cm_p95": 14.8
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.8,
+     0.9,
+     5.0,
+     4.7
+    ],
+    "kp30_cm_mean": 1.7,
+    "kp30_cm_max": 5.3,
+    "grid_cm_mean": 1.3,
+    "grid_1m_of_corners_cm_mean": 2.4,
+    "grid_1m_of_corners_cm_p95": 6.2
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     1.0,
+     1.0,
+     3.9,
+     3.5
+    ],
+    "kp30_cm_mean": 1.4,
+    "kp30_cm_max": 4.2,
+    "grid_cm_mean": 1.1,
+    "grid_1m_of_corners_cm_mean": 1.9,
+    "grid_1m_of_corners_cm_p95": 5.0
+   },
+   "F_fit_f_relerr_median": 0.001318450707113783,
+   "F_fit_k_median": [
+    0.04215848004403594,
+    0.01367730122077801
+   ]
+  }
+ },
+ {
+  "noise_free": {
+   "th_valid_deg": 89.9,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "iPhone 13 Pro Max 0.5x, behind baseline 3.5m, h=1.3m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 839.063577832827,
+   "D": [
+    0.31014640262811655,
+    0.25767623086677016,
+    -0.3065967112999393,
+    0.3469228500854115
+   ],
+   "corner_disp_px": [
+    3.4,
+    3.4,
+    0.1,
+    0.1
+   ],
+   "kp_disp_px_max": 3.4183009228093018,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.2,
+    "kp30_cm_max": 0.9,
+    "grid_cm_mean": 0.3,
+    "grid_1m_of_corners_cm_mean": 0.2,
+    "grid_1m_of_corners_cm_p95": 0.4
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.3,
+     0.2,
+     0.2
+    ],
+    "kp30_cm_mean": 0.2,
+    "kp30_cm_max": 0.6,
+    "grid_cm_mean": 0.2,
+    "grid_1m_of_corners_cm_mean": 0.2,
+    "grid_1m_of_corners_cm_p95": 0.3
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.1,
+     0.1
+    ],
+    "kp30_cm_mean": 0.1,
+    "kp30_cm_max": 0.5,
+    "grid_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_mean": 0.1,
+    "grid_1m_of_corners_cm_p95": 0.3
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     1.3,
+     2.2,
+     6.4,
+     5.2
+    ],
+    "kp30_cm_mean": 2.6,
+    "kp30_cm_max": 6.4,
+    "grid_cm_mean": 1.9,
+    "grid_1m_of_corners_cm_mean": 3.2,
+    "grid_1m_of_corners_cm_p95": 6.2
+   },
+   "F_fit_f_relerr_median": 0.0011704801160229428,
+   "F_fit_k_median": [
+    0.31554557162694197,
+    0.1691246653918413
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 89.9,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "iPhone 13 Pro Max 0.5x, behind baseline 3.5m, h=1.3m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 839.063577832827,
+   "D": [
+    0.31014640262811655,
+    0.25767623086677016,
+    -0.3065967112999393,
+    0.3469228500854115
+   ],
+   "corner_disp_px": [
+    3.4,
+    3.4,
+    0.1,
+    0.1
+   ],
+   "kp_disp_px_max": 3.4183009228093018,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     2.6,
+     2.6,
+     41.3,
+     46.0
+    ],
+    "kp30_cm_mean": 19.6,
+    "kp30_cm_max": 61.5,
+    "grid_cm_mean": 16.6,
+    "grid_1m_of_corners_cm_mean": 22.2,
+    "grid_1m_of_corners_cm_p95": 79.9
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     2.5,
+     2.6,
+     9.8,
+     9.2
+    ],
+    "kp30_cm_mean": 4.6,
+    "kp30_cm_max": 13.7,
+    "grid_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_mean": 5.5,
+    "grid_1m_of_corners_cm_p95": 17.8
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     2.5,
+     2.6,
+     9.8,
+     9.2
+    ],
+    "kp30_cm_mean": 4.6,
+    "kp30_cm_max": 13.7,
+    "grid_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_mean": 5.5,
+    "grid_1m_of_corners_cm_p95": 17.8
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.3,
+     1.6,
+     1.4
+    ],
+    "kp30_cm_mean": 0.8,
+    "kp30_cm_max": 1.9,
+    "grid_cm_mean": 0.7,
+    "grid_1m_of_corners_cm_mean": 0.8,
+    "grid_1m_of_corners_cm_p95": 2.9
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     2.6,
+     2.6,
+     41.4,
+     46.1
+    ],
+    "kp30_cm_mean": 19.6,
+    "kp30_cm_max": 61.6,
+    "grid_cm_mean": 16.6,
+    "grid_1m_of_corners_cm_mean": 22.2,
+    "grid_1m_of_corners_cm_p95": 80.0
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     2.5,
+     2.6,
+     9.8,
+     9.2
+    ],
+    "kp30_cm_mean": 4.6,
+    "kp30_cm_max": 13.7,
+    "grid_cm_mean": 3.7,
+    "grid_1m_of_corners_cm_mean": 5.5,
+    "grid_1m_of_corners_cm_p95": 17.8
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.4,
+     0.4,
+     1.6,
+     1.5
+    ],
+    "kp30_cm_mean": 0.8,
+    "kp30_cm_max": 2.1,
+    "grid_cm_mean": 0.7,
+    "grid_1m_of_corners_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_p95": 3.0
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     1.3,
+     2.1,
+     5.8,
+     6.0
+    ],
+    "kp30_cm_mean": 2.6,
+    "kp30_cm_max": 7.1,
+    "grid_cm_mean": 2.0,
+    "grid_1m_of_corners_cm_mean": 3.3,
+    "grid_1m_of_corners_cm_p95": 7.6
+   },
+   "F_fit_f_relerr_median": 0.0012967495071697366,
+   "F_fit_k_median": [
+    0.31465436853611706,
+    0.17193648052788876
+   ]
+  }
+ },
+ {
+  "noise_free": {
+   "th_valid_deg": 89.9,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "iPhone 15 Pro Max 1x 24mm, behind baseline 6.0m, h=1.5m",
+   "sigma_px": 0.0,
+   "nmc": 1,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 1605.349549263718,
+   "D": [
+    0.3347890872208069,
+    0.19553605280994135,
+    -0.6736105445896777,
+    1.763889838074283
+   ],
+   "corner_disp_px": [
+    0.3,
+    0.3,
+    0.0,
+    0.0
+   ],
+   "kp_disp_px_max": 0.263811187598457,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.1,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.2
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     0.1,
+     0.1,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.1,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.1
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.0,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.0
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.0,
+     0.0,
+     0.1,
+     0.1
+    ],
+    "kp30_cm_mean": 0.0,
+    "kp30_cm_max": 0.1,
+    "grid_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_mean": 0.0,
+    "grid_1m_of_corners_cm_p95": 0.1
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.5,
+     0.7,
+     0.9,
+     0.8
+    ],
+    "kp30_cm_mean": 0.4,
+    "kp30_cm_max": 0.9,
+    "grid_cm_mean": 0.3,
+    "grid_1m_of_corners_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_p95": 0.9
+   },
+   "F_fit_f_relerr_median": 0.0005247874177050083,
+   "F_fit_k_median": [
+    0.3361577322827769,
+    0.11806432498911532
+   ]
+  },
+  "noisy_1px": {
+   "th_valid_deg": 89.9,
+   "grid_pts_eval": 1539,
+   "grid_pts_inside_img": 1539,
+   "name": "iPhone 15 Pro Max 1x 24mm, behind baseline 6.0m, h=1.5m",
+   "sigma_px": 1.0,
+   "nmc": 200,
+   "W": 1920,
+   "H": 1080,
+   "line_samples_visible": 1.0,
+   "f_px": 1605.349549263718,
+   "D": [
+    0.3347890872208069,
+    0.19553605280994135,
+    -0.6736105445896777,
+    1.763889838074283
+   ],
+   "corner_disp_px": [
+    0.3,
+    0.3,
+    0.0,
+    0.0
+   ],
+   "kp_disp_px_max": 0.263811187598457,
+   "A_4corner_noundist": {
+    "corner_cm_each(mean)": [
+     3.1,
+     3.0,
+     24.8,
+     27.6
+    ],
+    "kp30_cm_mean": 12.2,
+    "kp30_cm_max": 35.9,
+    "grid_cm_mean": 10.3,
+    "grid_1m_of_corners_cm_mean": 13.9,
+    "grid_1m_of_corners_cm_p95": 48.9
+   },
+   "B_LS30_noundist": {
+    "corner_cm_each(mean)": [
+     1.7,
+     1.7,
+     5.6,
+     6.5
+    ],
+    "kp30_cm_mean": 2.9,
+    "kp30_cm_max": 8.3,
+    "grid_cm_mean": 2.3,
+    "grid_1m_of_corners_cm_mean": 3.5,
+    "grid_1m_of_corners_cm_p95": 11.1
+   },
+   "C_undist_trueprofile": {
+    "corner_cm_each(mean)": [
+     1.7,
+     1.7,
+     5.6,
+     6.5
+    ],
+    "kp30_cm_mean": 2.9,
+    "kp30_cm_max": 8.3,
+    "grid_cm_mean": 2.3,
+    "grid_1m_of_corners_cm_mean": 3.5,
+    "grid_1m_of_corners_cm_p95": 11.1
+   },
+   "C2_undist_trueprofile+H_from_lines": {
+    "corner_cm_each(mean)": [
+     0.3,
+     0.3,
+     1.0,
+     1.1
+    ],
+    "kp30_cm_mean": 0.6,
+    "kp30_cm_max": 1.4,
+    "grid_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_p95": 1.9
+   },
+   "C4_undist_trueprofile_4corner": {
+    "corner_cm_each(mean)": [
+     3.1,
+     3.0,
+     24.8,
+     27.6
+    ],
+    "kp30_cm_mean": 12.2,
+    "kp30_cm_max": 36.0,
+    "grid_cm_mean": 10.3,
+    "grid_1m_of_corners_cm_mean": 13.9,
+    "grid_1m_of_corners_cm_p95": 48.9
+   },
+   "D2_undist_f+3%": {
+    "corner_cm_each(mean)": [
+     1.7,
+     1.7,
+     5.6,
+     6.5
+    ],
+    "kp30_cm_mean": 2.9,
+    "kp30_cm_max": 8.3,
+    "grid_cm_mean": 2.3,
+    "grid_1m_of_corners_cm_mean": 3.5,
+    "grid_1m_of_corners_cm_p95": 11.1
+   },
+   "E_selfcal_div1+H": {
+    "corner_cm_each(mean)": [
+     0.5,
+     0.4,
+     1.1,
+     1.1
+    ],
+    "kp30_cm_mean": 0.6,
+    "kp30_cm_max": 1.5,
+    "grid_cm_mean": 0.5,
+    "grid_1m_of_corners_cm_mean": 0.7,
+    "grid_1m_of_corners_cm_p95": 1.9
+   },
+   "F_selfcal_KB2+f+pose": {
+    "corner_cm_each(mean)": [
+     0.5,
+     0.8,
+     1.2,
+     1.3
+    ],
+    "kp30_cm_mean": 0.7,
+    "kp30_cm_max": 1.8,
+    "grid_cm_mean": 0.6,
+    "grid_1m_of_corners_cm_mean": 0.9,
+    "grid_1m_of_corners_cm_p95": 2.4
+   },
+   "F_fit_f_relerr_median": 0.0008073430886073041,
+   "F_fit_k_median": [
+    0.33261205694256946,
+    0.1241884614414404
+   ]
+  }
+ }
+]

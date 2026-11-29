@@ -94,3 +94,30 @@
 - 新指标“启动反应时间”：对手击球帧 → 第一次脚踝离地；精英参照约 0.25 s（Shishido & Nishijima 2025，CC BY，30 fps 转播测得，只分析 3 人）。
 - 弓步次数和弓步质量（膝脚方向、比赛后段弓步变浅）作风险提示，依据 Lam 等 2020（CC BY）。
 - 跑动距离只比你和对手的相对值（Guo 等 2025：赢局者每局少跑约 135 m；只引数字）。
+
+---
+
+# 第四轮补充（镜头畸变与标定、拍摄条件差时的羽毛球检测、技术反馈）
+
+详见 `../2026-11-29-web-research-round4.md`。
+
+## 球场标定
+- 手动 4 角：在 worker 里（`pipeline/runner.py:123-126`）对手动标定段取一帧调 `calibrate_from_points` 吸附精修，存真实残差和置信度。现在 `api/app.py:484-485` 写死 0.0 px / 1.0。低三脚架时远端 1 px ≈ 25 cm，点击误差 2 px 就让远端角错 36–52 cm（仿真已复现）。
+- 球场模型改用线中心坐标（`court_model.py:19-62`、`contracts/geometry.py:12-34` 用的是外缘，除中线外每条线偏 2 cm，近端 3–7 px）；`refine` 的中心估计改为取半峰宽中点；测试渲染器按外缘画线。
+- 镜头畸变：DJI Action 2/4/5/6 用 telemetry-parser（MIT/Apache）读元数据里的官方鱼眼内参（需 FOV=Wide、RockSteady 关）；其他机型查 Gyroflow lens_profiles（CC0）；只对输出点去畸变，网络不动。DJI 底线后 2 m 时近端场角误差 16–23 cm → 去畸变后 ≈0（已复现）。
+- `homography.py:421` 的 RANSAC 点对点拟合改为按法向距离的 Huber IRLS；`residual_rms`（`:510`）只算内点，读数偏乐观。
+
+## 羽毛球跟踪
+- **Bug（双打）**：`perception/target_court.py:353`、`:405` 只认 P1/P2，双打里靠近 P3/P4 的轨迹拿不到球员支持，模糊轨迹可能被丢（`tracker.py:349-351`）。改成所有已分配槽位。
+- 训练/推理中值背景不一致：训练只用标注片段（`shuttle/training.py:137`），推理用整段均匀 120 帧（`detector.py:171-184`）。抽成共用预处理模块。
+- 频闪：先写诊断（几段连续 2 s 帧的逐行亮度时间频谱），在自家视频上确认有条纹再做逐行增益去闪烁；整段取样的中值背景会把条纹平均掉，所以每帧都带条纹。
+- 压缩增强：训练片段现在是 CRF 16 剪出（`evaluation/tools/extract_clips.py:67-69`），给训练集生成 x264/x265 CRF 23–40 的副本，重算中值，核对帧数。
+- 在线增强（现只有翻转 + 亮度对比度）：gamma、白平衡、噪声、单帧 JPEG、±1–3 px 微抖、mixup、把球贴到顶灯附近。用 Kornia/torchvision，不用 AlbumentationsX（AGPL）。
+- 难负样本：tracker 记录丢弃原因；`scripts/auto_label.py:121-126` 把弱/孤立峰的帧标成 ignore，难负样本没进训练；新增挖掘脚本出待确认草稿；邻场真球标为忽略区（需标注格式加 ignore 区域）。
+
+## 姿态与技术反馈（报告）
+- 新增 `report/technique.py`：以击球帧为锚、多拍汇总的检查点（击球点高度、非持拍手引导、手臂伸展、侧身、弓步步幅米数、回位时间、稳定性），按机位门控并带置信度；填进 `report/html.py:476-509` 已有但没有数据的“脚步”区块（`Pn.footwork.*`）。原料在 `strokes/features.py:224-236`、`strokes/context.py:93-110`、`events/pose_hits.py:126-152`、`strokes/detail.py:89-145`。
+- 提示词加规则：不出技能等级、不出单拍关节角；`coach/advice.py:273` 不再把 level 标签发给 LLM；grounding 拦截等级词和“关节 + 度数”。
+
+## 上传页 / 拍摄指引
+- `web/src/pages/Home.tsx:104` 现在写“不限机位和帧率”。建议改为：底线后 ≥3 m、高 ≥1.5 m；DJI Wide + 关 RockSteady；GoPro Linear；iPhone 1x；帧率对齐电网（50 Hz 地区 25/50 fps）；最高码率。`probe.py` 读码率，`ingest/quality.py` 加频闪和码率检查。
