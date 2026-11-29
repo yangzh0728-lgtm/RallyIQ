@@ -1,0 +1,509 @@
+{
+ "survey_and_verify": [
+  {
+   "topic": "lens",
+   "top": [
+    {
+     "name": "telemetry-parser: official lens intrinsics from DJI / GoPro video metadata",
+     "url": "https://github.com/AdrianEddy/telemetry-parser",
+     "licence": "Apache-2.0 OR MIT, your choice (read LICENSE-APACHE, LICENSE-MIT and the README; source headers say SPDX MIT OR Apache-2.0)",
+     "claim": "DJI Action 2/4/5/6 clips carry DigitalFocalLength (fx=fy) and LensDistortionCoefficients ('k1..k4 of an OpenCV fisheye model') in their dvtm/djmd protobuf. The parser turns these into an official:true Gyroflow-style KB4 profile, plus the rolling-shutter readout time. For GoPro it reads GPMF FOVL (ZFOV/POLY/ZMPL/MAPX/MAPY). Recording rules from the Gyroflow docs: FOV=Wide and RockSteady/EIS off. It is a parser, so it has no benchmark numbers; accuracy is the vendor's factory calibration.",
+     "plug_in": "Run once per upload (PyPI telemetry-parser). If a 'Lens profile' is present, scale K to the decoded resolution and cv2.fisheye.undistortPoints every 2D observation (court-line pixels, TrackNet shuttle, RTMO keypoints) before the homography. In simulation (DJI 155°, 2 m behind baseline) this removes the 16.9 cm systematic error at the near corners."
+    },
+    {
+     "name": "Gyroflow lens_profiles database",
+     "url": "https://github.com/gyroflow/lens_profiles",
+     "licence": "CC0-1.0 (read LICENSE). Do not ship the Gyroflow app itself, which is GPL-3.0.",
+     "claim": "9,821 JSON profiles in the OpenCV fisheye/KB model (264 marked official): DJI 174, GoPro 441, Apple 209. Each has K, D, calib_dimension, RMS, num_images, fps and setting. Example RMS: DJI Action 3 FOV155 0.67 px, GoPro HERO10 Wide 0.27 px. In simulation, two independent contributors' DJI Action 3 profiles differ by at most 0.5 cm at the court (2.3 cm in a side view).",
+     "plug_in": "Fallback when the metadata has no intrinsics (Osmo Action 3, older GoPro, phones). Index by make, model, resolution, aspect ratio, FOV mode and fps. Prefer official or low-RMS entries and never mix aspect ratios. Can be bundled commercially."
+    },
+    {
+     "name": "Court as calibration target: OpenCV fisheye KB(f,k1,k2) + pose joint self-calibration (own recipe)",
+     "url": "https://github.com/opencv/opencv",
+     "licence": "OpenCV 4.5+ Apache-2.0 (read LICENSE); SciPy BSD-3; the algorithm is our own",
+     "claim": "Fits f, k1, k2 and R, t to the 30 line intersections plus about 600 court-line pixels, using point-to-curve residuals in image space (net tops at 1.524/1.55 m optional). Simulation at 1080p with 1 px noise: median focal error 0.08–0.19%; court-corner error 0.3–4.6 cm for DJI 155° (2–4 m behind baseline), 1.0–3.9 cm for GoPro Wide, 2.2–4.0 cm for a side view.",
+     "plug_in": "Used when no profile or metadata exists, and as a consistency check on metadata or profile intrinsics (flag the clip if line RMS > 2 px). Solve once per video on the median-background image TrackNet already computes. Keep TrackNet and RTMO on raw frames and undistort only their output points."
+    },
+    {
+     "name": "AnyCalib (ICCV 2025): model-agnostic single-image calibration",
+     "url": "https://github.com/javrtg/AnyCalib",
+     "licence": "Apache-2.0 for code AND weights (README states this explicitly; read LICENSE)",
+     "claim": "Supports pinhole, radial:k, kb:k, ucm, eucm and division:k. Paper Table 3, medians: MegaDepth-radial 1.45° angular error, 44.6 px reprojection, 3.55° vFoV (GeoCalib-rad: 1.93°, 56.1 px, 4.55°). ScanNet++: 1.59°, 20.6 px, 3.90° (GeoCalib-rad: 4.97°, 71.1 px). Trained on about 54k images from 3,651 panoramas.",
+     "plug_in": "Only gives initial values: predict simple_kb:2 (f, k) on the median background when the court is partly visible or line detection fails, then refine with the court-line self-calibration. Too coarse (20–45 px) to measure with directly."
+    },
+    {
+     "name": "One-parameter division-model plumb-line correction (Alemán-Flores et al., IPOL 2014)",
+     "url": "https://ipol.im/pub/art/2014/106",
+     "licence": "The IPOL software citation block says CC-BY-NC-SA-3.0 (non-commercial). I could not download the zip to check file headers because ipol.im is blocked. Reimplement from the paper; do not copy the code.",
+     "claim": "Automatic estimation of a one-parameter division model from straight lines; the IPOL abstract gives no numbers. My implementation (1 division parameter + H fitted jointly to all court-line pixels), simulated with 1 px noise: 0.4–1.6 cm corner error on in-camera-corrected iPhone 0.5x/1x footage, 1.1–2.1 cm for DJI 3–4 m behind baseline, but 3–10 cm for strong close-range fisheye, where KB2 should be used instead.",
+     "plug_in": "Smallest change to the current pipeline: add one distortion parameter to the existing homography fit. Default for near-rectilinear footage (iPhone, GoPro Linear) and a fallback for distant DJI setups."
+    },
+    {
+     "name": "GeoCalib (ECCV 2024): single-image intrinsics + gravity, radial/divisional distortion",
+     "url": "https://github.com/cvg/GeoCalib",
+     "licence": "Code Apache-2.0 (read LICENSE). Weights are on the repo's GitHub release v1.0 with no separate licence statement; confirm in writing before commercial use.",
+     "claim": "Models: pinhole, simple_radial, radial, simple_divisional (with the 'distorted' weights); accepts a focal prior. README FoV AUC@1/5/10°: LaMAR 19.1/41.5/60.0, MegaDepth 13.6/31.7/48.2, versus DeepCalib on LaMAR 0.7/13.0/24.0.",
+     "plug_in": "An alternative to AnyCalib for initial values. It also predicts roll and pitch, which can seed the pose in the court self-calibration. AnyCalib beats it on distorted images, hence the lower rank."
+    },
+    {
+     "name": "GoPro gpmf-parser (GPMF lens metadata spec and reference parser)",
+     "url": "https://github.com/gopro/gpmf-parser",
+     "licence": "Apache-2.0 OR MIT (read the README 'License Terms' and LICENSE-APACHE/LICENSE-MIT)",
+     "claim": "Documents the DVID FOVL lens block: ZFOV (diagonal FOV), VFOV (L/W/S/H mode), POLY (world_radians polynomial, e.g. 2.111r + 0.143r² − 1.03r³ + 0.641r⁴), ZMPL, ARUW/ARWA, and the MAPX/MAPY SuperView/HyperView stretch.",
+     "plug_in": "A C-only way to read GoPro intrinsics if the backend avoids telemetry-parser's Rust extension. Its function is otherwise covered by telemetry-parser."
+    }
+   ],
+   "verify": {
+    "items": [
+     {
+      "name": "telemetry-parser: official lens intrinsics from DJI / GoPro video metadata",
+      "verdict": "partly",
+      "licence_checked": "Confirmed. LICENSE-MIT and LICENSE-APACHE (Apache 2.0) are both at the repo root; there is no plain LICENSE file. The README says 'Licensed under either of Apache License, Version 2.0 or MIT license at your option'. Cargo.toml says license = \"MIT OR Apache-2.0\". src/lib.rs and src/dji/mod.rs carry the header SPDX-License-Identifier: MIT OR Apache-2.0. PyPI telemetry-parser 0.4.0 (uploaded 2026-11-06) also declares 'MIT OR Apache-2.0'. GitHub lists it as Apache-2.0, 326 stars, last push 2026-11-19.",
+      "corrections": "Confirmed from source (shallow clone of master, v0.4.0): (1) The parser detects DJI clips by the 'djmd' box and decodes them with dvtm_*.proto schemas. In dvtm_library.proto, LensDistortionCoefficients is documented as '1*4 array containing distortion coefficients (k1, k2, k3, k4) of an OpenCV fisheye model', and DigitalFocalLength as the 'focal length output(fx) in both pinhole and fisheye'. (2) get_lens_profile() in src/dji/mod.rs emits calibrated_by 'DJI', official:true, fisheye_params with camera_matrix [[f,0,w/2],[0,f,h/2],[0,0,1]] (so fx=fy and the principal point is fixed at the centre), the 4 coefficients, frame_readout_time, and calib_dimension equal to the video track size. (3) The Gyroflow DJI docs page lists Action 2/4/5/6 as having an official lens profile and needing no sync. It says 'FOV needs to be set to Wide' and 'In-camera stabilization (EIS/Rocksteady) needs to be disabled', and that Ultrawide, Normal and 'Natural Wide' are not supported. Caveat: Action 2 has this only 'since firmware v01.04.0510', and Action 3 has no gyro data and no lens profile. (4) GoPro: src/gopro/lens_profile.rs reads ZFOV, POLY, ZMPL, VFOV, ARUW/ARWA and MAPX/MAPY. MATERIAL ERROR IN THE PLUG-IN: the GoPro 'Lens profile' is not KB4. It uses distortion_model 'gopro' (theta = POLY r0..r6 of ZMPL-normalised radius, i.e. 7 coefficients), with the SuperView/HyperView warp stored separately in digital_lens_params ('gopro_warp'). Feeding it to cv2.fisheye.undistortPoints would fail or give wrong points. Branch on distortion_model: DJI (null) means OpenCV fisheye; 'gopro' needs its own polynomial plus warp inversion. lens_profile.rs is dated 2026, so check that the PyPI 0.4.0 wheel actually contains it. The 16.9 cm simulation figure cannot be verified (own simulation)."
+     },
+     {
+      "name": "Gyroflow lens_profiles database",
+      "verdict": "confirmed",
+      "licence_checked": "Confirmed. The root LICENSE file is 'Creative Commons Legal Code / CC0 1.0 Universal', and the GitHub API reports CC0-1.0 (106 stars, last push 2026-11-13). There is no README. gyroflow/gyroflow itself is reported as GPL-3.0, so the advice not to ship the app is correct.",
+      "corrections": "Counted on a shallow clone of main at commit f93bef6 (2026-11-13). Exactly 9,821 JSON files, all parseable, with 264 marked official:true. The camera_brand field gives DJI 174, GoPro 441 and Apple 209, all matching the claim. Every file has 4 distortion_coeffs, and distortion_model is null or absent everywhere (OpenCV fisheye). The example RMS values check out: 'DJI_Action 3_FOV 155 f2.8__4k_16by9_3840x2160-59.94fps.json' has RMS 0.668 px (not official), and 'GoPro_HERO10 Black_Wide_16by9.json' (3840x2160, official) has 0.2668 px. Minor fixes: fps is missing in 87 files and camera_setting in 13, so 'each has fps and setting' is not universal; the key is named camera_setting. 16 GoPro profiles carry digital_lens = gopro_superview, gopro_hyperview or gopro6_superview, a non-KB warp stage that must also be inverted, so exclude them or handle them. Many DJI Action 3 entries have free-text, inconsistent settings (FOV 145/155, 'Ultrawide', 'Dewarp', blank). The 0.5 cm and 2.3 cm inter-profile simulation figures cannot be verified (own simulation)."
+     },
+     {
+      "name": "Court as calibration target: OpenCV fisheye KB(f,k1,k2) + pose joint self-calibration (own recipe)",
+      "verdict": "unverifiable",
+      "licence_checked": "Confirmed. The opencv/opencv LICENSE on the 4.x and 5.x branches is Apache License 2.0, and the GitHub API reports Apache-2.0. The scipy/scipy LICENSE.txt is BSD (GitHub reports BSD-3-Clause). Note that pip opencv-python wheels bundle FFmpeg and possibly Qt under LGPL, which is separate from OpenCV's own licence. The algorithm is your own, so no third-party licence applies.",
+      "corrections": "All headline numbers come from your own simulation (focal error 0.08–0.19%, corner error 0.3–4.6, 1.0–3.9 and 2.2–4.0 cm) and cannot be checked against an external source. Consistency checks that pass: calib3d.hpp documents the OpenCV fisheye model as theta_d = theta(1 + k1θ² + k2θ⁴ + k3θ⁶ + k4θ⁸), so KB(f,k1,k2) is that model with k3=k4=0, and CALIB_FIX_K3/K4 exist. A doubles badminton court does give 30 line intersections (4 sidelines × 6 transverse lines = 24, plus 6 centre-line junctions). Net heights of 1.524 m at the centre and 1.55 m at the posts match the BWF Laws. The URL points only to OpenCV, so cite a separate source for the method."
+     },
+     {
+      "name": "AnyCalib (ICCV 2025): model-agnostic single-image calibration",
+      "verdict": "partly",
+      "licence_checked": "Confirmed. LICENSE is Apache License 2.0, and the README '## License' section says verbatim 'Code and weights are provided under the [Apache 2.0 license](LICENSE).' The acknowledgements thank the Laval Indoor HDR dataset authors 'for allowing us to release the weights of AnyCalib under a permissive license.' GitHub reports Apache-2.0, 253 stars. The weights download from the Hugging Face hub; that model card was not checked (huggingface.co is blocked).",
+      "corrections": "The README bibtex gives ICCV 2025; arXiv 2503.12701 v2 is dated 2025-06-26. The camera-model list is correct but incomplete: there are also simple_pinhole, simple_radial:k, simple_kb:k, simple_ucm, simple_eucm and simple_division:k, with k from 1 to 4. Paper Table 3 ('Results on distorted images'; medians per Sec. 4.1/4.2) matches the numbers, but the claim mixes two checkpoints. MegaDepth-radial 1.45° / 44.63 px / 3.55° is AnyCalib_gen; AnyCalib_radial is 1.48 / 45.89 / 3.63. ScanNet++ 1.59° / 20.61 px / 3.90° is AnyCalib_dist; AnyCalib_gen is 1.88 / 24.75 / 4.26 there. The GeoCalib-rad figures are exact (1.93 / 56.14 / 4.55, and 4.97 / 71.07 / 10.11). Pick one model_id (anycalib_gen or anycalib_dist) and quote that row for both datasets. Training size: Supp. B says '3651/202/202 training/val/test panoramas' and 'approximately 54k/3k/3k training/val/test images per dataset', so 54k is per dataset variant, not one pooled set. The plug-in use (simple_kb:2 for initial values only) is consistent with the README API."
+     },
+     {
+      "name": "One-parameter division-model plumb-line correction (Alemán-Flores et al., IPOL 2014)",
+      "verdict": "confirmed",
+      "licence_checked": "Confirmed non-commercial. Via WebFetch, the ipol.im/pub/art/2014/106 software citation block reads 'license = {CC-BY-NC-SA-3.0}', version 1.0; the site footer reads '© 2009-2016, IPOL Image Processing On Line & the authors'. The IPOL zip was not downloaded, but two GitHub mirrors of this code (OlegJakushkin/Automatic-Lens-Distortion-Correction-msvc, which says 'Based on http://www.ipol.im/pub/art/2014/106/', and tuuzhang/lens-undistortion-with-automatic-method) carry AMI source headers: 'Copyright (c) 2010-2013, AMI RESEARCH GROUP <lalvarez@dis.ulpgc.es> License : CC Creative Commons \"Attribution-NonCommercial-ShareAlike\" see http://creativecommons.org/licenses/by-nc-sa/3.0/es/'. That is CC BY-NC-SA 3.0 Spain, in 43 files. Those mirrors carry no repo licence and the same non-commercial terms, so do not use them either. Reimplementing from the paper, as the claim recommends, is correct.",
+      "corrections": "Title, authors (Alemán-Flores, Alvarez, Gomez, Santana-Cedrés) and publication date 2014-11-20 are confirmed. The abstract gives no accuracy numbers: it says only that experiments use 'calibration patterns and real scenes showing a strong distortion'. The method embeds the one-parameter division model in an improved Hough transform; your joint fit of the division parameter and H to court pixels is a different estimator inspired by it, so describe it that way. The simulated corner errors (0.4–1.6, 1.1–2.1 and 3–10 cm) are your own and cannot be verified."
+     },
+     {
+      "name": "GeoCalib (ECCV 2024): single-image intrinsics + gravity, radial/divisional distortion",
+      "verdict": "confirmed",
+      "licence_checked": "Code: LICENSE is Apache License 2.0 (GitHub reports Apache-2.0, 966 stars, last push 2026-10-29). The README has no License section. geocalib/extractor.py downloads weights from https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-{pinhole,distorted}.tar; both URLs resolve (HTTP 200). No separate weights licence was found in the README or the repo, so the advice to confirm in writing stands. It is stronger than stated: the README training recipe builds OpenPano from the Laval Indoor HDR dataset plus PolyHaven/HDRMaps, and AnyCalib had to obtain explicit permission from the Laval authors to release its weights permissively. GeoCalib states no such permission. The Laval terms page (hdrdb.com) was unreachable from here and was not read.",
+      "corrections": "The README lists exactly 4 camera models: pinhole (default), simple_radial (k1), radial (k1, k2, added in PR #25), and simple_divisional (k1, Fitzgibbon), used with GeoCalib(weights=\"distorted\"). Priors work via calibrate(image, priors={\"focal\": ...}), and gravity priors are also supported. The README FoV AUC@1/5/10 figures match exactly: LaMAR GeoCalib 19.1/41.5/60.0, DeepCalib 00.7/13.0/24.0; MegaDepth GeoCalib 13.6/31.7/48.2. Note these README tables come from the pinhole eval configs, not the distorted model. AnyCalib Table 3 does show AnyCalib ahead of GeoCalib-rad on distorted images, so the lower ranking is supported."
+     },
+     {
+      "name": "GoPro gpmf-parser (GPMF lens metadata spec and reference parser)",
+      "verdict": "confirmed",
+      "licence_checked": "Confirmed. The README '## License Terms' section says 'GPMF-parser is licensed under either: Apache License, Version 2.0 [LICENSE-APACHE] or MIT license [LICENSE-MIT] at your option'. Both files exist at the repo root, and there is no plain LICENSE. The GPMF_parser.c header says 'Licensed under either: Apache License, Version 2.0 ... MIT license', (C) 2017-2023 GoPro Inc. GitHub reports Apache-2.0, 661 stars, last push 2026-11-17.",
+      "corrections": "The README section '### DVID FOVL, Large FOV - Lens distortion' matches the claim verbatim. ZFOV is the 'Diagon Field Of View in degrees (from corner to corner)', e.g. 156.7230. VFOV is 'L - Linear, W - wide, S - Superview 4:3 -> 16:9, H - Hyperview 8:7 -> 16:9'. The POLY example is '0.0, 2.111, 0.143, -1.03, 0.641 so that world_radians = 2.111r + 0.143r^2 - 1.03r^3 + 0.641r^4'. ZMPL is zoom scale normalisation, ARUW/ARWA are as stated, and the MAPX/MAPY SuperView/HyperView polynomials are documented. The section also lists ABSC, PYCF, MXCF and MYCF. Caveat for the plug-in: gpmf-parser only extracts these raw values. Undistortion means implementing the POLY/ZMPL angle model plus the MAPX/MAPY warp inversion yourself; it is not an OpenCV fisheye model."
+     }
+    ]
+   }
+  },
+  {
+   "topic": "aqa",
+   "top": [
+    {
+     "name": "Sports2D (Pagnon, JOSS 2024, active through 2026-11)",
+     "url": "https://github.com/davidpagnon/Sports2D",
+     "licence": "BSD-3-Clause (LICENSE file read). The default RTMPose ONNX weights it downloads have a separate licence that was not checked.",
+     "claim": "Computes 2D joint and segment angles from one video, with fixed angle conventions, interpolation, Hampel outlier rejection, Butterworth (6 Hz default), one-euro, Kalman and GCV filters, floor-tilt and perspective compensation, and a distortion-coefficient parameter. The authors' own validation notes: angles are only acceptable for planar motion filmed near-perpendicular; validation studies are scarce and contradictory; walking errors are 1-10 degrees; ankle is worst; the occluded side is worse; dynamic tasks need at least 60 fps.",
+     "plug_in": "Use it as the reference implementation, or feed RTMO keypoints to it as TRC, for RallyIQ's angle conventions and per-limb filtering. Keep the default 6 Hz for legs and use a higher cut-off or one-euro for the racket arm. Adopt its planar-motion gating: work out camera azimuth from the court homography and player facing from the shoulder/hip line, and suppress any angle whose motion plane is out of the image plane. Undistort keypoints (cv2.undistortPoints) before computing angles."
+    },
+    {
+     "name": "CaddieSet (CVPRW 2025, golf swing)",
+     "url": "https://github.com/damilab/CaddieSet",
+     "licence": "MIT (LICENSE file read). The repo describes itself as the official dataset; no raw videos are visible.",
+     "claim": "1,757 shots from 8 golfers of mixed skill (924 face-on, 833 down-the-line). HRNet COCO-17 keypoints feed SwingNet's 8 swing events (78.0% accuracy over all 8, 94.1% without Address and Finish), which yield 40 expert-defined 2D features. These predict ball-flight outcomes: NAM gets DirectionAngle AUC 0.876 and SpinAxis AUC 0.785, and feature models beat ViT. There is a single-golfer case showing feedback-driven change.",
+     "plug_in": "Copy the template of phase events, expert 2D checkpoint features and an interpretable model predicting outcome. Anchor events on RallyIQ's hit frame, the backswing extreme and recovery. Swap ball-flight data for TrackNet plus homography outcomes: shuttle speed, landing depth and winner/error. Fit GBM with SHAP or an EBM (InterpretML, MIT) so the report can say which checkpoint actually moves this player's outcomes. Split train and test by player."
+    },
+    {
+     "name": "CoachMe / MotionExpert (ACL 2025)",
+     "url": "https://github.com/MotionXperts/MotionExpert",
+     "licence": "Apache-2.0 (LICENSE file read; the skeleton dataset is in the same repo under ./dataset). The website is CC BY-SA 4.0. Pretraining on HumanML3D (derived from AMASS) and the HybrIK weights still need a commercial-use licence check.",
+     "claim": "Generates coaching instructions by comparing a learner to a reference: CARL frame embeddings plus DTW alignment, then error-segment localisation (76.14% accuracy), then a skeleton GCN feeding T5. G-Eval is 31.6% (figure skating) and 58.3% (boxing) above GPT-4o. Coaches rated outputs Good 26.6% vs GPT-4o 20.3% on figure skating (43.8% neutral) and Good 56% / Bad 22% vs GPT-4o 46.3% / 36.6% on boxing.",
+     "plug_in": "Borrow the structure rather than the model: anchor on the hit frame, run DTW against a reference, find the phase and feature with the largest deviation, and pass only that to RallyIQ's existing grounded LLM report. CARL (MIT) can replace raw-angle DTW once there are enough strokes."
+    },
+    {
+     "name": "Wood et al. 2023 'The expert eye?' (J Sports Sci, tennis serve), with Gan et al. 2025 (Front Psychol, table tennis)",
+     "url": "https://doi.org/10.1080/02640414.2023.2298102",
+     "licence": "Wood: journal article; the publisher page could not be read, so only its methods and numbers are cited. Gan 2025: CC BY 4.0.",
+     "claim": "Two elite coaches rated 300 serves from 2D video on 13 variables (7,800 ratings). Krippendorff alpha was 0.73-0.92 for the overall serve, 0.78-1.00 for trunk action and 0.73-0.96 for leg drive, but only 0.69-0.72 for shoulder internal-rotation speed. In Gan 2025, table-tennis observers rating match clips reached only weighted kappa 0.01-0.39 between observers (Kendall W 0.57-0.84).",
+     "plug_in": "Use this as the validation protocol for every RallyIQ checkpoint. Have 2-3 coaches rate isolated stroke clips on a 7-point scale, compute inter-coach alpha, and ship a checkpoint only when system-vs-coach agreement reaches the inter-coach lower bound, using player-disjoint splits. Keep checkpoints narrow and observable. Never let the LLM give an overall 'technique quality' score."
+    },
+    {
+     "name": "Poze (arXiv 2411.05734, cricket)",
+     "url": "https://arxiv.org/abs/2411.05734",
+     "licence": "No code released; cited as a method only.",
+     "claim": "MotionBERT 3D pose, then body-proportion normalisation, then DTW against a reference set of about 30 ideal clips per technique. Per-joint z-scores against the reference mean and variance give a good/bad verdict. Data: 287 coach-labelled videos. It reports beating IG-VLM with GPT-4V and LLaVA backbones, but the exact accuracy appears only in a chart.",
+     "plug_in": "The first-version reference comparison for RallyIQ. Build reference envelopes per stroke type, camera view (behind-near, behind-far, side) and fps tier from coach clips filmed with the same phone or DJI setup, plus a personal envelope from the user's own best or most consistent strokes. Use only view-valid 2D features rather than 3D lifting. Report the top 1-2 z-deviations with their phase instead of a good/bad label."
+    },
+    {
+     "name": "ExpertAF (CVPR 2025)",
+     "url": "https://github.com/thechargedneutron/ExpertAF",
+     "licence": "Code Apache-2.0 (LICENSE file read). Its training data comes from Ego-Exo4D, which requires signing the Ego-Exo4D licence agreement at lab22.ai. The docs say it covers research and commercial use with redistribution restrictions; the agreement text itself was not read.",
+     "claim": "Takes video plus 3D pose (17 COCO-style joints) and produces expert commentary, a retrieved expert demonstration or corrected poses, using a LLaVA-style model with learner and expert pose inputs. Training is weakly supervised: Llama3-70B parses Ego-Exo4D expert commentary into labels for 6 body regions (needs improvement / correct / not mentioned), and learner-expert pairs are aligned by PA-MPJPE. Activities are basketball, soccer and climbing. It reports up to about 3x better than off-the-shelf video models in human evaluation; the detailed table numbers were not retrieved.",
+     "plug_in": "Reuse the labelling pipeline, not the model. Collect coaches' free-text comments on RallyIQ clips and have an LLM map them to checkpoint x correct/needs-improvement/not-mentioned labels, with 10-20% checked by hand. Use those labels to train per-checkpoint GBM classifiers and to build matched correct/incorrect pairs for reference retrieval."
+    },
+    {
+     "name": "Li et al. 2023, badminton forehand smash novice vs skilled (Applied Sciences 13:12488), with Huang et al. 2025 forehand clear (BMC SSMR)",
+     "url": "https://www.mdpi.com/2076-3417/13/22/12488",
+     "licence": "Li 2023: CC BY 3.0. Huang 2025: CC BY-NC-ND 4.0.",
+     "claim": "Vicon 3D, 14 skilled vs 10 novice players. Skilled vs novice: shuttle speed +60%, X-factor 43.4 vs 24.7 degrees, elbow flexion/extension ROM 83.5 vs 48.9 degrees, shoulder rotation ROM 185 vs 66 degrees, racket angle at impact about 61 vs 108 degrees, and a whip-like trunk, shoulder internal rotation, elbow extension, wrist flexion sequence. Huang 2025 (IMU, 45 players) found novices show larger, less economical lower-limb and shoulder ROM and accelerations.",
+     "plug_in": "Use these to decide which badminton checkpoints to build and in which direction to judge them, not as 2D thresholds: side-on turn (shoulder-width projection ratio), arm extension at contact, contact height, non-racket-arm lift, lower-limb economy. Calibrate actual thresholds on RallyIQ's own reference envelopes per camera view. Do not attempt wrist, forearm-pronation or kinetic-chain timing checks with COCO-17 at 30-60 fps."
+    }
+   ],
+   "verify": {
+    "items": [
+     {
+      "name": "Sports2D (Pagnon, JOSS 2024, active through 2026-11)",
+      "verdict": "partly",
+      "licence_checked": "LICENSE read from raw main: BSD 3-Clause, Copyright (c) 2022 perfanalytics. GitHub search API also reports BSD-3-Clause, 359 stars, last push 2026-11-29, so 'active through 2026-11' holds. JOSS DOI 10.21105/joss.06849 is cited in the README. I did not check the default ONNX models (README: rtmpose-m_simcc-body7_pt-body7-halpe26 plus a YOLOX detector, hosted on the HF dataset DavidPagnon/rtmlib_models) because huggingface.co is blocked. Body7 includes datasets such as AI Challenger and MPII, which have research-only terms, so treat commercial use of these weights as unresolved.",
+      "corrections": "Most of the claim is confirmed from the README and Sports2D.py: interpolation (gaps under 10 frames by default); Hampel outlier rejection (on by default); Butterworth as the default filter (6 Hz, order 4); one_euro, kalman, gcv_spline, gaussian, LOESS, median and butterworth_on_speed filters; floor_angle and camera-tilt correction; and perspective compensation (perspective_unit/value, added in v0.8.25). The validation notes are close to the README wording: 'generally lacking and of limited quality'; walking errors 'between 1 and 10°, with contradictory results'; ankle worst, with the largest systematic offset; better on the camera side; movements must be planar and the camera perpendicular 'unless calibration is provided'. The 60 fps figure is an inference ('From Pose2Sim validation, we can infer...'), not a Sports2D measurement. One part is misleading: the 'distortions' [k1,k2,p1,p2,k3] parameter exists in the config and CLI help but does nothing. process.py never reads it; it only writes D=[0,0,0,0] into the generated calib file. Config_demo.toml marks 'from_calib' as '(not implemented yet)', and the README roadmap still has '[ ] Take distortions into account' unchecked. So RallyIQ must undistort keypoints itself (cv2.undistortPoints, as the plug-in says) and should not rely on Sports2D's parameter. TRC input is supported via --load_trc_px."
+     },
+     {
+      "name": "CaddieSet (CVPRW 2025, golf swing)",
+      "verdict": "partly",
+      "licence_checked": "LICENSE read from raw main: MIT, Copyright (c) 2024 damilab. GitHub API: MIT, 13 stars, last push 2025-09-15. The README calls it the 'Official dataset' and describes ball-flight fields and joint features but no videos. I could not list repo files because github.com HTML is blocked, so 'no raw videos visible' rests on the README only.",
+      "corrections": "Checked against arXiv 2508.20491 (the CVF PDF is blocked). These match: 1,757 shots = 924 FACEON + 833 DTL; 8 golfers of 'diverse golf skills'; SwingNet 78.0% on all 8 events and 94.1% on the 6 without Address/Finish (vs 91.8% for vanilla SwingNet); '40 swing-related features' (15 metrics across the 8 events; the paper does not fully explain the count); NAM DirectionAngle AUC 0.8757 and SpinAxis AUC 0.7851. Two corrections. (1) The pipeline order is wrong. SwingNet detects the 8 events from video frames, and Faster R-CNN + HRNet (17 COCO-style joints) is then run on those event frames. Keypoints do not feed SwingNet. (2) 'Feature models beat ViT' is true for ViT-B/16 (DirAngle AUC 0.70, acc 0.63) but leaves out that the image CNNs are competitive. ResNet18 has the best DirectionAngle accuracy (0.903 vs NAM 0.816) and the best SpinAxis accuracy (0.730 vs 0.681). MobileNet_V3 gets DirAngle AUC 0.851. RF has the lowest BallSpeed MSE (8.80 vs NAM 9.72). NAM wins only on AUC and interpretability. The feedback case is one golfer with 10 swings before and 10 after (e.g., SHOULDER-ANGLE 27.07 to 23.55), with no statistical test. Splits were 739/185 (FACEON) and 666/167 (DTL); I could not confirm whether they are player-disjoint."
+     },
+     {
+      "name": "CoachMe / MotionExpert (ACL 2025)",
+      "verdict": "confirmed",
+      "licence_checked": "LICENSE read from raw main: Apache License 2.0. GitHub API: Apache-2.0, 31 stars, last push 2026-02-27. The README says the released dataset is in ./dataset (pickles of 22-joint 3D coordinates from HybrIK) and references humanml3D_train/test.pkl for pretraining. The website footer (motionxperts.github.io) reads 'This website is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License'. Neither the site nor the README gives separate dataset terms. I did not check HybrIK/SMPL or HumanML3D/AMASS licences; AMASS and SMPL are non-commercial by default, so the claim is right to flag them.",
+      "corrections": "All numbers match arXiv 2509.11698 and the ACL abstract: G-Eval +31.6% (figure skating) and +58.3% (boxing) over GPT-4o; Error Segment Identification accuracy 76.14%, measured on figure skating only, as frame overlap with coach-labelled frames; coach ratings in Table 5 of FS CoachMe 26.6/43.8/29.7 vs GPT-4o 20.3/50.0/29.7 (Good/Neutral/Bad), and boxing 56.0/22.0/22.0 vs 46.3/17.1/36.6. Two clarifications. On figure skating the Bad rate is identical (29.7%) for both systems, so the FS gain is only a shift from Neutral to Good. The pose module is a GCN 'inspired by STA-GCN', not stock ST-GCN. CARL (frozen) + DTW alignment and the T5 (223M) decoder are confirmed."
+     },
+     {
+      "name": "Wood et al. 2023 'The expert eye?' (J Sports Sci, tennis serve), with Gan et al. 2025 (Front Psychol, table tennis)",
+      "verdict": "confirmed",
+      "licence_checked": "Wood: only the PubMed abstract (PMID 38155177) was readable; I did not check the publisher page or OA status. Gan 2025 (Front Psychol 16:1432711): the Frontiers page states a Creative Commons Attribution (CC BY) licence, which is Frontiers' standard CC BY 4.0.",
+      "corrections": "Wood numbers match the abstract: 2 expert high-performance coaches; 300 serves (150 male, 150 female, across 3 age groups) filmed from two camera angles; 13 variables on a 1-7 Likert scale; 7,800 ratings. Krippendorff alpha: overall 0.727-0.924, trunk 0.775-1.000, leg drive 0.731-0.959, shoulder internal-rotation speed 0.688-0.717. The abstract gives alpha for only 7 of the 13 variables. Gan is a single-author paper (Gan, L.), so 'Gan et al.' is wrong. Weighted kappa 0.01-0.39 is between two observers. Kendall's W 0.57-0.84 is from Experiment 2; Experiment 1 went as low as 0.44. Observers were table-tennis athletes and analysts (novice, advanced and national-level 'expert' analysts from one university), not coaches. They rated strokes 2-5 of single-rally WTT clips on stroke quality, tactical behaviour and competitive posture using a 5-point scale. Intra-observer agreement is reported as Pearson r 0.61-0.86."
+     },
+     {
+      "name": "Poze (arXiv 2411.05734, cricket)",
+      "verdict": "partly",
+      "licence_checked": "No code or repository link appears in the paper text. A GitHub repository search for 'poze cricket' returns 0 results, so it is fair to cite this as a method only. Title: 'Poze: Sports Technique Feedback under Data Constraints' (Singh, PB, Vatsa).",
+      "corrections": "Confirmed: MotionBERT 3D pose (17 joints); DTW for temporal alignment after pre-processing 'to account for variations in body proportions and video length' (the normalisation method is not described); about 30 ideal clips per technique as the reference set; per-joint distance converted to z-scores against the reference mean and SD, with threshold tau and proportion theta deciding Good/Bad; 287 labelled videos across 4 techniques (front-foot defence, back-foot defence, drive, misc) with 4 coach-suggested attributes; IG-VLM baselines using GPT-4V and LLaVA-v1.6-7b. Two corrections. (1) The paper does not say the 287 videos were coach-labelled. Only the attributes were 'suggested by coaches', and the ideal clips are by 'a coach or professional player'. (2) 'Exact accuracy appears only in a chart' is incomplete. Absolute accuracies are only in Fig. 3, but the abstract states relative gains: a '70% and 196% increase in accuracy over GPT4V and LLaVAv1.6 7b'."
+     },
+     {
+      "name": "ExpertAF (CVPR 2025)",
+      "verdict": "confirmed",
+      "licence_checked": "LICENSE read from raw main: Apache License 2.0. GitHub API: Apache-2.0, 21 stars, last push 2025-09-30. The Ego-Exo4D docs (docs.ego-exo4d-data.org/getting-started) say: 'To review and execute the license agreement, go to lab22.ai'; it 'covers the use of the dataset for research purposes and commercial use'; it has 'restrictions on redistribution'; there are no fees. I did not read the agreement text. Note that the ExpertAF README links its Ego-Exo4D-derived train/test sets and parsed commentary on Google Drive with no licence gate, so a commercial user should obtain the data under the Ego-Exo4D agreement instead.",
+      "corrections": "Matches arXiv 2408.00672: basketball, soccer and rock climbing; 3D pose with 17 MS-COCO-consistent joints; Llama3-70B parses commentary into labels c in {needs improvement, correct, not mentioned}; LLaVA-style model with <pose1>/<pose2> learner/expert inputs and a Llama3-8B LLM; three tasks (commentary generation, demonstration retrieval, expert pose generation); PA-MPJPE used for temporal alignment of pairs; 'as much as 3x' over off-the-shelf video models. Nuances: the 6 categories are Head, Shoulder, Hands, Arms, Legs and Jump, and Jump is an action, not a body region. Pairs are matched by body-region label and proficiency level (novice or early expert vs intermediate or late expert), and PA-MPJPE is used only for alignment. Against the strongest fine-tuned baseline (LLaVA-FT with pose) the margins are small: BLEU-4 44.9 vs 43.6 ('up to 3%'), retrieval median rank 158 vs 172, pose PA-MPJPE 135 vs 150 mm. The human evaluation used a 1-4 Likert scale with a gap of 'up to 0.7', 5 raters per scenario, on 250 of 1,272 samples."
+     },
+     {
+      "name": "Li et al. 2023, badminton forehand smash novice vs skilled (Applied Sciences 13:12488), with Huang et al. 2025 forehand clear (BMC SSMR)",
+      "verdict": "confirmed",
+      "licence_checked": "Li 2023: the MDPI page's only machine-readable licence is a meta dc.rights tag pointing to CC BY 3.0. I could not read the article's own copyright notice (the PDF and full text were blocked or not rendered). MDPI's 2023 article notices normally state CC BY 4.0, so the version is unverified, but either version allows commercial reuse with attribution. Huang 2025 (doi 10.1186/s13102-025-01163-w): the Springer page states 'Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License', so CC BY-NC-ND 4.0 is confirmed. Cite facts from it; do not reproduce its figures or text in a commercial product.",
+      "corrections": "Li et al. (Li, Li, Zhang, Shan) match: VICON MX40; 14 skilled vs 10 novice; shuttle Vmax +60.2% (reported only as a percentage); X-factor 43.4 vs 24.7 degrees; elbow flex/ext ROM 83.5 vs 48.9; shoulder rotation ROM 185.4 vs 65.7 (the paper calls this both 'nearly threefold' and 'almost two times'); racket angle at impact about 61 vs 108 degrees to horizontal; a proximal-to-distal trunk, shoulder internal rotation, elbow extension, wrist flexion sequence, which the authors note overlaps in time and is 'not yet ideal' even in the skilled group. Huang et al. (Huang, Guo, Zhao, Liu, Dai): 45 players (22 novices with under 2 years, 23 experienced with over 5 years); the abstract says 'wireless accelerometers' but the methods use the Perception Neuron system with 17 IMUs at 100 Hz; 5 clears each. Novices had greater ROM, notably at hip, thigh, calf and shoulder, and higher max/min accelerations (p<0.05). The stroke is the backcourt forehand clear, not the smash, and the comparison group is 'experienced' rather than 'skilled'."
+     }
+    ]
+   }
+  },
+  {
+   "topic": "hardcond",
+   "top": [
+    {
+     "name": "BurstDeflicker (NeurIPS 2025 D&B), including its rolling-shutter flicker synthesis code",
+     "url": "https://github.com/qulishen/BurstDeflicker (paper https://arxiv.org/abs/2510.09996)",
+     "licence": "Code: Apache-2.0 (LICENSE file read). Kaggle dataset licence not verified.",
+     "claim": "Models flicker with a Retinex formula: I = I_clean*(1+(L_f/mean(L_f)-1)/(k+1)), with full-wave, half-wave and PWM waveforms at 50/60 Hz. Data: 4,000 real 10-frame bursts from 369 scenes plus 3,690 green-screen dynamic sequences. On the BurstDeflicker-S test set, Restormer with 3 input frames scores PSNR 30.634 / SSIM 0.918; synthetic-only training scores 24.483; single-frame input scores 27.310. In our own toy simulation (not a paper result) at 30 fps under 50 Hz mains, flicker leaves a frame-minus-median background residual of p99.9 0.42, about as large as the shuttle's own difference (~0.5). A row-gain correction based on this model cuts the residual by about 96%.",
+     "plug_in": "Port the waveforms from remove_sys_dataset.py into the offline degradation pipeline that creates degraded copies of each rally. Derive the phase from absolute time (row time plus exposure integration) rather than randomising it per frame. Before computing TrackNetV3's median background, apply a per-row, per-channel robust gain normalisation (row_gain_deflicker). Advise users to match frame rate to mains (25/50 fps on 50 Hz, 30/60 fps on 60 Hz) so the bands stay static."
+    },
+    {
+     "name": "Video-level codec augmentation: MMagic/RealBasicVSR RandomVideoCompression, VCISR parameter ranges, and the arXiv 2211.05805 compression-vs-detection study",
+     "url": "https://github.com/open-mmlab/mmagic ; https://github.com/ckkelvinchan/RealBasicVSR ; https://github.com/Kiteretsu77/VCISR-official ; https://arxiv.org/abs/2211.05805",
+     "licence": "MMagic and RealBasicVSR: Apache-2.0 (LICENSE read). VCISR: GPL-3.0 (LICENSE read), so borrow its parameters only.",
+     "claim": "VCISR samples H.264 at CRF 20-32 and H.265 at CRF 25-37, with codec probabilities 0.2/0.2/0.4/0.2 (MPEG-2/MPEG-4/H.264/H.265) and preset probabilities 0.1/0.5/0.25/0.12/0.03 (slow/medium/fast/faster/superfast). Its model has 3.49M parameters and scores NIQE 5.515 on AVC-RealLQ versus 8.632 for Real-ESRGAN+. In 2211.05805 (YOLOv5, H.264), F1 is 0.89 / 0.90 / 0.89 / 0.84 / 0.76 at CRF 22 / 32 / 37 / 42 / 47, and adding compression augmentation gave only about +1% F1 at CRF 47. In our toy test, a low-contrast shuttle in front of a white wall falls below the codec artefact floor at x264 CRF 35 (peak 27 vs floor 42).",
+     "plug_in": "Re-encode each whole rally offline at native resolution with ffmpeg in two stages. Camera stage: CRF 16-22. Upload stage, with probability 0.6: x264 CRF 23-38 or x265 CRF 26-40, with randomised preset, GOP and b-frames. Then recompute the median background on the degraded copy. A single-frame JPEG augmentation is only a cheap online supplement, not a substitute."
+    },
+    {
+     "name": "RSBlur realistic blur synthesis (ECCV 2022) with Practical-RIFE frame interpolation",
+     "url": "https://github.com/rimchang/RSBlur (paper https://arxiv.org/abs/2202.08771) ; https://github.com/hzwer/Practical-RIFE",
+     "licence": "RSBlur code: no LICENSE file, so all rights reserved. RSBlur dataset: CC BY 4.0. RIFE and Practical-RIFE, including weights: MIT (LICENSE read). FILM and EMA-VFI as alternatives: Apache-2.0.",
+     "claim": "Uses 13,358 real/synthetic blur pairs. On the RSBlur real test set, plain linear averaging gives 30.12 dB / SSIM 0.7727, and the full pipeline (interpolation, saturation clipping, Poisson-Gaussian noise, ISP) gives 32.06 dB / SSIM 0.8322. RIFE runs at 30+ FPS for 2x 720p interpolation on a 2080Ti.",
+     "plug_in": "Record 10-20 minutes of 240 fps phone footage per partner hall. Interpolate 4-8x with RIFE, then average sub-frames in linear space over a sampled exposure (1/2000 to 1/30 s, with 30% fixed at 1/100 s to mimic phone anti-banding auto-exposure). This produces 30 fps shuttle streaks with mid-exposure labels. Do not use frame interpolation to upsample 30 fps input into 60 fps for TrackNet."
+    },
+    {
+     "name": "Temporal-consistency hard-negative and hard-positive mining (Jin et al. ECCV 2018 'detector flicker' rule), backed by ETH One-Shot Badminton Shuttle Detection (arXiv 2603.06691, 2026)",
+     "url": "https://arxiv.org/abs/1808.04285 ; https://arxiv.org/abs/2603.06691 ; https://github.com/leggedrobotics/shuttle_detection",
+     "licence": "Jin et al.: no code released. ETH code: AGPL-3.0 (LICENSE read), so use its findings only. ETH dataset licence not stated.",
+     "claim": "Jin et al.: mining from unlabelled video lowers Caltech pedestrian miss rate from 23.83% to 18.72% and raises COCO dog AP from 25.3 to 26.4. ETH (20,510 badminton hall frames at 60 fps): mixup raised recall from 0.68 to 0.78 at unchanged precision; they add 1,000 shuttle-free negative images; F1 is 0.86 in similar halls and 0.70 in unseen ones; recall collapses below about 15 px.",
+     "plug_in": "Run the model on unlabelled user videos and flag candidates automatically: detections isolated in time (cannot link into a track over ±3 frames), static hotspots (same spot firing in more than 2% of frames, i.e. ceiling lights), detections outside the court ROI, and physics-inconsistent tracks. Treat 1-2 frame gaps inside tracks as hard positives. After a quick human check, put mined negatives in 20-30% of each batch with 2-4x loss weight at the false-positive spot. Mark shuttles on neighbouring courts as ignore regions, not negatives."
+    },
+    {
+     "name": "Let's Roll: rolling-shutter vs global-shutter synthetic study (arXiv 2309.08136, 2023)",
+     "url": "https://arxiv.org/abs/2309.08136",
+     "licence": "No code or data released and no licence stated; use the method from the paper only.",
+     "claim": "Renders global-shutter frames at 32,400 fps in UE5 and builds rolling-shutter frames row by row. YOLOv8 mAP@0.5 / mAP@0.5:0.95: trained and tested on rolling shutter 0.82/0.35; trained on global shutter, tested on rolling shutter 0.63/0.23. Fine localisation suffers most from rolling shutter.",
+     "plug_in": "On the same 240 fps plus RIFE source, synthesise rolling-shutter frames by taking row r at time t0 + r*readout/H, with readout sampled from 10-30 ms (measure it per device). Use the same time axis as the flicker synthesis, since both come from the same row timing."
+    },
+    {
+     "name": "Flickerformer: 'It Takes Two' burst flicker removal (CVPR 2026), backup",
+     "url": "https://github.com/qulishen/Flickerformer (paper https://arxiv.org/abs/2603.22794)",
+     "licence": "No LICENSE file and no licence statement in the README, so all rights reserved.",
+     "claim": "3.92M parameters and 128.76 GFLOPs. On BurstDeflicker it scores PSNR 31.226 dB (0.580 dB above the next best method), SSIM 0.920, LPIPS 0.045. No runtime is reported.",
+     "plug_in": "Use only as an offline upper-bound reference to see how far the cheap row-gain deflicker falls short. It must not ship in the commercial product."
+    },
+    {
+     "name": "Kornia and torchvision augmentation operators, and the Albumentations licence trap (backup)",
+     "url": "https://github.com/kornia/kornia ; https://github.com/pytorch/vision ; https://github.com/albumentations-team/albumentations ; https://github.com/albumentations-team/AlbumentationsX",
+     "licence": "Kornia: Apache-2.0. torchvision: BSD-3. Albumentations: MIT, unmaintained since June 2025. AlbumentationsX: AGPL-3.0 with a separate commercial licence. All read from LICENSE files or README.",
+     "claim": "Kornia provides RandomJPEG, RandomMotionBlur, RandomGaussianNoise, RandomPlasmaShadow and RandomLinearIllumination; torchvision v2 provides JPEG, GaussianNoise and ColorJitter. The Albumentations README says development moved to the dual-licensed AlbumentationsX.",
+     "plug_in": "Use as the base for online clip-level augmentation. Apply photometric and white-balance changes jointly to the frames and the median image; apply noise, JPEG and per-frame gain jitter to frames only. Pin Albumentations to its last MIT release or replace it with Kornia, and do not install albumentationsx."
+    }
+   ],
+   "verify": {
+    "items": [
+     {
+      "name": "BurstDeflicker (NeurIPS 2025 D&B), including its rolling-shutter flicker synthesis code",
+      "verdict": "partly",
+      "licence_checked": "Code licence checked: the LICENSE file at qulishen/BurstDeflicker/main is the Apache License 2.0 text, and GitHub metadata agrees (Apache-2.0, 38 stars, last push 2026-08-03). Dataset licence not checked: kaggle.com/datasets/lishenqu/burstflicker returned no licence field through WebFetch, and the Kaggle API is blocked by the proxy. Treat the dataset licence as unknown.",
+      "corrections": "(1) Dataset counts use the wrong unit. The paper says '4,000 images' (BurstDeflicker-S) from 369 scenes, with 10 consecutive frames per burst. That is about 400 bursts, not 4,000 bursts. BurstDeflicker-G is '3,690 images', not 3,690 sequences. The introduction calls both sets 'image pairs'. (2) The formula Eq.3, I_flicker = I_clean*(1+(L_f/L̄_f-1)/(k+1)), matches the paper, but the paper defines L̄_f as the 'effective value' of the flickering light, not literally its mean. The paper sets k from 0 to 1 and f_enf to 50 or 60 Hz. (3) The code differs from the paper. The file is at basicsr/data/remove_sys_dataset.py, not the repo root. The active waveforms are |1.41·cos| (full-wave), a half-wave with an off-gap of 0.2-0.4, and PWM with duty 0.6-0.8. Full-wave is not the separate full_wave_rectified function. f_enf is drawn from uniform(50,60), a continuous range rather than discrete 50 or 60. f_row is 15k-30k, while the paper gives 100-160 kHz at 512x512. k is drawn from uniform(0, mean image brightness). The gain is clipped at 1 or below. The phase is randomised for each frame (phi += rand*pi), so the plug-in's absolute-time phase departs from the reference code. (4) Results confirmed. Table 1 (static): Restormer 30.634 / 0.918 / LPIPS 0.045. Table 2: synthetic-only 24.483 / 0.862. Table 3: single image 27.310 / 0.891, Burst-3 30.634. Table 3's header reads 'Dynamic test data', but its values equal the static column, so this is likely a labelling error in the paper. (5) arXiv lists no venue; NeurIPS 2025 comes only from the README and bibtex. (6) The toy simulation figures (residual p99.9 0.42, 96% reduction) are the claimant's own and cannot be verified."
+     },
+     {
+      "name": "Video-level codec augmentation: MMagic/RealBasicVSR RandomVideoCompression, VCISR parameter ranges, and the arXiv 2211.05805 compression-vs-detection study",
+      "verdict": "confirmed",
+      "licence_checked": "Read the LICENSE files. MMagic is Apache-2.0 (header 'Copyright (c) OpenMMLab'; last push 2024-08, so inactive). RealBasicVSR is Apache-2.0 on the master branch. VCISR is GPL-3.0, but its README also states 'This project is released for academic use only' and that VC-RealLQ is 'for personal use only'. Do not copy VCISR code or data; citing its numeric parameter ranges is fine.",
+      "corrections": "All headline numbers match the sources. VCISR opt.py and paper §4.1: codecs [mpeg2video, libxvid, libx264, libx265] with probabilities [0.2,0.2,0.4,0.2]; crf_range [20,32] with +5 offset for x265, giving 25-37; presets slow, medium, fast, faster, superfast with probabilities [0.1,0.5,0.25,0.12,0.03]; 3.49M parameters; Table 2 AVC-RealLQ NIQE 5.515 versus 8.632 for Real-ESRGAN+. 2211.05805 Table 1 F1 is 0.89/0.90/0.89/0.84/0.76 at CRF 22/32/37/42/47, and retraining on compressed data gives about 1% F1 per class, shown only as PR curves. Caveats: (a) AVC-RealLQ is AnimeSR's animation video set, not natural video. On VCISR's own real-world VC-RealLQ set, NIQE is 4.542 versus 4.967. (b) VCISR encodes MPEG-2 and MPEG-4 (libxvid) at a bitrate of 3800-5800k, not by CRF. (c) MMagic's RandomVideoCompression (mmagic/datasets/transforms/random_degradations.py) encodes by bitrate through PyAV and has no CRF. The class lives in MMagic/MMEditing; RealBasicVSR uses it through mmedit configs. (d) 2211.05805 is an arXiv preprint on 50 surveillance videos, with F1 weighted over the person, bike and vehicle classes. (e) The toy test (peak 27 vs floor 42) cannot be verified."
+     },
+     {
+      "name": "RSBlur realistic blur synthesis (ECCV 2022) with Practical-RIFE frame interpolation",
+      "verdict": "partly",
+      "licence_checked": "RSBlur: raw LICENSE returns 404 and the GitHub API reports no licence. The README's License section covers only the dataset ('The RSBlur dataset is released under CC BY 4.0'), so the code has no licence (all rights reserved). The code also builds on SRN-Deblur, CBDNet and UID, which carry their own licences. Practical-RIFE: LICENSE is MIT, and the README says the trained-model links are 'under the same MIT license'. ECCV2022-RIFE is MIT. google-research/frame-interpolation (FILM) and MCG-NJU/EMA-VFI are Apache-2.0 per GitHub metadata.",
+      "corrections": "(1) 'Plain linear averaging gives 30.12/0.7727' is mislabelled. In the README and paper table, the CRF='Linear' row is naive averaging of sRGB pixel values that ignores the camera response, with no gamma decoding. Averaging after sRGB gamma decoding, which is what the plug-in does, gives 30.90/0.7805, and adding interpolation alone drops it to 30.20/0.7468. The full pipeline (sRGB, interpolation, saturation, Gaussian+Poisson noise, ISP) gives 32.06/0.8322, as claimed. (2) These figures are deblurring PSNR/SSIM of SRN-DeblurNet trained on each synthetic variant and tested on the RSBlur real test set (3,360 images). They do not measure the synthetic images directly. (3) 13,358 is confirmed: real blurred images from 697 scenes, each paired with 9 sharp frames. (4) The '30+ FPS for 2X 720p on a 2080Ti' line is in the ECCV2022-RIFE README for the paper model, not in Practical-RIFE, whose newer 4.2x models may differ in speed."
+     },
+     {
+      "name": "Temporal-consistency hard-negative and hard-positive mining (Jin et al. ECCV 2018 'detector flicker' rule), backed by ETH One-Shot Badminton Shuttle Detection (arXiv 2603.06691, 2026)",
+      "verdict": "partly",
+      "licence_checked": "ETH code: LICENSE is AGPL-3.0, and the README says this is 'Due to the use of Ultralytics YOLOv8'. The ETH dataset has no licence statement, and the README's dataset link is a placeholder (example.com), as is its paper link. Jin et al.: the paper gives no code link; I did not search further for code. Its ECCV 2018 venue is confirmed through the CVF open-access listing.",
+      "corrections": "Jin et al. numbers are confirmed. Faster R-CNN on Caltech (reasonable) goes from 23.83% to 18.72% log-average miss rate with hard positives plus hard negatives (18.78% with hard negatives alone). COCO dog AP goes from 25.3 to 26.4 on the held-out test subset with 'Flickers as HN' alone (validation 26.9 to 28.1). Their rule uses 0.8-confidence detections and template-matching tracklets over ±5 frames; the plug-in's ±3 is a deviation. Hard positives are single frames with no detection between frames with detections. ETH corrections: (a) the 20,510 frames cover 11 backgrounds across 'indoor, urban, and outdoor environments', not only badminton halls. 60 FPS at 1920x1200 is confirmed. (b) Mixup raises recall from 0.68 to 0.78 at the same precision (confirmed). (c) The 1,000 negatives are COCO background images, not shuttle-free hall frames. (d) F1 is 0.86 in similar and 0.70 in unseen environments, measured 'under our metric', a custom metric. (e) Size threshold: recall 'begins to drop' below about 20 px, and precision degrades below 15 px. 'Recall collapses below 15 px' is inaccurate."
+     },
+     {
+      "name": "Let's Roll: rolling-shutter vs global-shutter synthetic study (arXiv 2309.08136, 2023)",
+      "verdict": "confirmed",
+      "licence_checked": "Checked the arXiv abs page and the PDF. Neither has a code or data release statement or a licence. The paper appears only as an arXiv preprint, with no venue listed.",
+      "corrections": "The numbers are confirmed. The global-shutter set is rendered in UE5 at 32,400 fps, which is 1080 rows x 30 fps. Rolling-shutter frames are built by replacing rows top to bottom from successive global-shutter frames. Table 3 (YOLOv8): rolling-shutter train / rolling-shutter test 0.82 / 0.35; global-shutter train / rolling-shutter test 0.63 / 0.23. Notes: the task is pedestrian detection, and DETR was also tested. The 'fine localisation suffers most' conclusion rests on Table 1, where global vs rolling shutter gives mAP@0.5 0.82 for both but mAP@0.5:0.95 0.60 vs 0.44. In the cross-domain Table 3, mAP@0.5 also drops sharply (0.82 to 0.63). The readout model in the paper is a full-frame sweep over 1/30 s, not the 10-30 ms in the plug-in."
+     },
+     {
+      "name": "Flickerformer: 'It Takes Two' burst flicker removal (CVPR 2026), backup",
+      "verdict": "confirmed",
+      "licence_checked": "The raw LICENSE returns 404, the GitHub API licence field is null, and the README has no licence section. The paper says only that the 'source code is available at' the repo. No licence means all rights reserved, so the claim is confirmed.",
+      "corrections": "The Table 1 numbers match: 3.92M parameters, 128.76 GFLOPs, PSNR 31.226, SSIM 0.920, LPIPS 0.045. The +0.580 dB gain is over AST (30.646). No runtime is reported. The arXiv page lists no venue; CVPR 2026 comes only from the README badge and bibtex. Note that this paper lists Restormer at 30.630/0.917/0.055 with 26.10M parameters, while the BurstDeflicker paper lists 30.634/0.918/0.045 with 7.92M, so baselines are not consistent across the two papers."
+     },
+     {
+      "name": "Kornia and torchvision augmentation operators, and the Albumentations licence trap (backup)",
+      "verdict": "confirmed",
+      "licence_checked": "Albumentations: LICENSE read, MIT. AlbumentationsX: LICENSE read, AGPL-3.0, with the README stating AGPL-3.0-only and a separate commercial licence. Kornia (Apache-2.0) and torchvision (BSD-3-Clause): confirmed from GitHub licence metadata only; I did not read their LICENSE files.",
+      "corrections": "The operators exist on main. kornia.augmentation exports RandomJPEG, RandomMotionBlur, RandomGaussianNoise, RandomPlasmaShadow and RandomLinearIllumination, plus RandomLinearCornerIllumination. torchvision.transforms.v2 exports JPEG, GaussianNoise and ColorJitter. The Albumentations README says 'This repository is no longer actively maintained. The last update was in June 2025' (last push 2025-06-25) and 'All development has moved to AlbumentationsX', described as dual-licensed AGPL-3.0 / Commercial and installed with pip install albumentationsx. I did not check which recent Kornia or torchvision release first added each operator, so check this against the version you pin."
+     }
+    ]
+   }
+  }
+ ],
+ "independent_reproduction": {
+  "lens_simulation": {
+   "summary": "I reproduced every claim exactly once my camera used the agent's pitch. The agent's script aims each camera at a point on the court centre line: (0,6,0) for the 2 m setup, (0,6.5,0) for 3 m and (0,7,0) for 4 m. That gives pitches of 8.53, 7.20 and 7.77 degrees below horizontal. At those pitches my independent simulation gives 204.1 px displacement, LS near/far errors of 16.9/2.7 cm, and 4-corner mean/max of 8.6/38.5 cm at 2 m; near-corner LS errors are 9.3 cm at 3 m and 5.7 cm at 4 m. I built it from scratch with the downloaded profile, K scaled by 0.5, cv2.fisheye.distortPoints on normalised coords and cv2.findHomography method 0 from image to ground. The main caveat is that the results depend strongly on pitch, and the agent chose a low one that puts the far baseline near the image centre. If you instead aim so the court is vertically centred (about 17.7 degrees at 2 m), near-corner displacement drops to about 165 px. Near and far LS errors rise to about 18 and 7.3 cm, and the 4-corner max rises to about 34 cm. Across pitches of 4 to 26 degrees at 2 m: displacement 149-235 px, near LS error 16-23 cm, far LS error 2.4-13 cm, 4-corner max 28-57 cm. So treat '2.7 cm at the far corners' as the best case, not a general figure. For (c), '2 px' means a standard deviation of 2 px on each axis. If it means 2 px RMS radial, far-corner errors are about 26-37 cm. 'Mostly from click noise' is true by construction: a 4-point homography passes exactly through the corners, so distortion adds 0 there. For (d), the 1.8 cm bound holds for the 30-point LS fit only; a 4-corner fit after undistorting with a +3% focal error leaves up to 3.2 cm at the agent's pitch and up to 4.9 cm at steeper pitches. I found no bug in the agent's script that affects these claims. My first noise run reported 0 cm because it scored the 4-corner homography at the noisy clicks instead of the true image points; I fixed that before the numbers above. My scripts are <scratch>/check/chk1/mysim.py and <scratch>/check/chk1/p3.py. The profile is at <scratch>/check/dl/prof1/prof.json.",
+   "claims": [
+    {
+     "claim": "(a) 2.0 m behind, 1.2 m high: near baseline corners move about 204 px versus an ideal pinhole",
+     "verdict": "reproduced",
+     "my_numbers": "204.1 px at the agent's pitch of 8.53 deg (look-at (0,6,0)). Range 149-235 px for pitches 4-26 deg: 207 at 8, 196 at 10, 165 at 17.7 (court centred), 149 at 25.7.",
+     "notes": "The figure depends on pitch; the agent's pitch is on the low side but still sensible. The pinhole uses the same scaled K: fx=700.39, cx=963.4, cy=543.36."
+    },
+    {
+     "claim": "(a) LS homography from the 30 distorted intersections: about 16.9 cm at the near corners, 2.7 cm at the far corners",
+     "verdict": "reproduced",
+     "my_numbers": "Near 16.9 / far 2.7 cm at 8.53 deg. Other pitches (near/far): 6 deg 18.7/2.4, 10 deg 16.4/3.2, 17.7 deg 18.0/7.3, 25.7 deg 23.1/13.0.",
+     "notes": "The near-corner value holds within about 16-23 cm across pitches. The far-corner value of 2.7 cm is the low-pitch best case; at a court-centring pitch it is about 7 cm."
+    },
+    {
+     "claim": "(a) Homography from the 4 outer corners: mean/max error about 8.6 / 38.5 cm over the 30 intersections",
+     "verdict": "reproduced",
+     "my_numbers": "8.6 / 38.5 cm at 8.53 deg. Other pitches: 9.7 deg 8.8/36.0, 13.7 deg 11.3/28.2, 17.7 deg 14.3/33.5, 25.7 deg 21.1/57.0.",
+     "notes": "Depends on pitch; the mean ranges from 8.6 to 21 cm at 2 m."
+    },
+    {
+     "claim": "(b) 3.0 m behind (1.2 m high) and 4.0 m behind (1.5 m high): near-corner LS error about 9.3 and 5.7 cm",
+     "verdict": "reproduced",
+     "my_numbers": "9.3 cm at the agent's pitch of 7.20 deg (3 m) and 5.7 cm at 7.77 deg (4 m). Across pitches 4-21 deg: 3 m 8.5-12.3 cm, 4 m 4.8-7.6 cm. Near-corner displacement 68 and 28 px.",
+     "notes": "Holds within about 30% at any sensible pitch."
+    },
+    {
+     "claim": "(c) 2 px click noise on the 4 outer corners: manual 4-corner homography gives 35-55 cm mean error at the far corners for a 1.2-1.5 m tripod, mostly from click noise",
+     "verdict": "reproduced",
+     "my_numbers": "With a 2 px standard deviation per axis, 5000 trials, scored at the noise-free image points: 45.2 cm (2 m), 52.3 cm (3 m), 47.2 cm (4 m) at the agent's pitches. Across all pitches tried: 36-52 cm. A pinhole with the same noise and no distortion gives nearly the same: 46.7, 53.1, 47.6 cm. With 2 px RMS radial noise: 26-37 cm.",
+     "notes": "The agent's script uses noise of 2*sigma per axis with sigma=1, which matches 'per axis'. 'Mostly click noise' is true by construction: an exact 4-point fit gives zero distortion error at the corners it was fitted to. Distortion shows up only at interior points (noise-free 4-corner mean 3-21 cm). The cause is ground resolution: at the far baseline, about 15 m away at a grazing angle, 1 px along the court is roughly 25-28 cm."
+    },
+    {
+     "claim": "(d) Undistorting with the true profile leaves 0 systematic error; a profile with focal length +3% leaves at most about 1.8 cm",
+     "verdict": "reproduced",
+     "my_numbers": "True profile: max about 1e-4 cm, which is numerical noise. With fx and fy +3% in both K and P of cv2.fisheye.undistortPoints, the 30-point LS max is 1.81 cm (2 m), 1.00 (3 m), 0.63 (4 m) at the agent's pitches, and up to 2.14 cm at a 25.7 deg pitch. A 4-corner fit after the +3% undistortion gives max 3.20 / 1.66 / 1.03 cm, and up to 4.9 cm at steep pitch. With -3%: about 2.0 cm LS at 2 m.",
+     "notes": "The 1.8 cm bound applies only to the 30-point LS fit at the agent's pitch. Steeper pitches or a 4-corner fit roughly double it, but it stays small (5 cm or less)."
+    },
+    {
+     "claim": "Agent script review (sim_lens.py)",
+     "verdict": "reproduced",
+     "my_numbers": "No discrepancy above 30% at the same pitch: every number matches to 0.1 cm or 0.1 px.",
+     "notes": "No bug affects these claims. The pitch comes from look_at targets (0,6,0), (0,6.5,0) and (0,7,0), but the claim text does not say so. Minor points: the pinhole reference uses fx for both axes (fy differs by 0.02%, negligible). The 4-corner noisy fit uses cv2.getPerspectiveTransform, which is equivalent to findHomography for 4 points. The Monte Carlo runs only 100 trials, so expect about ±2 cm sampling scatter in (c). The noisy 4-corner homography is correctly scored at the noise-free points uv_kp."
+    }
+   ]
+  },
+  "flicker_simulation": {
+   "summary": "I reproduced (a), (b) and (d) exactly within the model you specified. (c) holds for mean residual: per-row gain normalisation cuts it by 94-96%. It holds less well for p99.9, which falls by 86-92%, or 57-89% when a bright scene clips. That figure comes almost entirely from the model being purely multiplicative: with no noise and no smoothing, the per-row correction is exact (residual 0.0000). It was not tested against real effects such as lamps on different mains phases, daylight mixed in, clipping, or the camera's tone curve. The agent's test adds no sensor noise and builds the median from 30 consecutive frames with frame rate locked exactly to the mains. RallyIQ does it differently: it takes 120 frames spaced evenly across the whole camera segment, which is the whole video when there are no camera cuts (detector.py lines 170-184, median_samples=120). Over a 20-minute segment, a mains drift of only 0.02 Hz, or the common 29.97 fps under 60 Hz, gives a flat flicker-averaged background and a residual p99.9 of about 0.35. So the 'static stripes are absorbed by the median' benefit in (b) mostly does not apply to RallyIQ. (e): ffmpeg with libx264 is available. Rerunning the agent's codec_toy_lowc.py gives its numbers exactly (59 -> 27 shuttle, 19 -> 42 floor at CRF 35). But those numbers are |diff| summed over the R, G and B channels (0-765 scale), not 0-255, and the toy encodes at only 92 kbps for 1080p30. My own independent test confirms only the direction: a low-contrast shuttle can disappear (4 px: 59 -> 2) while a high-contrast one is untouched. The result depends strongly on shuttle size (8 px: 62 -> 54), and the floor did not rise in my setup.",
+   "claims": [
+    {
+     "claim": "(a) 50 Hz mains gives 100 Hz flicker; phase advance per frame is frac(2f/fps). At 50 Hz, 30 and 60 fps cycle every 3 frames and 25/50 fps are static. At 60 Hz, 30/60/120 fps are static and 25/50 fps cycle every 5 frames.",
+     "verdict": "reproduced",
+     "my_numbers": "Simulated stripe period in frames (E=1 ms): 50 Hz: 25->1, 30->3, 50->1, 60->3, 120->6. 60 Hz: 25->5, 30->1, 50->5, 60->1, 120->1. 29.97 and 59.94 fps are not periodic. 60 Hz at 29.97 fps rolls slowly: phase advance 0.004 per frame, a full cycle about every 250 frames (8.3 s).",
+     "notes": "The arithmetic is right, but 'static' needs the frame clock locked exactly to the mains. 29.97 fps under 60 Hz (common in the US) rolls slowly. Grid drift of 0.02-0.05 Hz turns the 25 fps / 50 Hz case into a slow drift. Under 50 Hz, 120 fps cycles every 6 frames, which the agent did not mention."
+    },
+    {
+     "claim": "(b) With static stripes the temporal median absorbs them and the residual is about 0. With rolling stripes the residual is comparable to shuttle contrast (p99.9 0.42 vs shuttle about 0.5).",
+     "verdict": "reproduced",
+     "my_numbers": "Static (50 Hz at 25 fps, 60 Hz at 30 fps): residual p99.9 0.016-0.017, which equals the noise floor (sigma=0.005). Rolling (50 Hz at 30 or 60 fps), median of 31 consecutive frames, scene level 0.5: p99.9 0.44 (k=0.5, E=1 ms), 0.28 (k=0.5, 4 ms), 0.33/0.21 (k=1). Scene level 0.8: 0.66/0.44 (k=0.5), 0.51/0.33 (k=1). 60 Hz at 25 fps: 0.14-0.48. The agent's own test gives 0.420 at 30 fps / 50 Hz, k=0.5, E=2 ms.",
+     "notes": "True in the model, but RallyIQ builds its median from 120 frames spaced across the whole segment. Over 20 minutes, a nominally static setup with 0.02 Hz mains drift gives p99.9 0.355, and 29.97 fps under 60 Hz gives 0.345: the background becomes flicker-averaged and every frame keeps its full stripes. Over a 10 s span, a 50.05 Hz mains at 25 fps already gives 0.389. Note that RallyIQ feeds the median to the network as an extra input ('concat' mode) rather than subtracting it, so 'residual' is a stand-in for what the network actually sees."
+    },
+    {
+     "claim": "(c) Per-row robust gain normalisation (row median of frame/bg, smoothed over 15 rows) cuts the rolling-stripe residual by about 96%.",
+     "verdict": "roughly",
+     "my_numbers": "Noise sigma 0.005, no clipping: mean-abs residual down 94-96%, p99.9 down 86-92% (e.g. 0.437 -> 0.037). Bright wall (level 0.8) with clipping: p99.9 down only 57-89%, mean down 88-96%. Noise-free: smoothing over 1 row leaves 0.0000, 15 rows leaves 0.014, 31 rows leaves 0.029. The agent's noise-free test: mean 0.0760 -> 0.0032 (95.8%), p99.9 0.420 -> 0.023 (94.5%).",
+     "notes": "The 96% is mainly a property of the model: one lamp phase, uniform across the frame, purely multiplicative, so per-row correction is exact apart from smoothing and noise. Untested real-world effects: lamp banks on different phases of a 3-phase supply give a different phase across columns, which a per-row gain cannot fix; daylight mixed in; lamp spectra differing per channel; saturation; and the camera's tone curve, auto-exposure, white balance and compression."
+    },
+    {
+     "claim": "(d) An exposure that is an integer multiple of the flicker period (10 ms at 50 Hz) removes the stripes.",
+     "verdict": "reproduced",
+     "my_numbers": "50 Hz at 30 fps, E=10 or 20 ms: p99.9 0.017 (noise floor), down from 0.13 at E=8.33 ms and 0.66 at 1 ms. 60 Hz at 25 fps, E=8.33 ms: noise floor. E=10 ms under 60 Hz leaves 0.064-0.084. The agent's test shows mean residual 0.0009 at E=10 ms, ripple from its n_sub=8 midpoint integration (negligible).",
+     "notes": "Practical limits: at 120 fps under 50 Hz the frame interval (8.3 ms) is shorter than 10 ms, so the anti-flicker exposure is impossible. A 10 ms exposure smears a fast shuttle into a long streak (roughly 0.3-1 m). Phone cameras' automatic anti-banding often picks such exposures already in dim halls, so strong stripes mostly come with short exposures or high frame rates."
+    },
+    {
+     "claim": "(e) Toy x264 test: a low-contrast small shuttle on a white wall at CRF 35 drops below the artefact floor (peak 59 -> 27 vs floor 19 -> 42 on a 0-255 scale), while a high-contrast shuttle is barely affected.",
+     "verdict": "roughly",
+     "my_numbers": "Rerunning the agent's codec_toy_lowc.py: source 59/19; CRF18 54/12 at 2504 kbps; CRF28 48/33 at 147 kbps; CRF35 27/42 at 92 kbps; CRF40 9/39. My independent 720p grey test (wall about 200, shuttle 255, noise sigma 2), peak at CRF 35: 4 px 59 -> 2 (erased), 8 px 62 -> 54. With noise sigma 5: 5 px 60 -> 39, 6 px 60 -> 50. Floor stayed flat or fell (10 -> 14, 25 -> 13). High-contrast shuttle: 187-193 -> 198-201, unaffected.",
+     "notes": "The direction holds and the agent's numbers reproduce from its own script. But the units are wrong: score() sums |diff| over the R, G and B channels, so it is a 0-765 scale (about 20 -> 9 per channel). 92 kbps at 1080p30 is an extreme quantiser for a static camera with random noise. The floor rise likely comes from noise frozen in skipped blocks and GOP-60 keyframe pumping, and it did not appear in my setup. The effect depends strongly on shuttle size."
+    }
+   ]
+  }
+ },
+ "code_mapping_main_503aea2": {
+  "items": [
+   {
+    "recommendation": "(1) Read DJI lens intrinsics from video metadata with telemetry-parser at ingest",
+    "status": "not_done",
+    "where": "rallyiq/pipeline/probe.py:15-58 (ffprobe reads only codec, size, fps, frame count, rotation; no format tags or camera model); rallyiq/contracts/models.py:86-104 (VideoMeta has no camera or lens fields); pyproject.toml:18-27 (no optional extra for it); rallyiq/perception/calibration/README.md:45 ('广角镜头畸变未校正': wide-angle distortion is not corrected)",
+    "change": "Add rallyiq/ingest/lens.py with lens_from_metadata(path) -> LensModel{source, camera_model, model:'fisheye', K, D, image_size} | None. It uses telemetry-parser behind a new optional extra `lens = [\"telemetry-parser\"]`. Call it from probe.run (probe.py:61-66), store the result in VideoMeta (or in a 'lens' artifact), and also read ffprobe format tags so the camera make and model are known.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(2) Fall back to Gyroflow lens_profiles (CC0), matched by camera model, resolution and FOV",
+    "status": "not_done",
+    "where": "No lens code anywhere (grep for fisheye/undistort/lens/gyroflow finds only docs). Natural home: the new rallyiq/ingest/lens.py next to probe.py:15-58, with package data declared in pyproject.toml:32-34.",
+    "change": "Vendor a small CC0 subset of Gyroflow lens_profiles JSON for DJI Osmo Action/Pocket and common phones under rallyiq/ingest/lens_profiles/. Match it by (camera_model, width×height, FOV mode), scaling K when the resolution differs, and set LensModel.source='gyroflow'. With no match, source='none' and the pipeline behaves exactly as today.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(3) Undistort points (cv2.fisheye.undistortPoints) for court-line pixels, TrackNet points and RTMO keypoints before the homography; keep the networks on raw frames",
+    "status": "not_done",
+    "where": "Line fitting: calibrate.py:310-317 (_calibrate: line_evidence(work) -> detect_lines on the raw image). Homography users that would need undistort or distort: players/filtering.py:70-90 (expected_pixel_height), :134 (foot -> court); players/geometry.py:23-40 (foot_point), :87, :111, :115; target_court.py:155-232 (_Court to_court/to_image/height_above/air_polygon); court_choice.py:91; contracts/geometry.py:76-102 (court_to_image and the overlay lines); calibration/stage.py:300 (image_corners); shuttle/detector.py:378-412 (court_roi). Shuttle points stay in pixels: ShuttlePoint.court_xy is never filled (shuttle/stage.py:111-117).",
+    "change": "Add a camera object (H plus an optional lens) with to_court(px) = H·undistort(px) and to_image(m) = distort(H⁻¹·m), and replace the raw apply_homography calls listed above with it. In calibration, remap the LineEvidence mask, response and distance map, or the mask pixel coordinates, into undistorted space before detect_lines and refine. Store the lens in the calibration contract and document that `homography` maps undistorted px.",
+    "effort": "large"
+   },
+   {
+    "recommendation": "(4) Fit the court homography to ALL detected line pixels with point-to-line residuals and Huber loss, not just intersections",
+    "status": "partly_done",
+    "where": "homography.py:384-425 (refine): model samples every 0.1 m on every line (cm.sample_points(0.1), line 392) search along the projected normal (405-415), then go through cv2.findHomography(src, dst, cv2.RANSAC) at :421. That is a point-to-point L2 fit with a hard RANSAC inlier gate. Seeds use 2+2 line intersections (hypotheses, 302-381).",
+    "change": "Keep the dense normal-search correspondences, but replace the findHomography call at homography.py:421 with a numpy IRLS/Gauss-Newton solve over the 8 H parameters. It should minimise Huber(N_i·(proj(H,X_i) − dst_i)) using the normals N already computed at line 404, with f_scale ≈ 1 px. Keep RANSAC only on the first, widest-radius iteration to reject outliers. This is also where the lens terms could be added later.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(5) Manual 4-corner fallback: snap clicks to detected line pixels within ~15 px, then refine (confirm round-1 status)",
+    "status": "not_done",
+    "where": "Still unfixed. api/app.py:471-490 builds the segment from homography_from_corners(req.corners) (line 476) with hard-coded reprojection_error_px=0.0 and confidence=1.0 (484-485). pipeline/runner.py:123-126 returns that artifact verbatim. calibrate.py:433-488 (calibrate_from_points with image=, refine at 474-479, accepts a snap if no clicked point moves more than max(8 px, 1% of the diagonal)) is called only from tests (tests/perception/calibration/test_calibrate.py:94-100). The calibration README:37 claims the API path gives the same result, which is not true when snapping applies.",
+    "change": "In runner.py:124-126, when a manual artifact exists, decode a frame from the middle of its start..end range. Call calibrate_from_points(seg.image_corners, image=frame), optionally with a 15 px snap limit, and convert the result with calibration/stage.py:to_contract_segment, so the stored segment carries the measured residual and confidence. Doing it in the worker avoids decoding video inside the synchronous API handler.",
+    "effort": "small"
+   },
+   {
+    "recommendation": "(6) Court model should use line-CENTRE coordinates (BWF sizes are to outer edges, lines are 40 mm, a line belongs to the area it bounds); check whether the line detector returns centres; quantify the offset",
+    "status": "not_done",
+    "where": "court_model.py:19-62: TRANSVERSE_Y = [0, 0.76, 4.72, 8.68, 12.64, 13.40] and LONGITUDINAL_X = [0, 0.46, 3.05, 5.64, 6.10] are the BWF outer-edge or boundary values. Line centres are y = [0.02, 0.78, 4.70, 8.70, 12.62, 13.38] and x = [0.02, 0.48, 3.05, 5.62, 6.08], so every line except the centre line is off by 2 cm: baselines, sidelines and long-service lines 2 cm outward, short-service lines 2 cm toward the net. The same values are in contracts/geometry.py:12-34. Detector: lines.py:84-131 fits Hough points on a thresholded top-hat mask. refine (homography.py:405-415) takes argmax(profile × Gaussian prior) and a ±2-sample centroid, which is not a centre estimator on wide lines. LINE_WIDTH_M (homography.py:123) is used only for the visibility test. The test renderer draws lines centred on the model coordinates (tests/perception/calibration/synthetic.py:61-70), so the tests cannot catch this.",
+    "change": "Fit against centre coordinates (LINE_W = 0.04; use them in segments(), sample_points(), keypoints() and _model_rect_pairs, homography.py:60-80), and keep CORNERS and in_bounds on outer edges. In refine, take the midpoint of the run where prof > 0.5·peak, not the ±2 centroid, and make the test renderer put line outer edges on BWF coordinates. Measured size: 2 cm is 3.4–7.4 px at the near baseline/sidelines at 1080p (phone 1.5 m high, DJI wide 1.2 m, elevated 4 m) but 0.1–2 px at the far end, while near lines are 7–15 px wide. In a sub-pixel synthetic render, refine converged up to 1.6 work px (about 2.4 px, about 0.9 cm) off the true near-line centre depending on where it started.",
+    "effort": "small"
+   },
+   {
+    "recommendation": "(7) Store calibration source, lens model, K, D and line RMS in the calibration output; expose a calibration-confidence field to the coach report",
+    "status": "partly_done",
+    "where": "contracts/models.py:110-133 (CalibrationSegment has confidence, status, method, reprojection_error_px and free-text notes; no lens, K, D or structured metrics). calibration/stage.py:286-319 drops CalibrationMetrics (calibrate.py:36-47) into a notes string (291-295). reprojection_error_px comes from residual_rms (homography.py:510-518): distance to the nearest mask pixel (0 anywhere inside a thick line), inliers only (d ≤ tol), so it reads optimistic. Manual segments hard-code 0.0 px and 1.0 (app.py:484-485). MatchStats only has calibration_status (models.py:765, computed at stats.py:364-373). VideoQuality (ingest/quality.py:216-228) is not passed to the coach (coach/__init__.py:54-73).",
+    "change": "Add CalibrationSegment.lens {source: metadata|gyroflow|estimated|none, camera_model, K, D} and structured line_rms_px, inlier_ratio, verified_keypoints and ambiguity. Compute line RMS from the refine centre search over all visible samples and report a robust RMS plus the inlier fraction. In compute_match_stats, add a 'match.calibration.confidence' Metric (frame-weighted mean of segment confidence) and a prompt rule to cite it, then re-export the schemas (scripts/export_contracts.py) and web types.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(8) Capture guidance (DJI FOV=Wide, RockSteady off, fps matched to mains, highest bitrate); find where upload quality checks live and whether fps/VFR/EIS are checked",
+    "status": "partly_done",
+    "where": "Checks live in ingest/quality.py (thresholds :44; fps :197-200, review only below 24.5 fps; resolution :201-205; vfr :206-207 from probe.py:57 avg vs r_frame_rate > 0.5; camera motion :243-248; brightness/sharpness from 12 isolated frames :96-125, :275-281), documented in ingest/README.md. There is no mains/flicker check, no bitrate (probe.py:19-21 does not request bit_rate and VideoMeta has no field), and no EIS/FOV signal. The upload page tells users the opposite: web/src/pages/Home.tsx:104 '手机随手拍即可，不限机位和帧率' (any phone, any angle or frame rate).",
+    "change": "Read stream and format bit_rate in probe and add a bits-per-pixel check. Add a flicker check that reads about 2 s of consecutive frames at 2–3 points, takes per-frame and per-row mean luminance, and looks for a periodic beat. When fps is 30/60 and a beat is found, advise 25/50 fps (50 Hz mains) or the reverse. Surface EIS/FOV from telemetry-parser where exposed, and replace the Home.tsx:104 text with short capture guidance (FOV Wide, RockSteady off, mains-matched fps, highest bitrate, tripod above 2 m).",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(9) Per-row gain deflicker before computing the median background, then recompute the median; same in training and inference",
+    "status": "not_done",
+    "where": "Inference: shuttle/detector.py:162-211 (_medians). Samples are gathered at :201 via _prep_u8 (:145-155) and reduced in close() at :180-185; medians are computed at :239 before the decode loop; per-frame prep is at :328. Training: shuttle/training.py:117-133 decodes and resizes with its own copy of the resize (:128-129, HWC layout, not _prep_u8); the median is at :137-138 over frames[::N//120] of the labelled range only. Inference uses 120 samples over the whole camera segment (detector.py:171-175), which is already a train/serve skew. Checkpoint params are read at detector.py:125-131 and training.py:206-213 and saved at training.py:430-432.",
+    "change": "Move prep, median and deflicker into one shared module (shuttle/preprocess.py) used by both paths. Deflicker means: m0 = median(samples); gain(row) = smoothed, clamped median_x(m0)/median_x(frame) per row; apply it; m1 = median(corrected). Hook it into detector close() (:180-185) for the median, at detector.py:328 for each frame against medians[seg_i], and between training.py:133 and :137 for training. Gate it on param_dict['deflicker'] so existing checkpoints keep their current behaviour.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(10) Video-level codec augmentation: re-encode rallies at CRF 23-40 with x264/x265 and recompute the median",
+    "status": "not_done",
+    "where": "Shuttle training clips come from scripts/finetune_shuttle.py:62-96 (select) and scripts/shuttle_loop.py:114-146 (labeled_clips/build_split). They become TrainClip(video path) and then ClipFrames at training.py:346, which recomputes the median per clip at :137. The clips themselves are cut near-lossless (evaluation/tools/extract_clips.py:67-69, libx264 CRF 16), far cleaner than user uploads. scripts/build_train_set.py is ShuttleSet data for the hit model, not shuttle-detector training.",
+    "change": "Add a cached variant builder modelled on extract_clips.cut that writes <cid>.{x264,x265}.crf{23,30,36,40}.mp4 with -fps_mode passthrough and checks that the frame count matches, so label frame indices stay valid. Add the variants as extra TrainClips for the train split only, in build_split and select. A full clip decoded in memory is ~1.6 GB per 2 min (finetune_shuttle.py:22-23), so pick one random variant per clip per epoch instead of holding all of them.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(11) Online clip-level augmentation beyond hflip + brightness/contrast (gamma, white balance, noise, single-frame JPEG, small tripod shake, mixup, shuttle copy-paste near ceiling lights)",
+    "status": "partly_done",
+    "where": "training.py:64-65 (hflip 0.5, color_jitter 0.2), :386-396 (per-sample flip, gain and bias), make_input :174-182 (gain and bias are applied to the median too), target :151-171 (handles flip only). shuttle/README.md:121 says augmentation is only flip plus brightness/contrast.",
+    "change": "In make_input, add gamma and per-channel WB gains (applied to the median and frames alike), plus Gaussian/Poisson noise, a single-frame cv2.imencode JPEG at Q30-70, and a ±1-3 px per-frame shift that is applied to the frames but not the median. Pass the per-frame shifts and pasted positions into target(). Add mixup (blend inputs, max of heatmaps, union of masks) and copy-paste of shuttle patches taken from labelled positives into bright blobs in the top region of the median, all controlled by TrainConfig knobs and off in evaluate().",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(12) Hard-negative mining (isolated detections, static hot spots firing in >2% of frames, detections outside the target-court ROI, physically inconsistent tracks), with neighbouring-court shuttles as ignore regions",
+    "status": "partly_done",
+    "where": "Only inference-time filters exist. shuttle/tracker.py: static spots :67-76, :212-215, :237-279 (needs ≥0.5 s held stretches totalling 3 s, so a spot firing in isolated frames is not counted); min length and density :159-168; _idle_weak :382-393; _spikes :397-414; max speed :79; target court :336-361, which only counts rejects (rejected_foreign :352-353) without recording which candidates. Raw candidates and their selected index are saved (shuttle/stage.py:141-154, :260) with no rejection reason. diagnose.py:57-100 gives coverage fractions only. shuttle_loop.py:183-258 and training.py:444-474 look only at labelled frames. scripts/auto_label.py:121-126 removes 'weak or isolated' peaks on not-visible frames from the labels, i.e. drops exactly these negatives. The training mask is per frame (training.py:156-161, wbce :185-194), and the label schema has only visible/xy (evaluation/schema.py:17), so ignore regions cannot be expressed. target_court.py:300-309 already knows when a point is over another court.",
+    "change": "Have the tracker record a reason per dropped candidate (static, isolated, foreign, idle, spike) in shuttle_candidates.json. Add scripts/mine_shuttle_negatives.py that bins candidates into cells and flags cells firing in more than 2% of frames, flags isolated and physically inconsistent tracks and points outside the ROI as negatives, and marks points inside other_air hulls as ignore discs; it writes label-tool drafts for review. Extend the schema with shuttle ignore [[x,y,r]], make target() return a per-pixel weight map and wbce take (B,L,H,W) weights, and stop auto_label from deleting isolated-peak negatives.",
+    "effort": "large"
+   },
+   {
+    "recommendation": "(13) Hit-anchored pose checkpoints: contact height vs head/torso, non-racket-arm lift, arm extension, side-on turn by shoulder-width ratio, lunge length in metres via H, recovery time to base",
+    "status": "partly_done",
+    "where": "Raw ingredients exist only as classifier features. contact_h above the ankles in ankle-to-nose spans: strokes/features.py:224-236. wrist_h, wrist_out, elbow_up at the hit: strokes/context.py:93-110, :160-162. wrist_h, wrist_out, elbow_up, wrist_v, lean, crouch over -320..+160 ms: events/pose_hits.py:47, :126-152. 'facing' (shoulder x-separation per span, a side-on proxy) and left/right wrist heights: strokes/detail.py:89-124. Handedness vote: detail.py:127-145. Hitter foot in court metres: players/filtering.py:134 -> ShotEvent.hitter_court. None of these reach MatchStats. There is no lunge length, no recovery time and no extension ratio. html.py:48-49 and :476-509 render Pn.footwork.* keys (recovered_pct, recovery_gap_m, lunges, ...) that nothing produces (stats.py emits only move/cover/pos keys, :254-275).",
+    "change": "Add rallyiq/report/technique.py, called from compute_match_stats (stats.py about :430), that anchors on ShotEvent.frame and computes per hit: contact above nose and shoulders, non-racket wrist lift (using the _dom_rows handedness), the extension ratio |shoulder-wrist|/(|shoulder-elbow|+|elbow-wrist|), and shoulder width relative to the player's own 95th percentile at -300 ms. For net, lift and block families, add ankle-to-ankle distance in metres via undistort+H. Add time until the foot returns within 0.75 m of the player's base before the opponent's next hit. Emit these as per-player, per-family aggregate Metrics, using the Pn.footwork.* names html.py already expects.",
+    "effort": "large"
+   },
+   {
+    "recommendation": "(14) Per-checkpoint confidence = view validity × keypoint score × person pixel height × fps × stroke count, plus 'not assessed' lists in the coach report",
+    "status": "partly_done",
+    "where": "The coach reads only MatchStats (stats.py:355-474 -> coach/prompt.py:129-134, user_message :178-188). Metric has n, status and a high/medium/low confidence from sample size only (models.py:533-548; stats.py:81-101, degraded when calibration is not ok). CoachInsight.grounded/confidence/warnings (models.py:785-793) and the cap at the weakest evidence (grounding.py:98-104) exist, plus caveats. The other factors are scattered and never combined: view at ingest/quality.py:61-85 (not passed to the coach), keypoint confidences thresholded at 0.3 (features.py, context.py:61, pose_hits.py:48), expected pixel height at players/filtering.py:70-90, fps in VideoMeta. There is no not-assessed field.",
+    "change": "Add Metric.confidence_score (0-1) and factors{view, kp, px_height, fps, n}, computed per checkpoint as the product of smooth ramps (for example px span 60→150, fps 25→60 for timing checkpoints only, n 5→20), and map it to status/confidence. Add MatchStats.not_assessed: [{key, label, reason}] for checkpoints whose view is invalid or whose score is below threshold. Add a prompt rule that technique may be discussed only from checkpoint metrics and that not_assessed items are listed. The existing grounding then caps insight confidence automatically.",
+    "effort": "medium"
+   },
+   {
+    "recommendation": "(15) Never output skill-level labels or single-stroke joint angles",
+    "status": "partly_done",
+    "where": "Compliant by omission: there is no level classifier and no joint angles are computed. RALLYIQ_PLAYER_LEVEL is a user-set retrieval filter (coach/advice.py:47, :305-309). Notes' 'level' tag is sent to the LLM in note_card (advice.py:273). The prompt only says joint angles are not provided (prompt.py:20), with no outright ban. Style labels are framed as tendencies (prompt.py:43, stats.py:466). Per-shot StrokeInfo.evidence (contact_h etc., models.py:297-299) is shown per shot in the UI, but these are not angles. grounding.py does not check for level or angle wording.",
+    "change": "Add an explicit prompt rule: no skill or level grades and no per-stroke joint angles; technique only as multi-stroke aggregates with n. Drop 'level' from note_card. Add a grounding check that flags or strips sentences matching level terms (水平/初级/中级/高级/业余水平 = level/beginner/intermediate/advanced/amateur level) or degree values next to joint words. Keep the new checkpoints aggregate-only (no per-shot output).",
+    "effort": "small"
+   }
+  ],
+  "bugs": [
+   {
+    "where": "rallyiq/perception/target_court.py:353 and :405",
+    "problem": "Shuttle court lock ignores doubles partners P3/P4. PlayerSpanRegion.from_players keeps only P1/P2 (`if p.player_id not in (\"P1\", \"P2\")`), and so does PlayerProximity (`if p.player_id in (\"P1\", \"P2\")`). In doubles, a trajectory near P3/P4 never gets player support. So ambiguous tracklets (mean region weight 0.5-0.75) near the partners are dropped (tracker.py:349-351), and they miss the 1.5x support bonus (tracker.py:168). Without calibration, the fallback x-band is built from P1/P2 only and can zero shuttles near the partners (air_weight returns 0 beyond 3 body widths).",
+    "evidence": "Doubles uses P1-P4: perception/players/tracker.py:47 DOUBLES_SLOT_IDS = (\"P1\",\"P2\",\"P3\",\"P4\"), and report/doubles.py:50 defines teams A=(P1,P3), B=(P2,P4). shuttle/stage.py:65-83 builds the region and support from these classes for every video, whatever the match format."
+   },
+   {
+    "where": "rallyiq/api/app.py:484-485 (and its use in rallyiq/ingest/quality.py:221-227)",
+    "problem": "A manual 4-corner calibration is stored with reprojection_error_px=0.0 and confidence=1.0 without measuring anything. The quality panel then shows '最大重投影误差 0.0px' (max reprojection error 0.0 px) as if it were measured, and MatchStats treats calibration as fully ok (stats.py:364-373) even when the clicks are off by many pixels.",
+    "evidence": "app.py:482-486: `CalibrationSegment(..., reprojection_error_px=0.0, method=\"manual\", confidence=1.0, status=\"ok\", ...)`. quality.py:221-227 takes max(reprojection_error_px) over calibrated segments into the displayed value. calibrate.py:433-488, which would measure the fit against the line evidence, is never called on this path (runner.py:123-126 returns the artifact as is)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,458 @@
+[
+ {
+  "topic": "landing3d",
+  "file": "/tmp/claude-0/-home-user/b8ae9930-87df-5663-af9e-aa30a1da687c/scratchpad/r3/landing3d.md",
+  "top": [
+   {
+    "name": "FreeTrack: per-frame 2D-to-3D back-projection onto a vertical motion plane (badminton, Machine Vision and Applications 37:167, 2026)",
+    "url": "https://link.springer.com/article/10.1007/s00138-026-01929-3 ; code https://github.com/Alexanderyk6/FreeTrack",
+    "licence": "Repo has no LICENSE file (main and master checked, GitHub metadata null), so all rights reserved. Paper is under Springer exclusive licence (paywalled).",
+    "claim": "Abstract claim: landing error for clears drops from 1.70 m to 7.8 cm versus a parabolic baseline. Not independently verified: the full text is paywalled and the promised Badminton3D 3D labels come from FreeTrack itself.",
+    "plug_in": "Reimplement the idea, not the code. Build a vertical plane per shot from the hitter's foot point (homography) to the receiver's foot point or the visible landing point, then intersect each TrackNet pixel ray with that plane for 3D and net clearance. Use the result to seed the drag fit; it breaks down for shots aimed straight toward or away from a behind-baseline camera. Requires the full P matrix, derived from the existing focal-length search (metric_error) and camera_height."
+   },
+   {
+    "name": "Monocular Badminton Speed Estimation with Air Drag and Court Geometry (arXiv 2611.00031, 2026-11)",
+    "url": "https://arxiv.org/abs/2611.00031",
+    "licence": "No code released yet (paper says it 'will be made publicly available'), so no usable licence. Data available from the authors on request.",
+    "claim": "51 shots filmed on two phones at 240 fps. A net-plane-constrained gravity plus quadratic-drag fit cuts median speed error against a drag-based stereo reference from 13.3% (free fit) to 8.6% (oracle launch point 3.5%; gravity-only 35-37%). Terminal speed 6.0/6.7/7.4 m/s gives 21.6%/9.3%/5.3%. Early player-pose anchors did worse than the free fit. No landing error is reported.",
+    "plug_in": "Use as the core of a new per-shot flight3d fit: dv/dt = g - (g/v_T^2)|v|v, robust least squares (scipy), state parameterised at the net plane. Constrain the shuttle above 1.524 m at the net whenever the rally continues. Fit v_T once per session, since plastic and feather shuttles differ. Use hitter pose only as a soft prior. Copy its two-phone, clap-synced setup to build RallyIQ's 3D ground-truth set."
+   },
+   {
+    "name": "Where Is The Ball: 3D Ball Trajectory Estimation From 2D Monocular Tracking (CVPRW CVsports 2025)",
+    "url": "https://arxiv.org/abs/2506.05763 ; https://where-is-the-ball.github.io/",
+    "licence": "Code, simulator and data marked 'coming soon', not released. The project-page repo has no LICENSE. arXiv text is CC BY 4.0.",
+    "claim": "Trained only on synthetic data. Tennis landing error 0.63 m (SynthNet 3.58 m), landing accuracy 87.21%, F1 0.807. NRMSE 0.03 (about 0.6 cm) on the single-launch synthetic set.",
+    "plug_in": "Extend rallyiq/strokes/synthetic.py (already has quadratic drag with v_T 6.8, per-stroke contact heights, a pinhole camera) with random low tripod and side camera poses, distortion residuals and dropouts. Train a camera-invariant height network on ray-to-plane intersection inputs; its per-frame heights and landing point then initialise the physics fit. Must be retrained for low cameras, because the paper assumes a high camera looking down."
+   },
+   {
+    "name": "Uplifting Table Tennis (WACV 2026) + Towards Ball Spin and Trajectory Analysis (CVPRW 2025 best paper)",
+    "url": "https://arxiv.org/abs/2511.20250 ; https://github.com/KieDani/UpliftingTableTennis ; https://arxiv.org/abs/2504.19863 ; https://github.com/KieDani/SpinAndTrajectoryTableTennis",
+    "licence": "GPL-3.0 for both repos (LICENSE.txt read). Weights on the Augsburg mediastore have no separate licence. TTHQ dataset is built from YouTube videos.",
+    "claim": "CVPRW 2025: 92.0% top/backspin accuracy on real broadcasts, 2D reprojection error 0.19% of the image diagonal. WACV 2026: ball detection ACC@5px 87.1%; spin accuracy 100% at half frame rate versus a 76.5% baseline. No metric 3D error, because real footage has no 3D ground truth.",
+    "plug_in": "Borrow the design for the RallyIQ height network: RoPE encoding of real timestamps, simulated missed detections and frame-rate changes during training, and training only on physically correct synthetic data. This fits TrackNetV3 gaps and mixed 30/60 fps. Reimplement rather than copy, because GPL code cannot ship in the distributed Mac build."
+   },
+   {
+    "name": "TT3D: Table Tennis 3D Reconstruction (CVPRW 2025)",
+    "url": "https://arxiv.org/abs/2504.10035 ; https://github.com/cogsys-tuebingen/tt3d",
+    "licence": "MIT (LICENSE read, Copyright 2026 Cognitive Systems Research Group). Depends on RTMPose, MotionBERT and BlurBall.",
+    "claim": "Table segmentation mIoU 0.92 at 70 fps; about 3 degrees calibration rotation error on synthetic data. The '40 cm bounce error at 25 fps' figure is a worked example, not a measurement. 3D reconstruction error not retrieved.",
+    "plug_in": "The only licence-clean physics-fit code to fork. Keep its piecewise-polynomial DP segmentation and its drag ODE fitted with CasADi/IPOPT, then drop the Magnus term. Replace the table-bounce anchor with landing at z=0 via the homography, and add the net-plane constraint for mid-rally shots. Reuse its pose-to-world alignment (reprojection plus floor term) to denoise hitter ground points."
+   },
+   {
+    "name": "Physics-Based 3D Ball Trajectory Reconstruction from Monocular Soccer Video: A Multi-Model Benchmark (CVPRW 2026)",
+    "url": "https://github.com/lukaszgrad/ball3d ; https://lukaszgrad.github.io/soccer-ball3d/",
+    "licence": "CC BY-NC-SA 4.0 (LICENSE read), non-commercial. Use the ideas only.",
+    "claim": "About 6,000 segments across five datasets. Monocular mean 3D error 0.89-1.24 m (arcs 1.44-2.62 m). The simplest model (fitted gravity) is best in every monocular soccer setting; the spin model wins only with multi-view fitting.",
+    "plug_in": "Keep the shuttle model to gravity plus quadratic drag, with v_T shared per session under a strong prior. Report landing and 3D error separately for high arcs and flat shots, and use its distance-threshold mAP as the evaluation protocol."
+   },
+   {
+    "name": "LATTE-MV: Learning to Anticipate Table Tennis Hits from Monocular Videos (CVPR 2025)",
+    "url": "https://arxiv.org/abs/2503.20936 ; https://github.com/sastry-group/LATTE-MV",
+    "licence": "Code MIT (LICENSE read). Uses PHALP plus SMPL (SMPL is non-commercial). HuggingFace dataset licence not verified.",
+    "claim": "Ball 3D error about 8.9 cm (about 1.41 cm/px at the table centre), using the racket-hand 3D position as the hit anchor and Stokes drag. Conformal x-axis coverage 0.885 at a 0.90 target. 73k exchanges. Simulated robot return rate 59.0% versus 49.9% without anticipation.",
+    "plug_in": "Take the hit-height prior from the wrist ray plus racket length, as a soft prior. Use split conformal calibration on rallies with a visible landing so that the landing-zone probabilities in the report are calibrated. Do not import SMPL or PHALP."
+   },
+   {
+    "name": "Towards Learning Monocular 3D Object Localization From 2D Labels Using the Physical Laws of Motion (3DV 2024)",
+    "url": "https://arxiv.org/abs/2310.17462 ; https://github.com/KieDani/Towards_3D_Object_Localization",
+    "licence": "GPL-3.0 (LICENSE.txt read).",
+    "claim": "Trained with 2D labels only, using a Neural-ODE physics forecast loss. 6-7 cm mean error on real stereo-checked indoor throws; 11-22 cm on synthetic data.",
+    "plug_in": "Self-supervised fine-tuning of the synthetic-trained height network on RallyIQ's large set of real 2D TrackNet tracks: predicted 3D, rolled forward with the drag ODE and reprojected, must match later 2D points. Reimplement the idea; do not use the GPL code."
+   }
+  ],
+  "verify": {
+   "items": [
+    {
+     "name": "FreeTrack: per-frame 2D-to-3D back-projection onto a vertical motion plane (badminton, Machine Vision and Applications 37:167, 2026)",
+     "verdict": "unverifiable",
+     "licence_checked": "Repo: LICENSE returns 404 on main and on master. A shallow clone (commit 13093b7, 2026-09-18) has no LICENSE or COPYING file. GitHub search API licence is null and the repo has 0 stars. Code and bundled weights are therefore unlicensed (all rights reserved). Paper: Crossref lists only the Springer Nature text-and-data-mining licence URL, with no CC licence, and Semantic Scholar shows isOpenAccess=false (CLOSED). That fits a paywalled non-OA article, but the exact 'exclusive licence' wording was not seen because the Springer page could not be fetched (client_error).",
+     "corrections": "Source exists. Crossref gives 'Robust 3D shuttlecock trajectory reconstruction via environmental geometric invariants from monocular video', Kun Yu, Changlong Jiang, Haohong Kuang, Hang Xu, Jinghong Zheng, Tian Xia, Jun Zhang, Yang Xiao, Machine Vision and Applications 37(6):167, online 2 Oct 2026. Venue, volume and article number are confirmed. The headline 1.70 m to 7.8 cm clear landing error is UNVERIFIED: the Springer page failed to load, and Crossref and Semantic Scholar both lack the abstract. The 'parabolic baseline' and 'Badminton3D' could not be checked either; neither appears in the repo. The repo README is stale. It uses a different title ('...Frame-Wise 2D-3D Back-Projection with Geometric Constraints from Monocular Video'), says the paper was 'submitted to The Visual Computer', names MonoTrack as the equation-based baseline, and gives a placeholder clone URL. The README defines the motion plane from the shuttle's ground projection point at the striking frame, not hitter-foot to receiver-foot as the plug-in suggests. The repo bundles OpenMMLab RTMPose/RTMO .pth checkpoints and an XGBoost hit model with no licence. Reimplement the idea only, as the plug-in already says."
+    },
+    {
+     "name": "Monocular Badminton Speed Estimation with Air Drag and Court Geometry (arXiv 2611.00031, 2026-11)",
+     "verdict": "confirmed",
+     "licence_checked": "Read arxiv.org/pdf/2611.00031. Code availability is stated verbatim as 'The code used for the analysis will be made publicly available.' Data availability is stated verbatim as 'Trajectories, calibration and annotations are available from the authors upon request. Raw video and audio are withheld to protect participants' privacy.' The PDF has no licence statement. The arXiv abs-page licence was not checked (fetch budget and proxy block).",
+     "corrections": "Authors: Diwen Huang, Sarvesh Madullapalli, Ishan Pendyala, Oliver Chen, Kevin Li, William Wang. The 51 events are those evaluated out of 76 recorded (7 drives, 8 drops, 12 half-smashes, 24 smashes). They were filmed in two sessions, each with an iPhone 16 Pro plus iPhone 17 Pro stereo pair at 240 fps; a third camera recorded a subset in session 2. Free 13.3% [11.0,14.9], net-plane 8.6% [7.4,9.9] and oracle 3.5% are confirmed. Gravity-only is 36.7% (free) and 35.2% (net-plane), but 7.4% with the oracle launch point. The v_T sweep (6.0/6.7/7.4 m/s giving 21.6/9.3/5.3%) uses only the 41 session-2 events. The primary reference shares the drag model, the fixed v_T and one camera view with the estimator, so these are agreement figures, not true speed error; the authors say this cannot determine true v_T. A free-fall test gave v_T 6.97 +/- 1.13 m/s, and the model-free stereo reference differs from the drag reference by 9.9% median. Pose anchors were 'worse than the free fit in session 1' (session 1 only). No landing error is reported (confirmed). The 'clap-synced' detail in the plug-in was not verified."
+    },
+    {
+     "name": "Where Is The Ball: 3D Ball Trajectory Estimation From 2D Monocular Tracking (CVPRW CVsports 2025)",
+     "verdict": "confirmed",
+     "licence_checked": "The project page (index.html read from the where-is-the-ball/where-is-the-ball.github.io repo) shows 'Code (coming soon) Simulation (coming soon) Dataset (coming soon)'. Cloning that repo found no LICENSE file, and GitHub licence is null. The arXiv HTML page shows 'License: CC BY 4.0'.",
+     "corrections": "Numbers match the arXiv prose (section 4.2.1): real TrackNet tennis landing accuracy 87.21%, F1 0.807, landing error 0.63 m vs SynthNet 3.58 m (SynthNet accuracy and F1 not given in the text). Single-launch synthetic set: NRMSE 0.03, 'about 0.6cm RMSE', against Mocanu et al. 1.02 and Shen et al. 0.11. The main model is trained only on simulation; section 4.3.4 studies real-data fine-tuning as an ablation. Section 3.1.1 assumes a camera 'placed high enough' and facing down, with known camera parameters, which supports the plug-in's retraining caveat. Proceedings: CVPRW 2025, pp. 6122-6131. Authors: Ponglertnapakorn and Suwajanakorn (VISTEC)."
+    },
+    {
+     "name": "Uplifting Table Tennis (WACV 2026) + Towards Ball Spin and Trajectory Analysis (CVPRW 2025 best paper)",
+     "verdict": "confirmed",
+     "licence_checked": "Downloaded LICENSE.txt from both repos; each is the GNU GPL v3 text, and GitHub API reports GPL-3.0. UpliftingTableTennis also vendors ViTPose utility code with Microsoft MIT headers. The READMEs give no separate licence for weights. The mediastore.rz.uni-augsburg.de pages were unreachable, so that part is not verified. video_list.txt confirms TTHQ is built from YouTube WTT/ITTF broadcasts downloaded with yt-dlp. The arXiv 2511.20250 licence is the arXiv perpetual non-exclusive licence.",
+     "corrections": "CVPRW 2025: 92% spin accuracy and 2D reprojection error of 0.19% of the image diagonal, both from the project page abstract (KieDani.github.io/CVPRW2025); the 2504.19863 body was not fetched. The best-paper award is confirmed in the repo README and on the project page. WACV 2026: ACC@5px 87.1% (ACC@2px 75.0%, ACC@10px 91.8%). Half-frame-rate spin accuracy is 100.0% vs 76.5% for the Kienzle et al. baseline, but at full frame rate both score 97.1%. The proposed method's m2DRE is WORSE than the baseline: 3.43 vs 2.98 px at full rate and 3.54 vs 2.71 px at half rate. No real 3D evaluation is reported ('not possible' without 3D ground truth). RoPE on exact timestamps, simulated missing detections, dropped table keypoints and random frame-rate sampling are all confirmed."
+    },
+    {
+     "name": "TT3D: Table Tennis 3D Reconstruction (CVPRW 2025)",
+     "verdict": "confirmed",
+     "licence_checked": "Read the MIT LICENSE: 'Copyright (c) 2026 Cognitive Systems Research Group'. GitHub reports MIT, and a shallow clone has no other licence files. The dependency licences are not all permissive. casadi==3.7.0 is in requirements.txt; CasADi is LGPL-3.0 and IPOPT is EPL-2.0 (both from general knowledge, not read here), so shipping them in the Mac build needs LGPL/EPL compliance. RTMPose/mmpose and MotionBERT are external. The README says BlurBall is 'Currently unavailable because under review'. The arXiv licence is the perpetual non-exclusive licence.",
+     "corrections": "Paper: mIoU 0.92 at 70 fps (U-Net++ with RegNetY encoder, about 2M parameters, 1,200 labelled images). Synthetic calibration rotation error is 'an average error of only 3 degrees'; translation and focal length show 'significant errors' with no numbers given. The 40 cm figure is a worked estimate: one 40 ms frame at 10 m/s. The section 7.2 3D benchmark numbers were not retrieved. Code is confirmed: tt3d/traj_seg/segmenter.py runs dynamic-programming piecewise quadratic segmentation with a per-segment penalty and a blur-angle cost. casadi_dae.py has gravity plus quadratic drag (k_D=3.8e-4) plus a Magnus term (k_M=4.86e-6), solved with IPOPT via ca.nlpsol. pose/align.py minimises reprojection error plus a floor regulariser on low-velocity foot frames. The repo includes a 3D ground-truth benchmark (data/evaluation, 6 CSVs, side/oblique/back views, with and without noise) that could be reused."
+    },
+    {
+     "name": "Physics-Based 3D Ball Trajectory Reconstruction from Monocular Soccer Video: A Multi-Model Benchmark (CVPRW 2026)",
+     "verdict": "partly",
+     "licence_checked": "Read the LICENSE: CC BY-NC-SA 4.0 (GitHub shows NOASSERTION). DATA.md says the dataset is for 'non-commercial academic research', the annotations and 3D ground truth are CC-BY-NC-SA-4.0, and the raw broadcast video stays the owners' copyright and may not be redistributed. Ideas only is correct.",
+     "corrections": "The 'simplest model (fitted gravity)' wording is wrong. 'fitg' is quadratic drag (k3) plus a fitted g, with 8 parameters per arc; the simplest models are the 6-parameter parabola and MuJoCo kinetic. fitg has the best monocular mAP_bal and mAP_arc on all four soccer settings (LP-static, LP-broadcast, EB, SW, ISSIA-3D), but on APIDIS (basketball) the plain parabola wins (.577 vs .507). The 0.89-1.24 m (arcs 1.44-2.62 m) range comes only from the LP dataset, static vs broadcast, for the two best models. In that table the spin model 'angular' has LOWER full error than fitg (0.89 vs 0.93 static, 1.20 vs 1.24 broadcast), while fitg is better on arcs (1.44 vs 1.48, 2.59 vs 2.62). In multi-view or 3D fitting the spin model leads on four of five datasets, not all. The count is 'nearly 6,000' segments across five datasets, one of them basketball. Evaluation uses mAP at multiple distance thresholds plus full, straight and arc 3D error (confirmed in the README). Note for the plug-in: the winning monocular model frees g to absorb unmodelled effects; it does not fix g."
+    },
+    {
+     "name": "LATTE-MV: Learning to Anticipate Table Tennis Hits from Monocular Videos (CVPR 2025)",
+     "verdict": "confirmed",
+     "licence_checked": "Top-level LICENSE read: MIT, 'Copyright (c) 2025 Sastry Group'; GitHub reports MIT. Sub-folders carry their own licences: HumanPoseTracker is MIT (2023 UC Regents, Shubham Goel; 4DHumans), BallTracker is MIT (2024 qaz812345; TrackNetV3), MujocoRecon is BSD-3 (Max Planck) plus Drake BSD-3. The README requires PHALP and SMPL_NEUTRAL.pkl; SMPL's non-commercial licence was not re-read here. The HuggingFace dataset licence is not verified (host blocked). arXiv v1 HTML is listed as CC BY 4.0 in search results.",
+     "corrections": "8.9 cm is NOT a measured 3D error against ground truth. It is the mean reprojection error in pixels at 640x360, multiplied by about 1.41 cm/px near the table centre; player joints are about 28 cm by the same method. The drag model is Stokes (linear) drag with k fitted by reprojection. Hits are anchored at the 3D centre of the racket hand and bounces at table height. The paper's pose model is HMR 2.0 (4DHumans, SMPL joints); PHALP appears only in the repo setup. Conformal coverage at the 0.90 target is x 0.885, y 0.906, z 0.905 (joint 0.763 vs 0.70 bound). Dataset: 73,222 exchanges (26.72 h of play from about 800 h raw). Return rate is 59.0% vs 49.9% without anticipation (oracle 64.5%, alpha=0.15), confirmed in both the paper and the README."
+    },
+    {
+     "name": "Towards Learning Monocular 3D Object Localization From 2D Labels Using the Physical Laws of Motion (3DV 2024)",
+     "verdict": "confirmed",
+     "licence_checked": "Read LICENSE.txt: GNU GPL v3 text. GitHub reports GPL-3.0. Datasets and weights are on the Augsburg mediastore with no separate licence stated in the README (not verified on the host).",
+     "corrections": "The real data are not 'indoor throws' at court scale. They show a rubber ball bouncing off the floor, walls and one obstacle, filmed by a ZED 2i stereo camera at 60 fps from 1.3-1.4 m. Only the left image is used as input, and ground truth is the stereo depth map at the annotated ball pixel. Table 2 gives a mean distance-to-ground-truth of 7 +/- 4 cm (camera 1) and 6 +/- 4 cm (camera 2); the abstract says 6 cm. Synthetic results: Table 1a (camera 1, env 1) gives SD-S 22, SD-M 19 and SD-L 11 cm, while Table 1b per environment gives 17-22 cm. The Neural-ODE forecast loss is confirmed in the paper (Dormand-Prince solver) and in code (general/model.py ForecastNetwork uses torchdyn NeuralODE with dopri5). The very short range means the accuracy does not carry over to badminton-court distances."
+    }
+   ]
+  }
+ },
+ {
+  "topic": "deploy",
+  "file": "/tmp/claude-0/-home-user/b8ae9930-87df-5663-af9e-aa30a1da687c/scratchpad/r3/deploy.md",
+  "top": [
+   {
+    "name": "coremltools: FP16 ML Program on the Apple Neural Engine (for TrackNet and RTMO)",
+    "url": "https://github.com/apple/coremltools",
+    "licence": "BSD-3-Clause (read LICENSE.txt in the repo)",
+    "claim": "Ultralytics measured YOLO26n detection on an Apple M4 (coremltools 9.0). FP32 takes 13.7 ms on CPU_ONLY and 13.6 ms on CPU_AND_NE, so FP32 does not get onto the ANE. FP16 on CPU_AND_NE takes 1.8 ms, with COCO mAP unchanged (40.9 vs 40.9). The W8A16 palettised model loses 0.1 mAP. coremltools docs: ResNet50 W8A8 keeps top-1 at 76.1% and drops latency from 1.63 to 1.07 ms on an A17 Pro ANE. Weight-only 8-bit gives only 0.92-1.11x.",
+    "plug_in": "Export the shuttle TrackNet (288x512, fixed batch) to a fixed-shape FP16 mlpackage and run it on CPU_AND_NE. Keep MPS as the fallback. Gate the switch on a peak-distance check (under 1 px versus FP32). This puts the shuttle on the ANE and RTMO on the GPU, so the two parallel stages in shuttle/stage.py stop competing for the GPU."
+   },
+   {
+    "name": "Rally-gated sparse pose schedule (DeciWatch recovery)",
+    "url": "https://github.com/cure-lab/DeciWatch",
+    "licence": "Apache-2.0 (read LICENSE). Checkpoints come from academic datasets, so use the method and code only.",
+    "claim": "Samples under 10% of frames, denoises them, then recovers the rest. On Sub-JHMDB with a SimplePose backbone at 10% sampling, PCK@0.05 rises from 57.30% to 79.44% and PCK@0.1 from 81.61% to 94.05%. The authors claim 10x efficiency with no accuracy loss.",
+    "plug_in": "Skip dead time using RallyIQ's own rally segments plus a cheap frame-difference gate. Inside rallies, run RTMO about every 6th frame. Run it on every frame within ±0.25 s of hit candidates. Fill the gaps with a recovery net trained by self-distillation on RallyIQ's own dense RTMO output. Accept only if the stroke-model feature error stays low."
+   },
+   {
+    "name": "Decode once with hardware decode (PyAV VideoToolbox, torchcodec, PyNvVideoCodec)",
+    "url": "https://github.com/meta-pytorch/torchcodec",
+    "licence": "torchcodec BSD-3-Clause (read LICENSE). PyAV BSD-3-Clause (read LICENSE.txt). PyNvVideoCodec MIT (read the wheel's LICENSE.txt), with LGPL-3.0 FFmpeg parts. FFmpeg itself is LGPL-2.1+, or GPL with --enable-gpl.",
+    "claim": "torchcodec benchmark on a 22-core x86 machine with an NVIDIA PG509-210, decoding the first 100 frames of 1080p60 H.264: CPU 123-155 fps, CUDA 194-326 fps. Random access is costly: 10 random frames from a 120 s video decode at 1.8 fps.",
+    "plug_in": "RallyIQ decodes with cv2.VideoCapture at least twice: once in the shuttle stage (plus a median-sampling pass) and once in the pose stage, where grab() still decodes every frame. One hour at 60 fps is 216,000 frames, so each pass takes about 23-29 minutes (estimate). Add a single decode stage (VideoToolbox on Mac, NVDEC on the server) that emits both the 512x288 and the 640-letterbox tensors and fans them out over a queue. On the server, split by keyframes and decode in parallel."
+   },
+   {
+    "name": "rtmlib / RTMPose: detect every N frames, then pose on player crops",
+    "url": "https://github.com/Tau-J/rtmlib",
+    "licence": "Apache-2.0 (read LICENSE). mmpose is Apache-2.0. The body7 weights carry each training dataset's terms; COCO-only checkpoints exist.",
+    "claim": "RTMPose-m (COCO AP 75.8): 11.06 ms with ORT on an i7-11700, 2.29 ms with TRT-FP16 on a 1660Ti, 1.18 ms on an RTX 3090. The official pipeline was timed with detection every 5 frames: 26.6 ms on ORT, 4.3 ms on TRT. RTMO-s/m/l with ORT on a V100: 8.9/12.4/19.1 ms (AP 0.677/0.709/0.724). The rtmlib example uses PoseTracker(det_frequency=10).",
+    "plug_in": "Once player tracks lock, run RTMO detection only every N frames or when a track is lost. In between, run RTMPose-m 256x192 on the 2-4 player crops. The far player gets more pixels than in the 640 letterbox, which could replace the tile_far_half second pass. Speed and accuracy must be measured on RallyIQ's evaluation clips."
+   },
+   {
+    "name": "Evidence on INT8 for small objects (XS-VID thesis and QRID)",
+    "url": "https://arxiv.org/abs/2508.19600",
+    "licence": "QRID code is MIT (read the LICENSE on master). The thesis is cited for its numbers only.",
+    "claim": "On XS-VID (targets about 10.6 px), YOLOv11n PTQ INT8 drops extremely-small AP from 0.034 to 0.022 (35% relative) and total AP from 0.181 to 0.162. ByteTrack IDF1 drops from 0.404 to 0.376 and ID switches rise from 1194 to 1556. QRID on COCO: TensorRT static INT8 is 1.5-3.3x faster but loses 3-7% mAP50-95, and calibrating on degraded images did not reliably help.",
+    "plug_in": "Policy: FP16 everywhere, no INT8 activation quantisation for the shuttle heatmap net. Any server-side INT8 trial must pass far-court shuttle recall, peak pixel error and trajectory-break count, not mean AP."
+   },
+   {
+    "name": "tracknet-coreml (TrackNetV3 to Core ML converter)",
+    "url": "https://github.com/gericapo98/tracknet-coreml",
+    "licence": "MIT (read LICENSE). Upstream TrackNetV3 is MIT, and its licence text explicitly covers the pretrained checkpoints.",
+    "claim": "Exports a fixed-shape FP16 mlprogram on CPU_AND_NE targeting iOS16, then checks parity against FP32 PyTorch (max/mean abs diff and argmax equality). Includes a CPU/MPS benchmark tool. It publishes no speed numbers, and the repo has 0 stars, so treat it as an unvetted template.",
+    "plug_in": "Reuse its converter and parity check with RallyIQ's own TrackNet and InpaintNet checkpoints. Use tracknet-bench as the start of a bench_deploy script."
+   },
+   {
+    "name": "ONNX Runtime CoreML EP tuning for RTMO",
+    "url": "https://onnxruntime.ai/docs/execution-providers/CoreML-ExecutionProvider.html",
+    "licence": "MIT (read onnxruntime/LICENSE inside the 1.32.0 macOS wheel)",
+    "claim": "Documented options include ProfileComputePlan (logs which hardware each op runs on), RequireStaticInputShapes, SpecializationStrategy=FastPrediction and ModelCacheDirectory; the docs say dynamic shapes may hurt performance. RallyIQ's own note: the NeuralNetwork format took only 195 of RTMO's 656 nodes and was no faster than CPU. For reference, YOLO26n-pose FP16 on an M4 Mac mini runs 15.5 ms on Core ML CPU and 7.0 ms on CPU_AND_NE.",
+    "plug_in": "Export RTMO cut at the head and move NMS and decoding to numpy, so the graph is static and CpuFallbackSession is no longer needed. Convert to FP16 and profile the compute plan. Whether the EP sends FP16 graphs to the ANE is unverified; if it does not, convert RTMO directly with coremltools."
+   },
+   {
+    "name": "Server: ONNX Runtime CUDA EP or TensorRT (OpenVINO for Intel CPUs)",
+    "url": "https://github.com/NVIDIA/TensorRT",
+    "licence": "onnxruntime-gpu MIT. TensorRT OSS parts are Apache-2.0, but libnvinfer is under NVIDIA's proprietary SLA (read the LICENSE.txt in the PyPI sdist). The SLA allows shipping libnvinfer with the app, with a one-year auto-renewing term that NVIDIA can end on 90 days' notice. OpenVINO and NNCF are Apache-2.0.",
+    "claim": "RTMPose-m with TRT-FP16: 2.29 ms on a GTX 1660Ti, 1.18 ms on an RTX 3090, 3.35 ms on a Jetson Orin NX, against 11.06 ms with ORT on an i7-11700 CPU. RTMO-s with ORT on a V100: 8.9 ms.",
+    "plug_in": "On the L4 worker, start with ORT CUDA EP, an FP16 ONNX and batches of 8-16 frames for RTMO (offline processing). Add the TensorRT EP with an engine cache only if needed, and comply with the SLA. Use rtmlib's openvino backend for CPU-only Intel hosts."
+   }
+  ],
+  "verify": {
+   "items": [
+    {
+     "name": "coremltools: FP16 ML Program on the Apple Neural Engine (for TrackNet and RTMO)",
+     "verdict": "confirmed",
+     "licence_checked": "BSD-3-Clause confirmed. apple/coremltools LICENSE.txt on main is the 3-clause BSD text, 'Copyright (c) 2020-2023, Apple Inc.'. The GitHub API also reports BSD-3-Clause (5.4k stars, pushed 2026-09-30).",
+     "corrections": "All the numbers match, but they come from three different docs, and none of them is the repo README. (1) The YOLO26n numbers come from Ultralytics docs/en/integrations/coreml.md, 'Apple M4' section, not from coremltools. That table gives coremltools-only latency, median of 20 predictions on one image, inference only, using ultralytics 8.4.215, coremltools 9.0 and macOS 27.2. FP32 is 13.7 ms on CPU_ONLY and 13.6 ms on CPU_AND_NE; FP16 is 9.6 and 1.8. Ultralytics only says FP32 gave the same outputs and was no faster with CPU_AND_NE; 'not on the ANE' is an inference from that. COCO mAP50-95: PyTorch, FP32 and FP16 all score 40.9. INT8 scores 40.8. That INT8 is Ultralytics quantize=8/'w8a16': 256-entry k-means palettisation with FP16 compute. (2) The ResNet50 W8A8 figure is in docs-guides/source/opt-resnet.md ('Optimizing ResNet50'), not on the quantization-perf page. Baseline is 76.13% at 1.63 ms; LinearQuantizer W8A8 gives 76.09% ('76.1%' in the text) at 1.07 ms. It was measured on an iPhone 15 Pro (A17 Pro) running an iOS 18 seed. The doc does not say the compute units were ANE-only. (3) The 0.92-1.11x weight-only range is derived from the opt-quantization-perf.md table (iPhone 14 Pro and 15 Pro, compute units 'all'): MobileNetV2 1.07x and 1.11x, ResNet50 1.02x and 0.92x, MobileViTv2 0.97x and 0.99x. The same table has a QAT W8A8 ResNet50 row: 1.38 to 0.77 ms on the 15 Pro, at 76.80% accuracy."
+    },
+    {
+     "name": "Rally-gated sparse pose schedule (DeciWatch recovery)",
+     "verdict": "partly",
+     "licence_checked": "The LICENSE file in cure-lab/DeciWatch (main) is the plain Apache-2.0 text, 'Copyright 2022 DeciWatch Authors', and the GitHub API reports Apache-2.0. However, the README's 'License' section contradicts it: 'This code is available for non-commercial scientific research purposes as defined in the LICENSE file. By downloading and using this code you agree to the terms in the LICENSE.' The repo has been inactive since 2022-07-19 (191 stars).",
+     "corrections": "The numbers are confirmed. The README table 'Evaluation (Take a 10% sampling ratio as an example)' gives Sub-JHMDB/simplepose PCK@0.05 57.30% to 79.44% and PCK@0.1 81.61% to 94.05%; PCK@0.2 goes 93.94% to 98.75%. The README also says it 'uniformly samples less than 10% video frames' and claims '10 times efficiency improvement ... without any performance degradation'. The licence statement is incomplete for a commercial product. LICENSE says Apache-2.0, but the README calls the code non-commercial research only, so the copying terms are ambiguous. Either get written clarification from the authors or do a clean-room reimplementation from the ECCV 2022 paper. Do not just copy the code under Apache-2.0. The checkpoints are hosted on Baidu and Google Drive and were trained on academic datasets, so excluding them, as the claim already does, is right."
+    },
+    {
+     "name": "Decode once with hardware decode (PyAV VideoToolbox, torchcodec, PyNvVideoCodec)",
+     "verdict": "confirmed",
+     "licence_checked": "torchcodec: the BSD-3-Clause LICENSE on main says 'Copyright 2024 Meta', and the API reports BSD-3-Clause. PyAV: LICENSE.txt on master is BSD-3-Clause ('Copyright retained by original committers'); its PyPI wheels bundle FFmpeg, and av/codec/hwaccel.py supports 'videotoolbox'. PyNvVideoCodec 2.2.4 (PyPI license MIT): the cp312 manylinux wheel has dist-info/licenses/LICENSE.txt, which is MIT ('Copyright (c) 2026 NVIDIA'). Its NOTICES.txt says 'This SDK includes portions of FFMPEG' under LGPL-3.0, and it bundles libavformat and libavutil. The wheel also bundles libcudart, which is under NVIDIA's CUDA EULA; the claim does not mention this. FFmpeg's LGPL-2.1+/GPL split is the standard FFmpeg licensing; I did not fetch it again here.",
+     "corrections": "The benchmark is not in the current torchcodec README. It is in benchmarks/decoders/benchmark_readme_data.json, whose system_metadata says cpu_count 22, 'NVIDIA PG509-210', x86_64, Linux. The videos are synthetic mandelbrot 1920x1080 60 fps libx264 clips with a 600-frame GOP. First 100 frames, exact mode: CPU 123.5 fps (120 s clip) and 154.6 fps (10 s clip); CUDA 193.9 and 320.0. The 326 fps upper bound is CUDA approx mode. In approx mode the CPU reaches 158 and 427 fps, which beats CUDA on the 10 s clip. So the claimed ranges mix modes, and the CUDA advantage for sequential decode is not consistent. '10 random frames' on the 120 s clip runs at 1.81 fps on CPU and 1.56 on CUDA. That cost comes mostly from the 10 s keyframe interval: on the 10 s clip the same test runs at about 16.8 fps. The 23-29 min per hour arithmetic is correct (216,000/155 and 216,000/123). But it extrapolates from torchcodec on a 22-core x86 server, not from cv2 on a Mac, so it is only a rough estimate."
+    },
+    {
+     "name": "rtmlib / RTMPose: detect every N frames, then pose on player crops",
+     "verdict": "partly",
+     "licence_checked": "Tau-J/rtmlib LICENSE is Apache-2.0 (API: Apache-2.0, 705 stars). open-mmlab/mmpose is Apache-2.0 per the API. Official RTMPose checkpoints are trained on AI Challenger (AIC) data or on body7, and AIC's terms apply.",
+     "corrections": "All the numbers are confirmed. From mmpose projects/rtmpose/README.md: RTMPose-m 256x192 has COCO AP 75.8, 11.06 ms with ORT on an i7-11700, and 2.29 ms with TRT-FP16 on a GTX 1660Ti. From projects/rtmpose/benchmark/README.md: 1.18 ms on an RTX 3090 and 3.35 ms on an Orin NX, both TRT-FP16. The pipeline row pairs RTMDet-nano with RTMPose-m 'under skip-frame settings, the detection interval is 5 frames': 26.613 ms ORT and 4.312 ms TRT-FP16 on the 1660Ti, pipeline AP 73.2. From projects/rtmo/README.md, COCO-trained models: RTMO-s/m/l take 8.9/12.4/19.1 ms 'on a single V100 GPU with ONNXRuntime backend', AP 0.677/0.709/0.724. The rtmlib README example uses PoseTracker(Body, det_frequency=10). The licence note is wrong on one point. The 75.8 AP RTMPose-m is the AIC+COCO checkpoint (rtmpose-m_simcc-aic-coco_pt-aic-coco), not a COCO-only one. mmpose's 'COCO' RTMPose checkpoints (for example rtmpose-m_simcc-coco_pt-aic-coco, AP 74.6) start from a CSPNeXt backbone pretrained on AIC+COCO. So the official zoo has no truly COCO-only RTMPose checkpoint. COCO-only checkpoints exist only for RTMO: rtmo-*_coco, initialised from YOLOX COCO weights, available as .pth only with no ONNX-SDK link. rtmlib's default pose ONNX is the body7 model (rtmpose-m_simcc-body7, 74.9 COCO AP). The crop-based RTMPose plan therefore depends on AIC/body7 dataset terms, or on retraining."
+    },
+    {
+     "name": "Evidence on INT8 for small objects (XS-VID thesis and QRID)",
+     "verdict": "confirmed",
+     "licence_checked": "AllanK24/QRID LICENSE on master is MIT, 'Copyright (c) 2025 Allan Kazakov, Toghrul Karimov'; the API reports MIT, 0 stars, last push 2025-08-30. The thesis is cited only for its numbers, and that is appropriate.",
+     "corrections": "arXiv 2508.19600 is the QRID paper only: 'Quantization Robustness to Input Degradations for Object Detection' by Karimov, Imani and Kazakov (v3 dated 2026-05-01). Its abstract gives static INT8 TensorRT about 1.5-3.3x speedup with about 3-7% mAP50-95 loss on clean data. It says degradation-aware calibration did not consistently help, except for larger models under some noise conditions. The XS-VID numbers are not at that URL. They come from a Leiden LIACS Bachelor thesis: Lenard Johannsen, 'Efficient small-object Video Detection via Quantization-Aware Training', 2026-08-04, theses.liacs.nl/pdf/2025-2026-JohannsenL.pdf. I read it through WebFetch because curl was blocked. It confirms a mean object size of 10.6x10.6 px, AP 0.181 to 0.162 (-10.5%), AP_eS 0.034 to 0.022 (-35%), ByteTrack IDF1 0.404 to 0.376, and ID switches 1194 to 1556 (+30%). It compares FP32 with PTQ INT8 only; there is no FP16 baseline. It is a bachelor thesis, so the evidence is weak. Cite that URL separately."
+    },
+    {
+     "name": "tracknet-coreml (TrackNetV3 to Core ML converter)",
+     "verdict": "confirmed",
+     "licence_checked": "The gericapo98/tracknet-coreml LICENSE is the MIT text, 'Copyright (c) 2026 zero', with an appended note that it vendors TrackNetV3 model definitions (MIT, Copyright (c) 2024 qaz812345). Because of that appended text, the GitHub API reports NOASSERTION; pyproject.toml declares MIT. The upstream qaz812345/TrackNetV3 LICENSE (master) is MIT text changed to cover 'this software, pretrained model checkpoints, and associated documentation files', so the checkpoint coverage is confirmed. The API also reports NOASSERTION there because the text is non-standard.",
+     "corrections": "The description is confirmed. The repo has 0 stars and was last pushed 2026-08-23. In src/tracknet_coreml/convert.py, ct.convert uses convert_to='mlprogram', compute_precision FLOAT16, CPU_AND_NE, iOS16 and a fixed 1xCx288x512 input; InpaintNet is fixed at 1x16x2. verify() reports max and mean absolute difference and heatmap argmax equality against FP32 PyTorch. But it runs on a single torch.rand random input, not real frames, so it is a weak parity test; RallyIQ's planned peak-distance check on real clips is still needed. tracknet-bench measures PyTorch on CPU and MPS only (FP16 is skipped on CPU) and does not benchmark the Core ML model. The README publishes no speed numbers. The copyright holder 'zero' is a pseudonym."
+    },
+    {
+     "name": "ONNX Runtime CoreML EP tuning for RTMO",
+     "verdict": "confirmed",
+     "licence_checked": "MIT confirmed. The onnxruntime-1.32.0-cp312-cp312-macosx_14_0_arm64.whl (uploaded 2026-11-13; 1.32.0 is the latest version) contains onnxruntime/LICENSE, the MIT text 'Copyright (c) Microsoft Corporation', plus ThirdPartyNotices.txt. PyPI also lists the licence as MIT.",
+     "corrections": "I could not fetch onnxruntime.ai directly: WebFetch had run out of budget and curl was blocked. WebSearch confirms the page exists. Every listed option name appears as a string in the 1.32.0 macOS binaries: ModelFormat, MLProgram/NeuralNetwork, MLComputeUnits, RequireStaticInputShapes, EnableOnSubgraphs, SpecializationStrategy, FastPrediction, ProfileComputePlan, AllowLowPrecisionAccumulationOnGPU and ModelCacheDirectory. The doc text matches the copy mirrored in the ort Rust crate 2.0.0-rc.15 (src/ep/coreml.rs): 'By default the CoreML EP will also allow inputs with dynamic shapes, however performance may be negatively impacted by inputs with dynamic shapes'. ProfileComputePlan logs 'the hardware each operator is dispatched to and the estimated execution time'. The RallyIQ note matches rallyiq/perception/players/pose.py lines 73-75 ('195 of RTMO's 656 nodes (2026-11-06) and ran no faster than the CPU'). The YOLO26n-pose figures come from Ultralytics docs/en/integrations/coreai.md, 'Apple M4 Mac mini' table. 15.5 ms on CPU_ONLY and 7.0 ms on CPU_AND_NE are end-to-end totals; inference alone is 14.6 and 6.2 ms. They were measured with coremltools 9.0, not with the ORT EP, using ultralytics 8.4.168 on macOS 27.0, and carried over from an earlier version of that page."
+    },
+    {
+     "name": "Server: ONNX Runtime CUDA EP or TensorRT (OpenVINO for Intel CPUs)",
+     "verdict": "confirmed",
+     "licence_checked": "NVIDIA/TensorRT on GitHub is Apache-2.0 per the API. The tensorrt 11.5.0.63 sdist on PyPI is marked 'Proprietary'; its LICENSE.txt is the NVIDIA TensorRT SLA. Supplement section 12.1 allows distributing libnvinfer and libnvinfer_plugin in binary form only, as part of your own product with 'additional material functionality'. Downstream terms must be at least as restrictive, and the right does not cover copies delivered as part of a hardware product. Section 12.2: 'initial duration of one year starting from the date of delivery or download', auto-renewing for one-year periods. NVIDIA may terminate 'upon ninety days (90) days written notice to you prior to the commencement of a renewal year', in addition to SLA termination for breach (30-day cure). PyPI lists onnxruntime-gpu 1.32.0 as MIT, openvino 2026.4.1 as Apache-2.0 and nncf 3.4.0 as Apache-2.0; the GitHub API also shows Apache-2.0 for openvinotoolkit/openvino and nncf.",
+     "corrections": "The numbers are confirmed from mmpose projects/rtmpose/benchmark/README.md: RTMPose-m 256x192 takes 11.06 ms with ORT on an i7-11700, and with TRT-FP16 2.29 ms on a GTX 1660Ti, 1.18 ms on an RTX 3090 and 3.35 ms on a Jetson Orin NX. RTMO-s takes 8.9 ms on a single V100 with ONNXRuntime (projects/rtmo/README.md). One correction: NVIDIA's 90-day termination right is notice given before a renewal year, not termination at any time. Also, onnxruntime-gpu needs NVIDIA CUDA/cuDNN runtime libraries, which carry NVIDIA's own licences. None of these latencies was measured on an L4."
+    }
+   ]
+  }
+ },
+ {
+  "topic": "doublestactics",
+  "file": "/tmp/claude-0/-home-user/b8ae9930-87df-5663-af9e-aa30a1da687c/scratchpad/r3/doublestactics.md",
+  "top": [
+   {
+    "name": "BWF Coach Education Coaches' Manual Level 1 (2nd ed. 2017), Ch.8 Doubles Tactics (p.148) and Ch.9 Mixed Doubles Tactics (p.170); with Level 2 serve/return analysis template",
+    "url": "https://development.bwfbadminton.com/coaches/level-2 ; L1 PDF mirror https://badminton.lv/faili/bwf_coach_education_coaches_manual_l1-2nd-edition-midres.pdf ; L2 PDF https://development.bwfbadminton.com/wp-content/uploads/2016/08/BWF_Coach_Manual_Level_2_English.pdf",
+    "licence": "(c) Badminton World Federation, All rights reserved (read from the copyright page: no reproduction or distribution without written permission). Paraphrase and cite only.",
+    "claim": "A coaching manual with no experimental numbers. It sets the rules: front-and-back is the attacking formation and side-by-side the defensive one in MD/WD. In a 'channel attack' the front player stands in midcourt on the same side as the shuttle. Defenders shift together toward the shuttle side, and the cross-court defender stands further forward. It names two rotation triggers: the rear player follows his own smash or drop, or the front player moves to the centre line. Low serves go mainly to the centre. The server covers net replies and the partner covers mid and rear court. In mixed, the woman plays front and stands on the cross-court side in defence. L2 adds a template for plotting serve and return landing spots per player and per left/right court.",
+    "plug_in": "Paraphrase each rule (with page reference) into knowledge/coaching/doubles_*.md and bind it to one computed field, e.g. channel_attack_rate, defence_shift_corr, third_shot_role_ok or third_shot_win_rate. The LLM report then cites a rule only when that field crosses a threshold. Also auto-render the L2-style serve/return dot charts."
+   },
+   {
+    "name": "Ding, Takeda, Fujii et al. 2023, Estimation of control area in badminton doubles with pose information from top and back view drone videos (Multimedia Tools and Applications), with the Drone_BD_ControlArea dataset and code",
+    "url": "https://arxiv.org/abs/2305.04247 ; https://github.com/Ning-D/Drone_BD_ControlArea ; https://doi.org/10.1007/s11042-023-16362-1",
+    "licence": "The repo has no LICENSE file, so all rights reserved (gh license=null). The data is on Google Drive with no licence stated. Using it needs the authors' permission.",
+    "claim": "Dataset: college men's doubles filmed by 2 DJI Air 2S drones (top and back views, 4K/30fps). 39 games, 14 pairs, 11 players, 1,347 rallies, with 12,658 hit and 796 drop samples. Annotations cover 4-player boxes and shuttle position and state. The two-stream model (GMM position map plus velocity, and pose GCN) feeds a U-Net and reaches L1 loss 0.094 overall (Hit 0.085, Drop 0.238). Control-area proportion correlates with score at Spearman rho 0.434 per game and 0.613 per pair. Control-area width gives rho 0.249 per game and 0.618 per pair.",
+    "plug_in": "This is the academic basis and an offline validation set for RallyIQ's coverage-gap metric, which is computed at each opponent contact from 4-player homography positions. Its recommended-position step (cluster the grid cells with probability >= 0.75 or 0.95) can drive 'where you should have stood' overlays in the report."
+   },
+   {
+    "name": "floodlight (sports tracking-data analysis library) + LaurieOnTracking (Spearman pitch-control implementation)",
+    "url": "https://github.com/floodlight-sports/floodlight ; https://github.com/Friends-of-Tracking-Data-FoTD/LaurieOnTracking",
+    "licence": "Both MIT (LICENSE text read). floodlight has 135 stars and was updated 2026-05; LaurieOnTracking has 366 stars and was last pushed 2022-11.",
+    "claim": "Confirmed in the source code. floodlight provides CentroidModel (centroid, stretch_index), NearestMateModel (distance_to_nearest_mate, team_spread), NearestOpponentModel, ConvexHullModel, and DiscreteVoronoiModel with Taki-Hasegawa and Fujimura-Sugihara arrival-time models. LaurieOnTracking implements Spearman (2018) time-to-intercept with a sigmoid arrival probability; its football defaults are vmax 5 m/s, reaction 0.7 s and tti_sigma 0.45 s. Neither library reports badminton benchmarks, so the parameters must be re-fit.",
+    "plug_in": "Set the field to a 6.10x6.70 m half-court on a 0.1 m grid. At each opponent hit, compute each partner's arrival-time and control field, giving gap_area, max_gap_location and the middle seam width where |tau1 - tau2| < 0.1 s. Take partner spacing and coordination directly from stretch_index and team_spread. MIT allows commercial use in both the Mac and server pipelines."
+   },
+   {
+    "name": "JAS-2v2: Beyond Score - A Dataset for Joint Action and Score Predictions in 2v2 Sports (NeurIPS 2026 D&B), badminton doubles subset",
+    "url": "https://github.com/AngeIine/JAS_2v2 ; https://neurips.cc/virtual/2026/poster/138978",
+    "licence": "Custom LICENSE.txt release notice: annotations are for non-commercial research and evaluation only; source video rights stay with the owners (gh: NOASSERTION). Not usable for commercial training.",
+    "claim": "Badminton doubles: 11/4 train/test matches, 628/229 rally sequences, 15,478/5,629 actions, 14 classes. Each action has boundaries, class, the acting player's court quadrant (tl/tr/bl/br, checked in data/badminton/ff_fc1.csv, 921 actions) and the serving team's win or loss. Physical descriptors are ball velocity, player velocity, target distance (landing point to next hitter) and player displacement.",
+    "plug_in": "Compute the same 'target distance' (landing point to next hitter) from RallyIQ hit events plus 4-player positions, as a measure of how much a pair is being stretched. Use the sequences only as a non-commercial benchmark and prior for serve/receive patterns and serving-team win rate."
+   },
+   {
+    "name": "Zhu, Sun, Zeng, Xu 2023, Where to serve and return in Badminton Men's Double? (arXiv:2310.18572)",
+    "url": "https://arxiv.org/abs/2310.18572",
+    "licence": "Not shown on the arXiv page fetched, so unverified and treated as all rights reserved. Cite conclusions only.",
+    "claim": "Uses data from 20 men's doubles matches and generalized logit models to predict where returns land. Most serves land near the centre line, and returns tend to land in the serving team's crossing areas. Serve direction and the receiver's footwork and grip hint at the intended return area. No percentages appear on the abstract page.",
+    "plug_in": "Use it as the baseline for RallyIQ's serve-to-return transition matrix (3x3 or 6 zones). Predict the return zone from serve landing point, receiver position and RTMO pose cues to flag predictable returns. This pairs with BWF-derived 3rd- and 4th-shot win rates."
+   },
+   {
+    "name": "SoccerCPD: Formation and Role Change-Point Detection in Soccer Matches Using Spatiotemporal Tracking Data (Kim et al., KDD 2022)",
+    "url": "https://github.com/hyunsungkim-ds/soccercpd ; https://arxiv.org/abs/2206.10926",
+    "licence": "No LICENSE file, so all rights reserved. It also depends on the R package gSeg, and the README notes rpy2 API mode fails on Apple M1.",
+    "claim": "Assigns roles frame by frame using the Bialkowski et al. (2014) role representation. It then runs two nonparametric change-point steps: FormCPD on role-adjacency sequences and RoleCPD on role permutations, separating intended formation or role changes from temporary ones. Quantitative results were not read this round.",
+    "plug_in": "Borrow the idea only. Treat doubles rotation as a permutation of {front, back} roles (by depth) or {left, right} roles (by lateral position), debounce with an HMM, and count role swaps lasting at least 2 shots as rotations. Tag each with a BWF trigger type ('rear follows own attack' or 'front player yields')."
+   },
+   {
+    "name": "BFMD: A Full-Match Badminton Dense Dataset for Dense Shot Captioning (CVSports @ CVPR 2026), plus BadmintonQA",
+    "url": "https://github.com/Ning-D/BFMD ; https://ning-d.github.io/BFMD-Dataset/ ; https://github.com/Ning-D/BadmintonQA",
+    "licence": "No LICENSE file, so all rights reserved. The README asks only for citation; videos are BWF TV copyright and not redistributed. The BadmintonQA README says annotations and code are for research use.",
+    "claim": "19 broadcast matches, 1,687 rallies and 16,751 hits. The release holds 12 MS plus 7 MD matches (2023-2024), 1,058 rallies and 11,301 shots. Doubles get hit-moment ground truth (hits_doubles/) and per-second court corners. Doubles player positions are not annotated.",
+    "plug_in": "Use only for internal regression tests of the GBM hit scorer on doubles broadcast footage. It has no 4-player positions, so it cannot supervise formations, and it cannot enter commercial training."
+   },
+   {
+    "name": "Le Mansec, Boiveau, Doron, Jubeau 2023, European singles and doubles badminton matches analysis with specific focus on pair doubles (Int J Racket Sports Sci 5(1):14-22)",
+    "url": "https://revistaseug.ugr.es/index.php/IJRSS/article/view/33244 ; https://doi.org/10.30827/ijrss.33244",
+    "licence": "Open-access journal. The specific CC terms were not shown in the fetched page and are unverified.",
+    "claim": "2016 European Championships, 7 matches in each of MS, WS, MD, WD and XD. Compared with singles and WD, MD and XD rallies were about 45% shorter, rest about 18% longer and shot frequency about 24% higher. Singles had about 40% more jumps and about 250% more lunges. A 4-zone court split showed that how court areas and strokes are shared between partners depends strongly on the doubles type (zone figures not on the abstract page).",
+    "plug_in": "Gives elite reference points, by event type, for RallyIQ's per-partner shot share, zone occupancy and shot frequency. Amateur baselines still have to come from RallyIQ's own data."
+   }
+  ],
+  "verify": {
+   "items": [
+    {
+     "name": "BWF Coach Education Coaches' Manual Level 1 (2nd ed. 2017), Ch.8 Doubles Tactics (p.148) and Ch.9 Mixed Doubles Tactics (p.170); with Level 2 serve/return analysis template",
+     "verdict": "partly",
+     "licence_checked": "L1 mirror (badminton.lv, read through WebFetch) copyright page says: 'First edition published November 2011', 'Second edition published September 2017', '(c) Badminton World Federation', 'All rights reserved', 'No part of this publication may be reproduced, distributed, or transmitted without the prior written permission of the BWF.' This matches the claim. The L2 PDF exists at the stated URL. Its front matter reads '(c) Badminton World Federation', 'First Published September 2013', '1st Edition'. The pages I could read did not show 'All rights reserved' wording for L2. Treat L2 as (c) BWF too and paraphrase/cite only.",
+     "corrections": "Confirmed: the L1 table of contents lists Module 8 (Performance Factor 3 - Tactical) with '08. Doubles Tactics' on p.148 and '09. Mixed Doubles Tactics' on p.170. Not verified: every tactical rule in the claim (front-and-back attack vs side-by-side defence, the channel-attack front-player position, defenders shifting toward the shuttle with the cross-court defender further forward, the two rotation triggers, low serves mainly to the centre, the server covering net replies while the partner covers mid and rear, and the woman at the front and on the cross-court side in mixed defence). WebFetch's PDF text stopped at about p.63 for both manuals. Direct curl to badminton.lv and bwfbadminton.com was blocked by the proxy, and the WebFetch budget ran out. The L2 serve/return landing-spot template per player and per left/right court was NOT found in L2 pp.1-63. The L2 table of contents lists Module 7 Tactics 'Match Observation' at p.85, which I could not read. The only doubles items found in L2 are on p.22: 'Describe 2 doubles formations + use them in set plays when starting rallies', plus low and flick serve accuracy targets. The development.bwfbadminton.com/coaches/level-2 page was not fetched. Before writing knowledge/coaching/doubles_*.md, someone must read pp.148-190 of L1 and p.85+ of L2 by hand and confirm each rule and its exact page."
+    },
+    {
+     "name": "Ding, Takeda, Fujii et al. 2023, Estimation of control area in badminton doubles with pose information from top and back view drone videos (Multimedia Tools and Applications), with the Drone_BD_ControlArea dataset and code",
+     "verdict": "confirmed",
+     "licence_checked": "gh search returns license=null, 6 stars, last push 2023-12-10. raw LICENSE returns 404, so there is no licence file and all rights are reserved. The README links the videos, CSVs, processed data and pretrained weights on Google Drive with no licence stated. It also says 'The dataset will be fully released soon' and invites contributions, but grants no rights. The paper only says the dataset and code are available at the repo and states no licence. The arXiv abs page shows no licence link. Commercial use needs written permission from the authors.",
+     "corrections": "All numbers match the arXiv PDF: 39 games, 14 pairs, 11 players, 1,347 rallies, 12,658 hit and 796 drop samples. Two DJI Air 2S drones, 4K (3840x2160), 30 fps, college-club men's doubles. Table 1 'Full' model L1 loss: Hit 0.085, Drop 0.238, All 0.094. Control-area proportion vs score: rho 0.434 per game, 0.613 per pair. Control-area width: rho 0.249 per game, 0.618 per pair. All p<0.05. Small fixes: (1) The paper never names 'Spearman'. It reports rank 'monotonic correlation' rho, so cite it as 'rank correlation (rho)'. (2) The shuttle status has 5 labelled types: Flying (printed 'Frying'), Hit, Fault, Drop, Misjudge. (3) The pose GCN is described as graph convolution only in the abstract. The method section just lists player poses as stream-2 input to a two-stream network feeding a 3-layer U-Net. (4) Per the README, boxes and shuttle position exist only for the top view. Shuttle position is labelled only for the hit/drop samples used in the study, and poses are not in the released CSVs, so they must be re-estimated. (5) The recommended-position step uses P_c >= 0.75 or >= 0.95 with the 5 nearest grid locations, then hierarchical clustering that keeps the largest cluster. arXiv authors: Ning Ding, Kazuya Takeda, Wenhui Jin, Yingjiu Bei, Keisuke Fujii. arXiv v3 is dated 2023-10-26. DOI 10.1007/s11042-023-16362-1."
+    },
+    {
+     "name": "floodlight (sports tracking-data analysis library) + LaurieOnTracking (Spearman pitch-control implementation)",
+     "verdict": "confirmed",
+     "licence_checked": "Both LICENSE files read: MIT, 'Copyright (c) 2021 floodlight-sports' and 'Copyright (c) 2021 Friends-of-Tracking-Data-FoTD'. gh metadata: floodlight MIT, 135 stars, pushed 2026-05-04 (PyPI 1.2.0 was released the same day and is also MIT). LaurieOnTracking MIT, 366 stars, pushed 2022-11-03. Commercial use is allowed if the copyright and permission notice is kept in the distributed Mac and server builds.",
+     "corrections": "Every claimed class and method is in floodlight main. geometry.py has CentroidModel.centroid/stretch_index, NearestMateModel.distance_to_nearest_mate/team_spread (Frobenius norm), NearestOpponentModel.distance_to_nearest_opponent, and ConvexHullModel.convex_hull_area. space.py has DiscreteVoronoiModel with _taki_hasegawa_arrival_time and _fujimura_sugihara_arrival_time. I also confirmed these are in the released 1.2.0 wheel, not only on main. Metrica_PitchControl.py defaults: max_player_speed 5.0, reaction_time 0.7, tti_sigma 0.45, plus the sigmoid intercept probability (Spearman 2018 Eq.4). Other defaults also need refitting: max_player_accel 7, lambda_att/def 4.3, kappa_def 1 (the paper uses 1.72), and a constant straight-line average_ball_speed of 15 m/s, which does not suit shuttle flight. Neither repo mentions badminton. The 6.10 x 6.70 m half-court matches badminton doubles court dimensions."
+    },
+    {
+     "name": "JAS-2v2: Beyond Score - A Dataset for Joint Action and Score Predictions in 2v2 Sports (NeurIPS 2026 D&B), badminton doubles subset",
+     "verdict": "partly",
+     "licence_checked": "LICENSE.txt is a 'JAS-2v2 Release Notice': the annotation package is 'intended for non-commercial research and evaluation use unless superseded by a future official public license'. gh reports NOASSERTION. The claim misses that the same notice says a platform-specific licence 'should be treated as authoritative', and the repo's metadata.json (Croissant) points to a Kaggle release (kaggle.com/datasets/raina0617/jas2v2, published 2026-05-04). That release declares 'Database: Open Database, Contents: (c) Original Authors' with an ODbL 1.0 URL. Kaggle could not be checked directly: curl was blocked, and WebFetch showed no licence. So the licence is conflicting: ODbL for the database, copyright kept by the authors on the contents, and a non-commercial notice on GitHub. Video rights stay with the broadcasters. Keep it out of commercial training unless the authors clarify in writing.",
+     "corrections": "The README confirms the paper's badminton figures: 11/4 matches, 628/229 sequences, 15,478/5,629 actions, 14 classes. It also confirms the descriptors BV, PV, TD ('distance between the estimated ball landing point and the position of the subsequent action executor') and PD (start-to-end displacement), and it warns that TD leaks future information in online prediction. But the public GitHub annotations do NOT reproduce these numbers. data/badminton has 15 game files (ff_fc1-5, fm_ys1-5, mm_lw1-5), split 12 train / 3 test in splits/, not 11/4. They contain 12,590 actions and 1,334 rallies (counted from first=1). The labels are essentially 4 classes (fh 5,327, bl 2,964, bh 2,352, fl 1,462, plus trailing-space and typo variants), not 14. ff_fc1.csv does have 921 actions with tl/tr/bl/br quadrants (tr 240, br 235, bl 225, tl 221). However, 'score' is a per-action 0/1 column with about one 1 per rally, not a clean rally-level serving-team win/loss label. fm_ys5 has only 4 positives in 106 rallies, so the column is noisy. Columns are name, start, end, position, first, score, with timestamp-style times. No TD/PD/BV/PV values ship in these CSVs. The file prefixes (ff/fm/mm) suggest the subset mixes women's, mixed and men's doubles; this is my inference and is not stated. The README calls the venue 'NeurIPS 2026 - Evaluations and Datasets', not D&B. The claimed poster URL neurips.cc/virtual/2026/poster/138978 resolves to the same title and authors (Yuting Wang et al.). The README's link is the /loc/atlanta/ variant."
+    },
+    {
+     "name": "Zhu, Sun, Zeng, Xu 2023, Where to serve and return in Badminton Men's Double? (arXiv:2310.18572)",
+     "verdict": "confirmed",
+     "licence_checked": "The arXiv abs page (WebFetch) shows no licence link, only the PDF. There is no comments field and no journal ref. Single version v1, submitted 2023-10-28. With no CC licence shown, arXiv's default non-exclusive distribution licence applies, so treat it as all rights reserved and cite conclusions only. Caveat: the page was read through a summarizer, not raw HTML.",
+     "corrections": "The abstract matches. Authors: Xuelin Zhu, Yu Sun, Yumin Zeng, Cong Xu. 'data extracted from 20 badminton matches' (the paper is men's-doubles focused). 'most services land near the center-line'. 'returns tend to land in the crossing areas of the serving team's court'. 'Using generalized logit models, we are able to predict the return landing area'. 'the footwork and grip of the receiver could indicate his intended return landing area', and service direction also helps. One more abstract finding was omitted: servers tend to intercept in specific areas depending on their serving position. Useful for the third-shot model. No percentages appear on the abstract page."
+    },
+    {
+     "name": "SoccerCPD: Formation and Role Change-Point Detection in Soccer Matches Using Spatiotemporal Tracking Data (Kim et al., KDD 2022)",
+     "verdict": "confirmed",
+     "licence_checked": "gh license=null, 39 stars, pushed 2026-07-20. raw LICENSE returns 404, so all rights are reserved. The README notes the full dataset cannot be shared; only the sample match 17985.ugp is available, on Google Drive. Dependency licences: the R package gSeg is 'License: GPL (>= 2)' (CRAN GitHub mirror DESCRIPTION, v1.2-1). requirements.txt pins rpy2==3.4.5, which as far as I know is also GPL, though I did not re-check it this round. Running the original code inside a shipped product would bring in GPL obligations, so a clean-room reimplementation of the idea is the right call.",
+     "corrections": "The README confirms the method: frame-by-frame role assignment using Bialkowski et al. (2014), then two-step nonparametric change-point detection (Song and Chen, g-segmentation via gSeg). FormCPD runs on role-adjacency matrix sequences and RoleCPD on role-permutation sequences. It distinguishes tactically intended changes from temporary ones. The README says the M1 chip 'does not support binaries for rpy2's API mode in Python, raising a memory error' (Python 3.8, R 3.6.0). Minor: the README BibTeX lists year 2023 for the KDD 2022 (28th SIGKDD) paper, pp.3146-3156, DOI 10.1145/3534678.3539150. The arXiv 2206.10926 page was not re-fetched because the budget ran out."
+    },
+    {
+     "name": "BFMD: A Full-Match Badminton Dense Dataset for Dense Shot Captioning (CVSports @ CVPR 2026), plus BadmintonQA",
+     "verdict": "partly",
+     "licence_checked": "BFMD: gh license=null, 8 stars, pushed 2026-08-02. raw LICENSE returns 404, and the README has no licence section, only a citation request (Ding, Fujii, Tamaki, CVPRW 2026, pp.9909-9918). It says videos are not redistributed and 'Video copyright belongs to BWF TV; do not redistribute.' BadmintonQA: gh license=null, 0 stars, raw LICENSE returns 404. The README section 'License and citation' says 'Annotations and code are released for research use', with BWF TV holding video copyright. Both are all rights reserved, research use only, and not for commercial training. The ning-d.github.io dataset page was blocked by the proxy and not checked.",
+     "corrections": "Confirmed: 19 broadcast matches, 20+ hours, 1,687 rallies and 16,751 hit events in the paper. The released package has 12 men's singles matches from four 2025 BWF World Tour events (Indonesia, Malaysia, China Open, All England) plus 7 men's doubles matches (2023-2024), totalling 1,058 rallies and 11,301 shots. Video spec is 1280x720 at 30 fps. Correction: per-second court corners for doubles are NOT confirmed. court_perframe/ (~1 Hz corners with valid/refit/no_court flags) is described generically. The doubles section says doubles have hits_doubles/ manual timeline ground truth with generic labels only (hit, bounce, net_hit, plus rally/replay intervals), no shot types, and 'No other annotation categories yet'. Player boxes and poses are Top/Bottom singles tracks only, so doubles player positions are indeed not annotated. BadmintonQA: 533 four-choice questions over the same 19 matches, accepted at MMSports 2026."
+    },
+    {
+     "name": "Le Mansec, Boiveau, Doron, Jubeau 2023, European singles and doubles badminton matches analysis with specific focus on pair doubles (Int J Racket Sports Sci 5(1):14-22)",
+     "verdict": "partly",
+     "licence_checked": "The claim is wrong to leave this unresolved. The University of Granada repository record (digibug handle 10481/91731, full record via WebFetch) gives dc.rights 'Attribution-NonCommercial-NoDerivatives 4.0 Internacional' and dc.rights.uri http://creativecommons.org/licenses/by-nc-nd/4.0/. That is CC BY-NC-ND 4.0: no commercial reuse of the text or figures and no derivatives. Citing facts and figures with attribution is fine; do not reproduce tables or zone figures in the product. The journal page itself (revistaseug.ugr.es) was blocked by the proxy and the WebFetch budget ran out, so the licence badge there was not seen directly.",
+     "corrections": "The abstract, via the repository record, confirms: 7 matches from the 2016 European Championships. MD and XD rallies about 45% shorter, rest between rallies about 18% longer, shot frequency about 24% higher. Singles had about 40% more jumps and about 250% more lunges. Partner spatial and stroke distribution 'depended largely on the type of doubles'. Not verified: (1) '7 matches in each of MS, WS, MD, WD and XD' (the abstract only says seven matches); (2) the comparison group 'singles and WD' (the summary did not name it); (3) the '4-zone' court split. Unverified and possibly wrong: the DOI 10.30827/ijrss.33244. A web search for it returned no matches, and the repository record lists no DOI, only hdl.handle.net/10481/91731. Use the handle or the journal URL until the DOI is confirmed. Also, the repository citation field gave the title of a sibling paper by the same authors ('Double Analysis During High-Level Badminton Matches: Different Activities Within The Pair?', digibug 10481/91128). Confirm which title belongs to vol 5(1) pp.14-22 before citing."
+    }
+   ]
+  }
+ },
+ {
+  "topic": "coachknowledge",
+  "file": "/tmp/claude-0/-home-user/b8ae9930-87df-5663-af9e-aa30a1da687c/scratchpad/r3/coachknowledge.md",
+  "top": [
+   {
+    "name": "Santiano, Ison, Emmerson, Colyer 2025 - Using markerless motion analysis to quantify sex and discipline differences in external mechanical work during badminton match play (J Sports Sci 43(12):1158-1166, hosted by BWF)",
+    "url": "https://development.bwfbadminton.com/wp-content/uploads/2025/05/Using-markerless-motion-analysis-to-quantify-sex-and-discipline-differences-in-external-mechanical-work-during-badminton-match-play.pdf (DOI 10.1080/02640414.2025.2489863)",
+    "licence": "CC BY. The PDF says 'Open Access ... Creative Commons Attribution License' and '(c) 2025 The Author(s)'. The fetched text showed no version number.",
+    "claim": "University-level players (14 men, 14 women; 9 singles and 6 doubles matches; 8 cameras at 200 Hz; markerless capture). Per-point means: rally length MS 6.50 s, MD 5.37 s, WS 5.59 s, WD 5.89 s. Rest about 8.7-9.1 s. Work:rest 0.62-0.73. Shots per second MS 0.97, MD 1.10, WS 0.80, WD 1.01. Lunges per point MS 0.90, MD 0.33, WS 0.53, WD 0.24. Distance per point MS 9.54 m, WD 4.55 m (the source's confidence intervals for MD and WS distance are misprinted). Singles involve more mechanical work than doubles (ES 0.44) and men more than women (ES 0.60).",
+    "plug_in": "This is the closest-to-amateur source that gives norms split by singles/doubles and by sex. Put its table into an evidence card under knowledge/coaching/evidence/ as structured norms. Use it to benchmark match.rally_dur.mean_s, match.tempo.interval_mean_s and {pid}.move.per_rally_m, and as the default target band for amateur users, labelled 'university-level'."
+   },
+   {
+    "name": "Gomez, Leicht, Rivas, Furley 2020 - Long rallies and next rally performances in elite men's and women's badminton (PLoS ONE 15(3):e0229604)",
+    "url": "https://researchonline.jcu.edu.au/63416/1/Gomezetal_RallyBadminton_2020.pdf (DOI 10.1371/journal.pone.0229604)",
+    "licence": "CC BY. The article says '(c) 2020 Gomez et al. ... Creative Commons Attribution License, unrestricted use ... provided the original author and source are credited'.",
+    "claim": "Elite 2015 Super Series and World Championships: 60 men's singles matches (4,475 rallies) and 60 women's singles matches (4,490 rallies). Regular rallies: men 6.3 +/- 3.1 s and 6.8 strokes; women 6.5 s and 6.1 strokes. Cluster-derived long rallies: men 14-72 strokes / 13-79 s, women 11-52 strokes / 11-56 s; about 19.4% of men's rallies. Time between strokes about 0.90-0.96 s for men and about 1.0 s for women. Rest after a long rally (median) about 23-33 s. In one men's cluster, server unforced errors rose from 10.0% to 23.1% in the next rally.",
+    "plug_in": "Gives cited boundaries for the long-rally buckets in match.rally_len.buckets, and an elite reference for tempo (pid.tempo.given_s/prep_s) at 0.9-1.0 s per stroke. It also supports the existing rule on the gap in win rate between long and short rallies with fatigue and focus advice."
+   },
+   {
+    "name": "Shishido & Nishijima 2025 - Characteristics of split-step skills of the world's top athletes in badminton (PLoS ONE 20(1):e0316632)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11698525/ (DOI 10.1371/journal.pone.0316632)",
+    "licence": "CC BY ('permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited'; the fetched summary gave the version as 4.0).",
+    "claim": "Top 4 men's singles players at the 2023 World Championships, 7 matches, BWF broadcast video split at 30 fps, fixed overhead camera. Time from the split-step at the opponent's hit (to the forehand rear court) to the first foot leaving the ground: 0.24 +/- 0.06 s, 0.24 +/- 0.03 s and 0.25 +/- 0.04 s. Overall mean 0.25 s, with no difference between players.",
+    "plug_in": "It uses the same measurement setup as RallyIQ (30-60 fps video). Add {pid}.footwork.split_react_s, from the opponent-hit frame (GBM hit detector) to the first ankle lift-off (RTMO). Use 0.25 s as the elite reference and flag slow starts, for example over 0.4 s. Then retrieve notes tagged split_step. At 30 fps the quantisation error is +/-0.033 s, so 60 fps is preferred."
+   },
+   {
+    "name": "Lam et al. 2020 - Biomechanics of lower limb in badminton lunge: a systematic scoping review (PeerJ 8:e10300)",
+    "url": "https://peerj.com/articles/10300 (DOI 10.7717/peerj.10300)",
+    "licence": "CC BY ('unrestricted use, distribution, reproduction and adaptation in any medium and for any purpose provided that it is properly attributed').",
+    "claim": "20 studies, 314 participants. About 52.2 half-lunges plus 46.1 forward lunges per match, more than 15% of game time. Lunge impact up to 2.5 times body weight. Achilles tendon load 6-12 times body weight and patellar tendon about 5 times. Knee and ankle account for 63-92% of injuries (cited from Herbaut 2018). Professionals show lower horizontal ground-reaction force and loading rate than amateurs and shorter contact. Professionals load the medial forefoot and hallux; amateurs load the lateral forefoot, which may indicate inverted landing and ankle-sprain risk. The backhand forward lunge has the highest plantar load. A step-in lunge is more efficient than a hop lunge.",
+    "plug_in": "Grounding for lunge-count and lunge-quality rules from RTMO hip/knee/ankle angles: knee-over-toe alignment cues on backhand forecourt lunges, and fatigue cues when lunge depth or recovery drops late in a match. Risk hints only, never a diagnosis."
+   },
+   {
+    "name": "Stepper, Hecksteden, Stagge, Faude, Donath 2025 - Systematic review on badminton injuries: incidence, characteristics and risk factors (BMJ Open Sport Exerc Med 11(1):e002127)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11781153/ (DOI 10.1136/bmjsem-2024-002127)",
+    "licence": "CC BY-NC 4.0 ('Re-use permitted under CC BY-NC. No commercial re-use.'). A commercial RallyIQ may state the facts with a citation but must not reproduce the text or tables.",
+    "claim": "21 studies (the abstract says 19). Mostly 1-4 injuries per 1,000 h (up to about 7); elite-only studies 3.4-5 per 1,000 h; 0.09-1.09 injuries per player per year. One amateur cohort (mean age about 50) had 0.13 per 1,000 h. Lower limb is the most affected region in every study (41-92%). Overuse 25-74%; strains 11-64%; sprains 10-61%. Prior injury predicts recurrence (51% recurrent in one study). Elite players have more below-knee injuries than recreational players (58% vs 45%). Singles is slightly riskier than doubles. Injuries peak in January and August, after breaks.",
+    "plug_in": "Safety hints in the physical-load section: flag sudden jumps in move.distance_m, lunge count or matches played against the user's own recent baseline, and advise easing back in after layoffs. Attach it as an evidence card next to the injury_prevention notes, with a 'not a diagnosis' disclaimer."
+   },
+   {
+    "name": "BWF Coach Education Coaches' Manual Level 1 (2nd ed) / Level 2 (1st ed, 2013) + BWF Coaching Framework (also adopted by USA Badminton)",
+    "url": "https://development.bwfbadminton.com/wp-content/uploads/2016/08/BWF_Coach_Manual_Level_2_English.pdf ; https://development.bwfbadminton.com/?p=61 ; https://usabadminton.org/usa-badminton-adopts-bwf-coach-certification-programs/",
+    "licence": "All rights reserved. The Level 2 manual is marked '(c) Badminton World Federation, First Published September 2013, 1st Edition'. The Level 1 page only says it is free to download. No open licence was found. Do not use third-party mirrors such as Scribd or badminton.lv.",
+    "claim": "Few numbers: shuttles struck at 'over 300 km/h' at the top level; training load = volume x intensity on an RPE 1-10 scale; blocked practice in 15-30 minute segments; age stages 6-9, 8-13, 11-16, 15-19 and 17+. The movement model on p.22 is split-step, then travel, then lunge or jump, then recovery with knee and foot aligned.",
+    "plug_in": "The authoritative source for terms and technique models, not for numeric norms. Align the taxonomy aspects (split_step, lunge, recovery) to BWF's start / travel / hit / recover phases, and cite by page with paraphrase only."
+   },
+   {
+    "name": "Guo et al. 2025 - Using Inertial Measurement Units to Quantify External Load in Men's Singles Badminton Matches (JSSM 24:901-909)",
+    "url": "https://jssm.org/jssm-24-901.xml-Fulltext (DOI 10.52082/jssm.2025.901)",
+    "licence": "CC BY-NC-ND 4.0, plus a JSSM site footer forbidding reproduction without written permission. Cite facts and numbers only.",
+    "claim": "18 national-level men's singles players, 55 matches / 110 sets, Catapult IMU at 100 Hz. Per set: 703.6 m covered, PlayerLoad 74.06, 62.35 changes of direction (45.77 left / 16.57 right), 22.64 accelerations, 15.44 decelerations, 21.58 jumps. Set winners covered about 135 m less (p = 0.02) and made fewer explosive efforts and changes of direction.",
+    "plug_in": "Directly supports the existing advice.py rule that flags a player who runs 25% or more per rally than the opponent ('winners move less; extra running means being moved around'). Compare only the relative you-vs-opponent figure, because video 2D distance differs from IMU distance."
+   },
+   {
+    "name": "Phomsoupha & Laffaye 2014 - Shuttlecock velocity during a smash stroke in badminton evolves linearly with skill level (Comput Methods Biomech Biomed Eng 17(S1):140-141)",
+    "url": "https://doi.org/10.1080/10255842.2014.931550",
+    "licence": "Publisher copyright: the PDF shows '(c) 2014 Taylor & Francis'. Cite numbers only and do not host the worldbadminton.com copy.",
+    "claim": "77 players in 6 levels by French federation ranking (elite 8, B 7, C 13, D 23, novice 15, untrained 11). Radar at 250 Hz; best 3 of 15 on-target smashes. Smash speed 24.44-81.66 m/s (about 88-294 km/h); +138% from untrained to elite; every pair of levels differs (F(5,71) = 86.79). Shuttle speed halves within 0.05 s and falls to about one fifth by 0.25 s. Per-level means are given only in a figure.",
+    "plug_in": "Explains why video-estimated smash speed (TrackNet plus homography at 30 fps) will sit well below radar initial speed. Report smash speed as relative level or progress against the user's own history, not as km/h compared with literature, unless calibrated at 60 fps with first-frame extrapolation."
+   }
+  ],
+  "verify": {
+   "items": [
+    {
+     "name": "Santiano, Ison, Emmerson, Colyer 2025 - markerless external mechanical work, J Sports Sci 43(12):1158-1166 (BWF-hosted PDF)",
+     "verdict": "partly",
+     "licence_checked": "Read the BWF-hosted PDF through WebFetch; curl to bwfbadminton.com got a proxy 403. It is the Taylor & Francis typeset version ('Published online: 10 Apr 2025'). The licence sentence reads 'Open Access ... Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0/)'. The copyright line reads '(c) 2025 The Author(s). Published by Informa UK Limited, trading as Taylor & Francis Group'. So the licence is CC BY 4.0: the version is given by the URL, and the claim's 'no version number' is wrong. Authors, volume, issue, pages and DOI match.",
+     "corrections": "Every Table 2 number the claim quotes matches. These are estimated marginal means per point, from 30 points analysed per match. Rally 6.50/5.37/5.59/5.89 s; rest 8.85/8.71/9.07/8.69 s; work:rest 0.67/0.66/0.62/0.73; shots per second 0.97/1.10/0.80/1.01; lunges 0.90/0.33/0.53/0.24; distance MS 9.54 m and WD 4.55 m; ES 0.44 (discipline) and 0.60 (sex, positive work). Other details match: 14 men and 14 women; 9 singles and 6 doubles matches; 8 cameras at 200 Hz. CORRECTIONS: (1) Playing level. The abstract says 'competitive (University to national level)', and 22 of the 28 players met McKay tier 3 (highly trained/national level). Calling them 'university-level' or 'closest-to-amateur', and using them as the default amateur target band, overstates how amateur they are. Label them 'university-to-national (mostly tier 3)'. (2) The markerless pipeline is a pretrained HRNet with Needham et al. 3D reconstruction and OpenSim (Rajagopal model), not a commercial system. (3) The distance misprint is a swap. The MD CI (5.92-8.32) is centred exactly on 7.12, and the WS CI (4.03-6.57) is centred exactly on 5.30. So either the CIs or the means are swapped between MD (printed 5.30) and WS (printed 7.12). Do not use either value."
+    },
+    {
+     "name": "Gomez, Leicht, Rivas, Furley 2020 - Long rallies and next rally performances, PLoS ONE 15(3):e0229604",
+     "verdict": "partly",
+     "licence_checked": "Read the JCU PDF and the journals.plos.org article page through WebFetch. Both say '(c) 2020 Gomez et al.' and 'open access ... Creative Commons Attribution License ... unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited' (CC BY 4.0). The licence claim is confirmed.",
+     "corrections": "Confirmed: 2015 Super Series and World Championships; 60 men's and 60 women's singles matches (4,475 and 4,490 rallies). Regular rallies: men 6.3 +/- 3.1 s and 6.8 +/- 3.4 strokes; women 6.5 +/- 3.1 s and 6.1 +/- 3.2 strokes. Long rallies: men 13-79 s / 14-72 strokes, women 11-56 s / 11-52 strokes. CORRECTIONS: (1) The paper contradicts itself on how common long rallies are. The Results say 19.4% (men) and 16.5% (women); the Sample/Methods say 24.5% and 19.6%. Cite it as about 19-25%. (2) The claim that server unforced errors rose from 10.0% to 23.1% is wrong on two counts. The text says 'more points won via unforced errors when serving' (men's cluster 5, AR = 3.2), which means points won through the opponent's errors, not errors made by the server. Table 7 also puts 10.0% to 23.1% (16 to 37 points) in the RECEIVING unforced-error row; the serving row is 19.4% to 20.6% (AR 0.3, no meaningful difference). Text and table disagree, so do not encode this as a rule. (3) Time between strokes comes only from cluster medians for long rallies and the rallies that follow them, not from all rallies: men 0.89-0.96 s, women 0.99-1.03 s. (4) Rest time is defined as the end of a rally to the next serve. Medians after long rallies are 22.84-33.28 s for men and 24.14-31.30 s for women, so 'about 23-33 s' is fine."
+    },
+    {
+     "name": "Shishido & Nishijima 2025 - split-step skills of top badminton athletes, PLoS ONE 20(1):e0316632",
+     "verdict": "partly",
+     "licence_checked": "Read the PMC page through WebFetch; curl got a proxy 403. It says '(c) 2025 Shishido, Nishijima' and 'Creative Commons Attribution License', and the licence link points to CC BY 4.0. The licence claim is confirmed.",
+     "corrections": "Confirmed: 2023 BWF World Championships men's singles; 7 matches (final, 2 semi-finals, 4 quarter-finals); official BWF videos split at 30 fps; fixed bird's-eye-view camera. The measure runs from the split-step at the opponent's hit to the first foot leaving the ground, for movement to the forehand rear court. Per-player values are 0.24 +/- 0.06, 0.24 +/- 0.03 and 0.25 +/- 0.04 s, and the abstract gives an average of 0.25 s. CORRECTIONS: (1) The top 4 players were selected, but only 3 were analysed (VITI, NARA, PRAN); ANTO was excluded for having too few scenes. (2) The 'no difference between players' result is reported as F(2,145) = 3.06, p = 0.40. That pair is inconsistent: F = 3.06 on those degrees of freedom gives p of about 0.05. Treat that inference as unreliable. (3) The source states a frame interval of 0.03 s, and the SDs (0.03-0.06 s) are about 1-2 frames, so the measure is coarse. The 0.4 s slow-start threshold in the plug-in is RallyIQ's own and does not come from the paper."
+    },
+    {
+     "name": "Lam et al. 2020 - Biomechanics of lower limb in badminton lunge: systematic scoping review, PeerJ 8:e10300",
+     "verdict": "confirmed",
+     "licence_checked": "Read peerj.com/articles/10300 through WebFetch. It says '(c) 2020 Lam et al.' and 'open access ... Creative Commons Attribution License, which permits unrestricted use, distribution, reproduction and adaptation in any medium and for any purpose provided that it is properly attributed' (CC BY 4.0). The licence claim is confirmed. The authors are Lam, Wong and Lee (PolyU); the page gives only 'Lam et al.' and screener initials DWCW, WKL, WCCL.",
+     "corrections": "Confirmed: 20 articles with 314 participants (264 male, 50 female); 52.2 half lunges and 46.1 forward lunges per match, over 15% of game time; impact up to 2.5 x body weight; Achilles tendon 6-12 x BW and patellar tendon 5 x BW. The 63-92% knee/ankle figure is cited from Herbaut, Delannoy & Foissac 2018 and is worded as 'injury risks at knee and ankle joints, with incidence rates from 63% up to 92%'. Professionals show smaller peak horizontal (and vertical) GRF, lower loading rates and shorter contact time. Professionals load the medial forefoot and hallux; amateurs load the lateral forefoot and lesser toes. The review says lateral loading 'might indicate an inverted ankle landing posture' with ankle-sprain risk, citing Shariff 2009. Two nuances: the backhand forward lunge is 'suggested to be the most critical' (Hong 2014), but the review also names forehand and backhand forward lunges as the two critical directions. The step-in lunge is more energy-efficient, but the hop lunge gives higher joint power for quicker movement, so it is a trade-off and not simply worse."
+    },
+    {
+     "name": "Stepper, Hecksteden, Stagge, Faude, Donath 2025 - Systematic review on badminton injuries, BMJ Open Sport Exerc Med 11(1):e002127",
+     "verdict": "partly",
+     "licence_checked": "Read the PMC page through WebFetch. It says 'Creative Commons Attribution Non Commercial (CC BY-NC 4.0)' and 'Re-use permitted under CC BY-NC. No commercial re-use.' The licence claim is confirmed. The restriction for commercial RallyIQ (state facts with a citation; do not reproduce text or tables) is appropriate.",
+     "corrections": "Confirmed: 21 publications in the Results against 19 in the Abstract and Limitations; 1-4 injuries per 1,000 h; elite-only studies 3.4-5 per 1,000 h; 0.09-1.09 injuries per player per year. Also confirmed: lower extremities most affected in all included studies (41-92%), though one study gave no figures; overuse 25-74%, strains 11-64%, sprains 10-61%; 51% recurrent (128/253, Yung et al.); below-knee 58% elite vs 45% recreational. CORRECTIONS: (1) The review's text calls the 0.13 per 1,000 h cohort 'senior elite players with an average age of 50.2 years' and treats it as the exception among the five elite-only studies. Only the reference title (Marchena-Rodriguez) says 'amateur', so do not cite it simply as an amateur norm. (2) The maximum is 7.4 per 1,000 h (Yung et al., elite seniors aged 24.2); the introduction gives 'up to 7'. (3) 'Singles slightly riskier' comes from only two studies and is described as 'tendencies'. (4) The January and August peaks come from one study (Guermont et al.) with very small counts (n = 6, 17.1% and n = 7, 20%). They are linked to returning after breaks, so they are weak evidence."
+    },
+    {
+     "name": "BWF Coach Education Coaches' Manual Level 1 (2nd ed) / Level 2 (1st ed, 2013) + BWF Coaching Framework (USA Badminton adoption)",
+     "verdict": "partly",
+     "licence_checked": "Read the Level 2 PDF through WebFetch (both parts, offset 100000). It has '(c) Badminton World Federation', 'First Published September 2013' and '1st Edition' as separate lines, plus 'PHOTO CREDIT: BWF/BADMINTONPHOTO'. It gives no licence or reproduction terms, only that materials 'can be downloaded from the BWF website'. The ?p=61 page says only 'The manual, which is FREE to download', with no licence; it does not state the edition, and no download link could be fetched. 'All rights reserved / no open licence' therefore stands. Level 1 '2nd ed' was confirmed only by a third-party mirror's file name, which was not used.",
+     "corrections": "Confirmed in Level 2: 'shuttles being struck at over 300 km/h' (Module 1); 'Activity load is effectively activity volume x activity intensity' (Module 2, p.18); blocked practice 'e.g. 15-30 minutes' (p.29); age stages on p.52, named Mid-childhood 6-9, Late childhood 8-13, Puberty 11-16, Young adult 15-19, Adult 17+ (a 'When to Coach' model, not called LTAD stages). CORRECTIONS: (1) The RPE text says 'Borg's RPE scale of 1-10' but the table runs from 0 to 10. (2) Page 22 has no movement model of split-step, then travel, then lunge/jump, then recovery. It is a 'Sample Coaching Tool' checklist: 'dynamic split step', 'Lunge/recover with good range of movement + knee/foot alignment', 'Jump diagonally backwards - strike - land + move off under control'. The word 'travel' does not appear. (3) The Level 2 text has no start/travel/hit/recover phase model; its stroke phases are PREPARE / BACKSWING / FORWARD SWING / FOLLOW THROUGH. The taxonomy mapping to 'BWF start/travel/hit/recover' is unverified, so do not attribute those phase names to BWF. (4) The USA Badminton page (30 Jul 2020) says USAB adopted 'BWF coach certification and ShuttleTime program'; it does not mention a 'Coaching Framework'. A separate BWF-Coaching-Framework.pdf exists (development.bwfbadminton.com/wp-content/uploads/2025/04/) but was not checked."
+    },
+    {
+     "name": "Guo et al. 2025 - IMUs to quantify external load in men's singles badminton, JSSM 24:901-909",
+     "verdict": "partly",
+     "licence_checked": "Read jssm.org/jssm-24-901.xml-Fulltext through WebFetch (twice); curl got a proxy 403. The text says 'This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License', but both the badge and the text link point to https://creativecommons.org/licenses/by/4.0/ (CC BY 4.0). The footer says 'JSSM | Copyright 2001-2026 | All rights reserved' and 'It is forbidden the total or partial reproduction of this web site and the published materials ... without the previous written permission of the JSSM'. The licence is internally inconsistent. Treating it as the most restrictive (NC-ND plus permission) and citing facts only is the correct, safe reading.",
+     "corrections": "Confirmed: Guo, Jiang, Liu, Yang, Qin, Jiang, Bao, Dai, Liu; 18 'highly trained/national level' players; 110 sets from 55 matches; Catapult Vector S7 at 100 Hz. Per-set means are 703.6 m, PlayerLoad 74.06 au, 62.35 changes of direction (45.77 left / 16.57 right), 22.64 accelerations, 15.44 decelerations, 21.58 jumps. Set winners covered less distance (ED -134.84 m [-248.99, -17.01], p = 0.02), with fewer explosive efforts (ED -19.75, p = 0.002) and fewer changes of direction (ED -21.02, p = 0.003). IMPORTANT CAVEAT FOR THE PLUG-IN: the effect reverses in close sets. With a 0-5 point gap, winners made MORE explosive efforts (+20.56%, adjusted p = 0.0412) and more changes of direction (+19.53%, adjusted p = 0.0499). Only in sets with a gap over 10 points were winners lower (explosive efforts -35.62%, changes of direction -32.73%). The 'winners move less' rule should depend on the score gap, or be caveated, and not be applied to tight sets. The figures are per set, not per rally."
+    },
+    {
+     "name": "Phomsoupha & Laffaye 2014 - Shuttlecock velocity during a smash evolves linearly with skill level, Comput Methods Biomech Biomed Eng 17(S1):140-141",
+     "verdict": "confirmed",
+     "licence_checked": "doi.org and tandfonline.com both returned client_error to WebFetch (publisher blocks bots), so the DOI landing page itself could not be fetched. The bibliographic details and copyright were checked on the worldbadminton.com copy, which prints the DOI 10.1080/10255842.2014.931550 and '(c) 2014 Taylor & Francis' (extracted as 'q 2014 Taylor & Francis'). The SPONET record confirms journal, vol 17, Suppl 1, pp. 140-141, 2014, Taylor & Francis. No open licence was found, so 'publisher copyright; cite numbers only; do not host the worldbadminton copy' stands.",
+     "corrections": "All numbers confirmed: 77 players (elite 8 = top and A-ranked; B 7; C 13; D 23; novice 15 = unranked; untrained 11 = non-players) on the FFBad ranking; Stalker Doppler radar at 250 Hz, 3 m behind the player; 15 successful forehand smashes with the best 3 averaged; 24.44-81.66 m/s (about 88-294 km/h); about +138% from untrained to elite; F(5,71) = 86.79, p < 0.0001, with every pair of levels differing and no plateau; speed halves after about 0.05 s and falls to about one fifth by 0.25 s; per-level means appear only in Figure 1. Note that this is a two-page congress abstract in a journal supplement, not a full peer-reviewed article, so weight it accordingly."
+    }
+   ]
+  }
+ }
+]

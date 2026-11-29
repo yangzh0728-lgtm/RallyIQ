@@ -1,0 +1,516 @@
+[
+ {
+  "topic": "llmeval",
+  "top": [
+   {
+    "name": "Aberdeen sports data-to-text accuracy protocol (Thomson, Reiter, Sundararajan, CSL 2023; Accuracy Shared Task; plus Sundararajan et al. 'Input Matters', INLG 2025)",
+    "url": "https://github.com/ehudreiter/accuracySharedTask ; https://abdn.elsevierpure.com/en/publications/evaluating-factual-accuracy-in-complex-data-to-text ; https://arxiv.org/abs/2510.21034",
+    "licence": "accuracySharedTask: CC0-1.0 (LICENSE file read). nba-input-matters repo has no LICENSE, so all rights reserved (data is on Google Drive).",
+    "claim": "6 error categories: NAME, NUMBER, WORD, CONTEXT, NOT_CHECKABLE, OTHER. Neural NBA summaries had 16.8-24.3 errors per text; human-written texts had 4.83. The best automatic checker reached recall 0.691 / precision 0.756 and caught no CONTEXT or NOT_CHECKABLE errors. Annotation cost was about US$30 per 300-word text with 3 annotators. In the 2025 study (180 LLM summaries, 3,312 errors), JSON input cut error rates by 65-69%. Annotator agreement was 96.4% on Number errors and only 30.7% on Word-subjective errors.",
+    "plug_in": "Use the categories, extended with RallyIQ-specific labels (attribution, unit_denominator, quantifier, causal_overreach, technique_unsupported, hedge_missing), as the label set for gold/claims.jsonl. Gate releases on number and name errors, which annotators agree on; treat subjective wording as advisory only."
+   },
+   {
+    "name": "TabVer: Tabular Fact Verification with Natural Logic (Aly & Vlachos, TACL 2024)",
+    "url": "https://aclanthology.org/2024.tacl-1.89 ; https://github.com/Raldir/TabVer",
+    "licence": "No LICENSE file (404; GitHub detects no licence), so all rights reserved. Borrow the idea only.",
+    "claim": "The LLM splits a claim into questions, answers each with an arithmetic expression over the table (COUNT/SUM/DIFF/AVG/MIN/MAX/COMP/SUPER/COPY), and a deterministic automaton gives the verdict. 71.4 accuracy on FEVEROUS with 64 training examples: +3.4 over the strongest entailment baseline and +10.5 over Binder.",
+    "plug_in": "Add a numbers[] array to the coach OUTPUT_SCHEMA. Each entry is {text, key, field, op in value/n/count/share/diff/ratio/rate*n, ref_key}; grounding.py runs the op and compares the result. This fixes the current false alarm on correct derived differences and catches comparisons in the wrong direction (check C2/C5)."
+   },
+   {
+    "name": "STAT-TO-TEXT: From Tables to Quantified Statements via Executable Verification (Eida et al., arXiv 2609.23966, Sep 2026)",
+    "url": "https://arxiv.org/abs/2609.23966",
+    "licence": "The paper says code is on GitHub but gives no URL, and none was found, so the licence is unknown. Idea only.",
+    "claim": "LLM-written pandas checkers verify quantified statements (most / at least half / more than two-thirds). Statement accuracy ranged from 0.487 (Llama-3.1-8B) to 0.938 (GPT-OSS-120B). Checker-human agreement was 91.2%; 172 of the 211 disagreements were checker false negatives. The most common error was 'most' being checked as if it meant 'all'.",
+    "plug_in": "Add a Chinese quantifier threshold table (绝大多数>=80%, 大多数>=60%, 过半>50%, 少数<=30%, 几乎没有<=5% ...) checked against share metrics of the same player and the same denominator (check C4). Measure the checker's own false-positive rate in the harness."
+   },
+   {
+    "name": "HealthBench rubric evaluation (OpenAI simple-evals, 2025)",
+    "url": "https://arxiv.org/abs/2505.08775 ; https://github.com/openai/simple-evals",
+    "licence": "MIT (LICENSE read; README also lists HealthBench under MIT; data subject to the OpenAI usage policy)",
+    "claim": "5,000 conversations with 48,562 unique rubric criteria written by 262 physicians from 60 countries. Each criterion is scored -10..+10 and the grader returns criteria_met true/false per criterion. Score = points met / positive points, clipped to [0,1]. Also provides worst-at-k and a length penalty: score - penalty*(len-center)/500. The default grader in code is gpt-4.1-2025-04-14.",
+    "plug_in": "Coaches write 3-6 match-specific criteria with +/- points for 10-15 stats fixtures; reuse GRADER_TEMPLATE as the rubric judge. Report worst-of-3 per stats JSON and a length-adjusted score to offset the judge's preference for longer reports."
+   },
+   {
+    "name": "FActScore (Min et al., EMNLP 2023) and VeriScore (Song et al., 2024)",
+    "url": "https://github.com/shmsw25/FActScore ; https://github.com/Yixiao-Song/VeriScore",
+    "licence": "FActScore: MIT (LICENSE read). VeriScore: Apache-2.0 (LICENSE read).",
+    "claim": "Atomic-fact precision from human evaluation: InstructGPT 42.5%, ChatGPT 58.3%, PerplexityAI 71.5%. Inter-annotator agreement 88-96%; about $4 per generation. The best automatic estimator was within 0.4-1.4 points of human scores.",
+    "plug_in": "Define claim precision as supported / checkable claims, with not_checkable counted separately (check C12). Claude pre-splits reports into atomic claims and sam only corrects mistakes. The stats JSON is the knowledge source, so no retrieval is needed."
+   },
+   {
+    "name": "LLM-as-judge bias evidence: MT-Bench (Zheng 2023), self-preference (Panickssery, NeurIPS 2024), CALM (ICLR 2025), Judging the Judges (AACL 2025)",
+    "url": "https://arxiv.org/abs/2306.05685 ; https://github.com/lm-sys/FastChat ; https://arxiv.org/abs/2404.13076 ; https://arxiv.org/abs/2410.02736 ; https://arxiv.org/abs/2406.07791",
+    "licence": "FastChat: Apache-2.0 (LICENSE read). No code licence verified for the other papers.",
+    "claim": "Position consistency: GPT-4 65.0%, Claude-v1 23.8% (GPT-4 rises to 77.5% with few-shot). Repetitive-list verbosity attack fails Claude-v1 91.3% vs GPT-4 8.7%. Reference-guided judging cut math grading failures from 70% to 15%. GPT-4 recognises its own outputs 73.5% of the time, and self-recognition correlates linearly with self-preference. Position bias is driven mainly by the quality gap between candidates.",
+    "plug_in": "Judge configuration rules: use a judge from a different family than the generator (gpt-oss, Apache-2.0, for Claude-generated reports; Claude for qwen2.5-generated ones), and score claims one at a time with the deterministic true value as a reference answer. For prompt A/B comparisons, run both orders and count a win only when both agree, and apply a length penalty."
+   },
+   {
+    "name": "Causal and overgeneralisation overclaiming: Yu et al. 2019 causal-language scheme, Peters & Chin-Yee 2025, Corr2Cause (ICLR 2024)",
+    "url": "https://github.com/junwang4/causal-language-use-in-science ; https://arxiv.org/abs/2504.00025 ; https://github.com/causalNLP/corr2cause",
+    "licence": "Yu et al. code and data: GPL-3.0 (copyleft; adopt the 4-class scheme only). Corr2Cause: MIT (LICENSE read).",
+    "claim": "Four classes (direct causal / conditional causal / correlational / none); BioBERT macro-F1 0.88. LLM summaries overgeneralised in 26-73% of cases, OR 4.85 [3.06, 7.70] vs human summaries, even when prompted to be accurate. 17 LLMs scored near random at inferring causation from correlation.",
+    "plug_in": "Check C8: a Chinese causal lexicon (因为/导致/所以/使得/是…的原因). Because MatchStats is purely observational, a hit gets a warning and confidence capped at low, or is rewritten as a co-occurrence statement; data_quality explanations are whitelisted."
+   }
+  ],
+  "verify": {
+   "items": [
+    {
+     "name": "Aberdeen sports data-to-text accuracy protocol (Thomson, Reiter, Sundararajan CSL 2023; Accuracy Shared Task; Sundararajan et al. 'Input Matters', INLG 2025)",
+     "verdict": "confirmed",
+     "licence_checked": "accuracySharedTask: I read the LICENSE file (raw.githubusercontent, HTTP 200). It is CC0 1.0 Universal, and gh also reports CC0-1.0. BarkaviSJ/nba-input-matters: gh detects no licence, and LICENSE, LICENSE.md and LICENSE.txt all return 404. The README links the data to Google Drive folders. So 'all rights reserved' is correct.",
+     "corrections": "From the CSL author accepted manuscript (AAM), the per-text error counts were 24.33 (Wiseman), 18.80 (Puduppully) and 16.83 (Rebuffel). Human-written texts had 4.83, or 1.58 after removing NOT_CHECKABLE and manually introduced errors. The exact wording is 'US$30 total to annotate a 300-word text', and each document has 3 annotators. The 0.691/0.756 figures belong to the best FULLY automatic system (Kasner et al.), measured at mistake level; at token level it scored 0.550/0.769. The best hybrid system (Garneau and Lamontagne, with humans) reached 0.841/0.879. Kasner's system also failed to detect OTHER, not just CONTEXT and NOT_CHECKABLE. In Input Matters, I confirmed 180 summaries, 3,312 errors, and error reductions of 69% (Llama) and 65% (Qwen). That paper uses 7 categories, because WORD is split into objective and subjective. The 96.4% (Number) and 30.7% (Word-subjective) agreement figures come from a doubly-annotated subset: n=112 Number errors and only 13 Word-subjective errors. Overall agreement was 80.3%. The INLG 2025 venue is confirmed (aclanthology 2025.inlg-main.46)."
+    },
+    {
+     "name": "TabVer: Tabular Fact Verification with Natural Logic (Aly & Vlachos, TACL 2024)",
+     "verdict": "partly",
+     "licence_checked": "Raldir/TabVer has no licence: LICENSE and LICENSE.md both return 404, and gh license is null. 'All rights reserved, idea only' is correct.",
+     "corrections": "The '+10.5 over Binder' figure compares against the weaker variant, 'Binder (w/o decomp.)', at 60.9. Full Binder scores 62.7, which gives +8.7 (recomputed from Table 1). The +3.4 is over MistralOrca-7B (68.0), a fine-tuned LLM classifier, and the paper phrases it as 'outperforms all baselines' rather than 'entailment baseline'. 71.4 accuracy with 64 FEVEROUS training instances is confirmed. TabVer also leads by +5.6 on the numerical subset and by 0.5 on TabFact. The verdict comes from a deterministic finite state automaton, as the claim says. The repo's template_formatter.py defines the operators FILTER, SUM, DIFF, COMP, COUNT, AVERAGE, MIN, MAX and SUPER ('Superlative'). COPY appears in the paper. The operator list is essentially right, with FILTER missing."
+    },
+    {
+     "name": "STAT-TO-TEXT (Eida et al., arXiv 2609.23966, Sep 2026)",
+     "verdict": "partly",
+     "licence_checked": "The paper says 'Full code and results are released on GitHub' but gives no URL. GitHub repo search ('stat-to-text', plus a title-keyword search) found nothing, so the licence is unknown. 'Idea only' is correct.",
+     "corrections": "The actual title is 'From Tables to Quantified Statements: Evaluating LLM Inference Generation through Executable Verification' (Eida, Anand, Singh, Maskharashvili, submitted 2026-09-21). The claim's name is a paraphrase. Accuracies of 0.487 (Llama-3.1-8B) to 0.938 (GPT-OSS-120B) are confirmed (70B 0.713, GPT-OSS-20B 0.873). I recomputed the agreement figures: the per-model values of 79.67/91.67/96.00/97.50% average to 91.21%, and 600 statements per model give exactly 211 disagreements out of 2,400. Of those, 172 are false negatives and 39 are false positives, as claimed. NOT supported: the claim that 'most' checked as 'all' was the MOST COMMON error. The paper lists four failure types without ranking them by frequency: wrong row selection, most-as-all, a verdict that contradicts its own explanation, and mishandled 'X or Y'. These were mostly seen with Llama-8B. Checker agreement for Llama-8B is only 79.67%."
+    },
+    {
+     "name": "HealthBench rubric evaluation (OpenAI simple-evals, 2025)",
+     "verdict": "confirmed",
+     "licence_checked": "I read simple-evals LICENSE: MIT, 'Copyright (c) 2024 OpenAI'. README line 85 lists HealthBench under the MIT License. The README's usage-policy sentence applies to contributions, not to the HealthBench data specifically.",
+     "corrections": "The paper confirms 5,000 conversations, 48,562 unique criteria, 262 physicians and 60 countries ('collectively have practiced in 60 countries'). healthbench_eval.py confirms the score formula (points met / positive points) and the criteria_met boolean. Clipping to [0,1] applies to the MEAN across examples, not to each example; per-example scores can be negative. worst-at-k is defined in the paper but NOT implemented in healthbench_eval.py (no 'worst' in the code), so RallyIQ must implement it. calculate_length_adjusted_score exists, but it is optional: off unless --healthbench-length-adjustment-center and --healthbench-length-adjustment-penalty-per-500-chars are both set. The default grader is gpt-4.1-2025-04-14. An optional gpt-5.4-2026-03-05 low-effort grader exists and is required in professional mode. The repo has not been updated for new models since July 2025, but it still hosts HealthBench."
+    },
+    {
+     "name": "FActScore (Min et al., EMNLP 2023) and VeriScore (Song et al., 2024)",
+     "verdict": "confirmed",
+     "licence_checked": "FActScore LICENSE read: MIT, 'Copyright (c) 2023 Sewon Min'. VeriScore LICENSE read: Apache License 2.0. gh agrees on both.",
+     "corrections": "From the paper PDF: human FActScore is 42.5 (InstructGPT), 58.3 (ChatGPT) and 71.5 (PerplexityAI), and the cost is $4 per generation. Agreement of 96/90/88% was measured on a 10% subset annotated by two freelancers. The lowest error rates were 1.4 (InstructGPT) and 0.4 (ChatGPT), both from Inst-LLaMA Retrieve->LM+NP. For PerplexityAI the lowest was 0.1, but the paper recommends a ChatGPT-based estimator there. The abstract says only '<2% error rate'. InstructGPT split the atomic facts and humans then revised them (18% split, 34% merged)."
+    },
+    {
+     "name": "LLM-as-judge bias evidence: MT-Bench, self-preference, CALM, Judging the Judges",
+     "verdict": "confirmed",
+     "licence_checked": "I read the FastChat LICENSE: Apache License 2.0, and gh agrees. Licences for the other papers' code were not checked, as the claim says.",
+     "corrections": "All MT-Bench numbers match the paper. Position consistency: GPT-4 65.0%, GPT-3.5 46.2%, Claude-v1 23.8%. With few-shot, GPT-4 rises to 77.5% and Claude-v1 to 63.7%. The repetitive-list attack fails Claude-v1 91.3%, GPT-3.5 91.3% and GPT-4 8.7%. Math judging failures were 14/20 (70%) by default, 6/20 with chain-of-thought, and 3/20 (15%) reference-guided. Panickssery et al. state 'GPT-4 is 73.5% accurate distinguishing itself from two other LLMs and humans'. This could not be reproduced directly from their tables (the pairwise average is about 0.71). The linear correlation they report is measured after fine-tuning. Judging the Judges is listed as AACL-IJCNLP 2025 and says position bias is 'strongly affected by the quality gap', and only weakly by length. CALM (2410.02736) covers 12 bias types. The arXiv pages do not show the NeurIPS 2024 or ICLR 2025 venues, so those were not checked here."
+    },
+    {
+     "name": "Causal and overgeneralisation overclaiming: Yu et al. 2019, Peters & Chin-Yee 2025, Corr2Cause",
+     "verdict": "confirmed",
+     "licence_checked": "junwang4/causal-language-use-in-science LICENSE read: GNU GPL v3, and gh says GPL-3.0. causalNLP/corr2cause LICENSE read: MIT, 'Copyright (c) 2023 CausalNLP'. Corr2Cause's data and outputs are hosted separately at edmond.mpdl.mpg.de, and their licence was not checked.",
+     "corrections": "The Yu README states BioBERT macro-F1 of 0.88 with four classes: direct causal (494), conditional causal (213), correlational (998) and no relationship. I recomputed the mean of the per-class F1 scores (0.909/0.873/0.834/0.915) as 0.883, which matches. Peters & Chin-Yee: the 26-73% range covers only 3 of the 10 models tested (DeepSeek, ChatGPT-4o, LLaMA 3.3 70B), not LLM summaries in general. OR 4.85, 95% CI [3.06, 7.70] is confirmed. 'Even when explicitly prompted for accuracy, most LLMs' overgeneralised is confirmed. Corr2Cause: 17 LLMs 'achieve almost close to random performance' is confirmed (arXiv 2306.05836). The ICLR 2024 venue is not shown on the arXiv page."
+    }
+   ]
+  },
+  "code_mapping_main_503aea2": {
+   "items": [
+    {
+     "recommendation": "Aberdeen accuracy protocol: use its error categories (Thomson et al. CSL 2023, CC0) as machine-readable grounding labels. Use the 7-category variant from Input Matters (INLG 2025), which splits WORD into objective and subjective.",
+     "status": "not_done",
+     "where": "rallyiq/contracts/models.py:785-793 (CoachInsight has only `grounded: bool`, whose description at line 792 says 'false if a number…', plus free-text `warnings`); rallyiq/report/coach/grounding.py:93,107 (warnings are Chinese strings); contracts/schemas/CoachReport.schema.json; web/src/lib/types.ts:397-406; UI badge 'contains unverified numbers' at rallyiq/report/html.py:597, rallyiq/report/export.py:74, web/src/pages/Report.tsx:203",
+     "change": "Add `issues: list[GroundingIssue]` to CoachInsight, where GroundingIssue = {code: NUMBER|NAME|WORD_OBJ|WORD_SUBJ|CONTEXT|NOT_CHECKABLE|OTHER, span, severity: hard|soft, expected: str|None}. Emit one per failed check in ground_insights and keep `warnings` as the display text. Set `grounded=False` only for hard codes (NUMBER, NAME, comparison or denominator CONTEXT), and change the badge text so it no longer says 'numbers' only. Regenerate the schema with scripts/export_contracts.py; tests/contracts/test_contracts.py:56 runs `--check`. Gate releases only on NUMBER and NAME. The 96.4% Number agreement rests on n=112, and the 30.7% Word-subjective figure on only 13 errors, so subjective wording should stay report-only.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Input Matters: send structured JSON rather than prose (JSON input cut errors by 69% for Llama and 65% for Qwen).",
+     "status": "already_done",
+     "where": "rallyiq/report/coach/prompt.py:129-134 (stats_payload is deterministic sorted JSON), 178-188 (user_message), 137-152 (style_card JSON)",
+     "change": "No change needed. Keep the JSON payload and do not replace it with a prose summary for the small Ollama model. The rally log and games (`rallies`, `games`) are also in the payload but have no evidence key, so numbers quoted from them can never be grounded. The C2 item below covers this.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Existing grounding basics (drop insights that cite unknown keys, cap confidence at the weakest evidence) match prompt rule 3 and the 'machine checks numbers' conclusion.",
+     "status": "already_done",
+     "where": "rallyiq/report/coach/grounding.py:88-97 (unknown or undeterminable evidence leads to a drop), 101-104 (confidence cap); tests at tests/report/test_report.py:114-130",
+     "change": "Keep these. One small follow-up: line 113 keeps undeterminable keys in `evidence` (it uses `keys`, not the usable subset), so the UI lists them as support. Store `[e.key for e in usable]` instead, or tag the undeterminable ones.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C1: bind each number to a player, a unit class and a denominator instead of one pooled tolerance list. The research probe found a random wrong integer passes 46% of the time with 3 metrics and an 8-category distribution; I reproduced this with sizing.py.",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/grounding.py:41-56 (_allowed_numbers pools every number from all cited evidence), 59-67 (_matches: tolerance max(0.6, 6%)), 70-80 (unverified_numbers), 105 (single call on title+detail); Metric.unit already exists at rallyiq/contracts/models.py:544",
+     "change": "In unverified_numbers, split the text into clauses on ，。；. Take the subject from the first P1–P4 or 你 in the clause. ground_insights needs a new `self_player` arg, passed from build_report where `me` is set (rallyiq/report/coach/__init__.py:56-57). Map the unit word after each number (%/次/拍/分/个/回合/米/m/秒/s/m²) to a Metric.unit class. The units stats.py emits are %, 拍, 分, 个, 次, m, s, m², m/min. Compare each number only with evidence whose key prefix is that player (or that player's team, A/B, in doubles) and whose unit class matches. Counts must match exactly; percentages may be off by ±1 point.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "C7: stop skipping all integers ≤3 and add derived counts (rate×n) so that 'won 6' is not falsely flagged.",
+     "status": "partly_done",
+     "where": "rallyiq/report/coach/grounding.py:76 (`x <= 3` is skipped); rallyiq/report/stats.py:306 (a separate `{pid}.win.won` count metric already exists); grounding.py:41-56 (does not add round(value*n/100))",
+     "change": "Remove the blanket ≤3 skip. Keep stripping list markers, but see the _LABEL_TOKENS bug. For Metric with unit '%' and n>0, add round(value*n/100) to that metric's allowed set. Add tests: '只赢了 2 个回合' with won=6 must be flagged; '赢了 6 个' citing only P1.win.rate_pct (30%, n=20) must pass. My probe confirmed the current code flags 6 in that case.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C3: parse Chinese numerals and approximate amounts (七成, 三分之一, 一半, 两倍, 十几次).",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/grounding.py:30 (`_NUM` matches only Arabic digits; '接近七成' versus an actual 30% passes, confirmed); pyproject.toml:27 (optional deps)",
+     "change": "Add a normalisation pass before C1: cn2an (MIT) for numerals plus regexes for [一-九]成 → ×10%, X分之Y, 一半/过半, N倍 → ratio, 十几 → [11,19]. Emit (value, unit-class, tolerance) tuples. A round '三成' gets ±5 points. Add cn2an to the `coach` extra, or vendor a small parser to avoid the dependency.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C4: check quantifiers against a deterministic threshold table, following STAT-TO-TEXT (Eida et al. 2026). Do not let an LLM write checker code: its checkers agreed with humans only 79.67% for Llama-8B, and 172 of the 211 disagreements were false negatives.",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/grounding.py:83-115 (no quantifier logic anywhere)",
+     "change": "Add a `_QUANTIFIERS` table to grounding.py: 绝大多数 ≥80, 大多数/大部分 ≥60, 过半/多数 >50, 一半左右 40–60, 少数 ≤30, 很少 ≤20, 几乎没有 ≤5, 全部/每次 =100. Compare each quantifier with the same player's % metric or Distribution share in the same clause and mark failures as soft CONTEXT issues. Mutation tests must include correct quantifiers so the false-positive rate is measured too.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C5: check comparison direction and differences (TabVer COMP/DIFF), plus superlatives and category selection (TabVer SUPER/MAX/FILTER).",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/grounding.py:83-115; key pairing can reuse rallyiq/report/stats.py:476-488 (index), since keys share a suffix across players (P1.win.rate_pct / P2.win.rate_pct)",
+     "change": "Use a regex of the form `(P\\d|你)…比(P\\d|对手)…(多|少|高|低|快|慢|领先|落后)(N)?` and resolve both sides to the same key suffix among the cited evidence. Check the direction, and when N is present check |a−b| or the ratio for 'N倍'. That also fixes the current false positive on a correct difference ('多 7 次' when 12−5=7). For 最多/最常/主要是X, check the argmax of the cited Distribution (for example P1.lost.last_shot_types or P1.hit.zones). Expect a modest gain: TabVer is +8.7 over full Binder, not +10.5, and +3.4 over a fine-tuned LLM baseline. The benefit here is determinism, not accuracy.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "C2: have the LLM declare where each number comes from as {key, field, op} and have code execute and compare, as in TabVer's arithmetic expressions and STAT-TO-TEXT's executable checks.",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/prompt.py:63-76 (insight item schema), 14 (rule 2 'do not compute new numbers'); tests/report/test_report.py:242-254 (test_output_schema_is_strict: every property must be required and additionalProperties false); rallyiq/report/coach/offline.py:47-143 (offline provider would need to emit declarations or be exempt)",
+     "change": "Add a required `numbers` array to each insight item: {text, key, field: value|n|count|share, op: value|diff|ratio|sum|rate_n|count|share, ref_key: str|null, category: str|null}, with all fields required and nullable where needed, to satisfy the strict-schema test. In grounding.py, resolve keys through index(), execute the op, and compare the result with the parsed `text`. Add a coverage rule: any number in the prose without a declaration falls back to the C1 check. Field paths should also reach style tactics and habits and game scores (see bugs). Run a prompt A/B (old versus new) on cached generations before switching.",
+     "effort": "large"
+    },
+    {
+     "recommendation": "C6: add an explicit denominator or scope to the Metric and Distribution contracts, so that 'of shots' rewritten as 'of rallies' can be caught (Aberdeen CONTEXT errors).",
+     "status": "not_done",
+     "where": "rallyiq/contracts/models.py:533-548 (Metric: has unit, no denominator), 551-560 (Distribution: neither unit nor denominator); denominators exist only in labels, e.g. rallyiq/report/stats.py:272-275 '（帧数）' for position zones and 403 '（回合数）'; constructors at rallyiq/report/stats.py:97-108, rallyiq/report/style.py:736, rallyiq/report/flow.py:130",
+     "change": "Add `denominator: Literal['rally','shot','serve','frame','game','minute'] | None = None` to both, and set it in _metric/_dist and in the style, flow and doubles builders. In grounding, map phrases such as 的回合/回合里 → rally, 占…击球/每拍 → shot, 时间/帧 → frame, and compare. Position zones are frame shares, so '40% 的回合在后场' is a real CONTEXT error. Regenerate the schemas and web types.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "C8: detect causal overclaiming (Yu et al. four-class scheme; Peters & Chin-Yee OR 4.85; Corr2Cause near-random). Match statistics are observational only.",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/prompt.py:12-21 (no causal rule in the data rules); rallyiq/report/coach/grounding.py:83-115 (no wording checks); rule text that would trigger it: rallyiq/report/doubles.py:535 ('如果是因为同伴让球', conditional) flows into offline insights at rallyiq/report/coach/offline.py:180",
+     "change": "Add prompt rule 7 (statistics only show co-occurrence). Also post-check, because Peters found most LLMs still overgeneralised when prompted for accuracy. Use a lexicon of 因为/由于/导致/造成/所以/因此/使得/决定了/归因于 and classify each hit as direct (a soft WORD issue: confidence capped at low, warning 'the statistics only show co-occurrence') or conditional (如果…因为: allow). Exempt kind=data_quality. Use only the annotation scheme: Yu's repository is GPL-3.0, so do not vendor its code or data.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C9: gate technique and body-mechanics claims and shot-type claims on available data (NOT_CHECKABLE).",
+     "status": "partly_done",
+     "where": "rallyiq/report/coach/prompt.py:19-20 (rules 4–5 instruct the model, but nothing checks the output); MatchStats has no pose.* metrics at all; rallyiq/contracts/models.py:765 (shot_types_available); shot labels at rallyiq/report/stats.py:70-74; rule text that legitimately contains technique words: rallyiq/report/style.py:210 ('重心'), 665 ('击球点高'), sent to the LLM through prompt.py:151 and reused in offline.py:215",
+     "change": "In ground_insights, and over the summary, flag body-technique words (手肘/手腕/握拍/重心/引拍/挥拍/发力/转体/击球点/拍面/蹬地…) as NOT_CHECKABLE and set grounded=False, unless the phrase appears verbatim in the rule advice or style advice that was given to the model. Flag SHOT_TYPE_LABELS words when stats.shot_types_available is False. Do not apply this to training.key_points, which come from coaching notes by design (prompt.py:32).",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C10: check after generation that hedging wording and the sample size appear when evidence is low or needs_review (prompt rules 3 and 6).",
+     "status": "partly_done",
+     "where": "rallyiq/report/coach/prompt.py:15-18, 21 (rules); rallyiq/report/coach/offline.py:28-29 (offline adds '（样本 n，初步判断）' itself); rallyiq/report/coach/grounding.py:101-104 (caps confidence only, never checks wording)",
+     "change": "If the weakest cited evidence is low or needs_review, require one hedge word (初步看/初步判断/样本较少/样本/仅供参考/观察) and that evidence's n in the title or detail. For `.win.` keys, always require the n (rule 6). Report misses as a soft warning. Include the offline wording in the lexicon so test_offline_report_is_grounded (tests/report/test_report.py:146-154) keeps passing.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C11: check player attribution consistency (Aberdeen NAME errors).",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/grounding.py:108-111 (accepts any P1–P4 without checking it against evidence key prefixes); team keys A.*/B.* described at rallyiq/report/coach/prompt.py:28,40,47",
+     "change": "Compare item.player_id, the evidence key prefixes (mapping A→{P1,P3} and B→{P2,P4} with contracts.team_of), and the first player mentioned in the text (你 → self_player). On a mismatch, emit a NAME hard issue.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "C12: report-level checkable ratio (FActScore keeps 'irrelevant or uncheckable' separate from 'unsupported').",
+     "status": "not_done",
+     "where": "rallyiq/contracts/models.py:840-859 (CoachReport has `dropped` only); rallyiq/report/coach/__init__.py:54-73 (build_report)",
+     "change": "Add `checkable_ratio: float | None`: sentences with at least one bound claim or number divided by all sentences across the summary and insights. Compute it in build_report from the grounding results. Show a note in the UI below 0.5 and record it in the harness.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Extend number grounding to the summary, training.why and shot_advice text (the CoachReport contract says every claim is validated).",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/__init__.py:69 (summary copied verbatim); rallyiq/report/coach/grounding.py:118-140 (ground_training never calls unverified_numbers on why/drill), 171 (shot_advice checks only clock strings)",
+     "change": "Run the C1–C5 checks on the summary against the full index() with player binding (the summary cites no keys), and on training.why against its evidence plus the focus evidence. Add `summary_warnings` (or summary issues) to CoachReport, and put warnings on TrainingItem, which already has a `warnings` field.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Handling hard errors: allow one self-revision pass with the error list, then substitute the true value or drop the sentence.",
+     "status": "not_done",
+     "where": "rallyiq/report/coach/__init__.py:84-109 (generate_coach_report makes one provider call; build_report never retries)",
+     "change": "After build_report, if any insight has hard issues and the provider is not offline, call the provider once more with the original output plus the list of issues (expected values from grounding), then re-ground. If an issue remains, replace a C2-declared number with the computed value or drop the sentence, and record this in warnings. Cap it at one retry to bound latency and cost; the Anthropic call uses max_tokens 32000 and adaptive thinking.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Harness layer 0: deterministic checks plus mutation testing (M1–M10) on every PR. No human labels needed.",
+     "status": "not_done",
+     "where": "No evaluation/coach/ directory exists. Coach grounding tests are only tests/report/test_report.py:107-130 (two number cases and a drop/cap case). Reusable fixture: tests/report/test_coach_advice.py:37-49 (demo stats with stroke types and winners)",
+     "change": "Create evaluation/coach/mutations.py (attribution swap, value ±1/±2/±10–30%, comparison flip, correct and wrong Chinese numerals, quantifier injection, unit or denominator swap, causal injection, technique sentence, hedge removal, correct derived difference) and tests/report/test_coach_grounding.py. Base clean text on offline-provider output from demo stats, plus the 12 research probe cases. Assert a detection rate per operator and the false-positive rate on correct cases, which is the main risk given STAT-TO-TEXT's false negatives.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Cache raw generations with a prompt version so the harness can replay grounding and compare prompt versions.",
+     "status": "not_done",
+     "where": "rallyiq/api/app.py:663-676 (stores only the grounded CoachReport); rallyiq/report/coach/anthropic_provider.py:72-78 and ollama_provider.py:172-182 (the raw dict is discarded after build_report); no PROMPT_VERSION in rallyiq/report/coach/prompt.py",
+     "change": "Add a PROMPT_VERSION constant (or a hash of SYSTEM_PROMPT and OUTPUT_SCHEMA) to prompt.py and `prompt_version` to CoachReport. Write the raw provider JSON to evaluation/coach/generations/<provider>/<prompt_ver>/<stats_id>.<k>.json in a harness script, separate from the API path.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Harness layer 1: FActScore/VeriScore-style atomic claim precision (supported ÷ checkable, with NOT_CHECKABLE counted separately).",
+     "status": "not_done",
+     "where": "Nothing exists; it would consume CoachReport.insights (rallyiq/contracts/models.py:785-793) and the evidence lookup from rallyiq/report/stats.py:476-488",
+     "change": "Add evaluation/coach/judge.py. An LLM splits title and detail into atomic claims that keep their insight's evidence keys. Layer 0 supplies reference answers for numeric, comparison and quantifier claims, and the judge handles only the rest. Store gold labels in evaluation/coach/gold/claims.jsonl, pre-labelled and corrected by sam, with about 50 labelled blind. FActScore is MIT and VeriScore Apache-2.0, so their claim-splitting prompts can be adapted with attribution.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "LLM-judge configuration (MT-Bench, self-preference, CALM, Judging the Judges): use a judge from a different model family, judge pointwise, run pairwise comparisons in both orders, and give the judge reference answers.",
+     "status": "not_done",
+     "where": "Generators: rallyiq/report/coach/anthropic_provider.py:17 (claude-opus-5-5) and rallyiq/report/coach/ollama_provider.py:105 (qwen2.5:7b); no judge code",
+     "change": "In judge.py, choose the judge by generator family: a non-Anthropic judge for Claude output, Claude for qwen output. Grade claims pointwise at temperature 0, with an explanation before the label. Put the layer-0 true values in the prompt as references (MT-Bench: 14/20 failures by default, 6/20 with chain-of-thought, 3/20 reference-guided). For A/B helpfulness, run both orders and count only consistent wins (GPT-4 position consistency was only 65%, rising to 77.5% with few-shot). Treat self-preference as a direction only, since the 73.5% self-recognition figure is not reproducible from the paper's tables. Check repeat stability on 10% of claims.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "HealthBench-style rubric grading for each match (±points per criterion, worst-at-k).",
+     "status": "not_done",
+     "where": "No rubric code. Sampling sources: rallyiq/report/coach/ollama_provider.py:160 (temperature 0.3); rallyiq/report/coach/anthropic_provider.py:52 (adaptive thinking, no temperature)",
+     "change": "Store coach-written rubrics per stats fixture in evaluation/coach/gold/rubrics/<stats_id>.yaml (3–6 criteria per fixture, −10 to +10). The judge outputs criteria_met per criterion. Score = points met ÷ total positive points, and keep per-report scores unclipped, because they can be negative. Clip only the mean across reports to [0,1], as healthbench_eval.py does. Implement worst-at-k yourself (k=3 samples per stats), because simple-evals does not implement it. The length adjustment is optional (off by default upstream); use it only for pairwise helpfulness. The code is MIT, so GRADER_TEMPLATE can be adapted with attribution.",
+     "effort": "medium"
+    }
+   ],
+   "bugs": [
+    {
+     "where": "rallyiq/report/coach/grounding.py:65 (_matches, fraction branch)",
+     "problem": "The 'percentage written as a fraction' branch fires for any allowed number ≤1.0, including integer counts and n values of 0 or 1 added at lines 44 and 51. So citing any distribution that has a category count of 1 lets every number from 94 to 106 pass as grounded.",
+     "evidence": "I probed with match.rally_len.buckets {1-3拍:9, 4-6拍:7, 7-10拍:3, 11拍以上:1}, n=20. unverified_numbers('本场 100% 的回合都在 3 拍以内') returned [] and '96% 的回合很短' returned [], although the true share is 45%. '65%' is correctly flagged. Fix: apply the branch only to a Metric value that is non-integer and in (0,1], never to counts or n."
+    },
+    {
+     "where": "rallyiq/report/coach/grounding.py:32 (_LABEL_TOKENS)",
+     "problem": "The list-marker pattern `\\d+\\s*[\\.、)）](?=\\D)` strips any number directly before a closing parenthesis when text follows it, and `[≤≥<>]\\s*\\d+` strips numbers after comparison signs. These numbers are never checked, and they include the sample sizes the prompt asks for (rule 3) and the '（cnt/n）' format the focus titles use (advice.py:132).",
+     "evidence": "unverified_numbers('P1 回合胜率 30%（n=99），需要加强', [P1.win.rate_pct value=30 n=20]) returns []. 'P1 回合胜率 30%（共 99）。' returns []. 'P1 胜率>77%' returns []. Without trailing text, '（n=99）' is flagged ['99'], so the behaviour depends on punctuation. Fix: anchor list markers to the start of a line or sentence."
+    },
+    {
+     "where": "rallyiq/report/coach/prompt.py:39-41 and 146-149 versus rallyiq/report/style.py:761-764",
+     "problem": "The prompt sends per-tactic success_pct and forced_pct, per-phase recommended_pct and habit percentages through style_card, and asks for tactic insights based on them. None of these values exists as a Metric or Distribution key: only `.style.phases` (shot counts) and `.style.tactics` (use counts) do. Line 40 also says numbers may only come from metric keys. Correctly quoted figures are therefore flagged 'contains unverified numbers', which inflates the checker's false-positive rate.",
+     "evidence": "With demo stats that have stroke types (same setup as tests/report/test_coach_advice.py:37-49), P1's neutral phase has recommended_pct 66.7 and a habit of 100% (6/6). ground_insights on an insight citing P1.style.phases that says '中立状态下 66.7% 的击球符合推荐打法' returns grounded=False with '以下数字在所引用的数据中找不到：66.7'. The habit sentence quoting 100% is also grounded=False."
+    },
+    {
+     "where": "rallyiq/report/coach/__init__.py:69; rallyiq/report/coach/grounding.py:118-140",
+     "problem": "The summary, the most prominent text (rendered first at rallyiq/report/html.py:593), is copied verbatim with no number or evidence check. Training `why` text is never number-checked either. This contradicts the CoachReport contract docstring (rallyiq/contracts/models.py:841-842: 'every claim cites MatchStats keys and is validated against them').",
+     "evidence": "build_report sets summary=str(raw.get('summary','')).strip(), and nothing else touches it. ground_training builds TrainingItem warnings only from ground_sources (note citations) and never calls unverified_numbers. A fabricated '胜率 99%' in the summary or in training.why therefore reaches the user with no flag."
+    }
+   ]
+  }
+ },
+ {
+  "topic": "smalleval",
+  "top": [
+   {
+    "name": "scipy.stats + scipy.optimize: cluster bootstrap and sign-flip permutation over rallies or videos, binomtest, linear_sum_assignment",
+    "url": "https://github.com/scipy/scipy",
+    "licence": "BSD-3-Clause (LICENSE.txt read)",
+    "claim": "Worked example on DJI_0009 (rules 47/58 vs learned 34/58). Only the margins are known, so the both-found count lies between 23 and 34. Across every table that fits those margins, exact McNemar p is 0.00024 to 0.041 and the recall gap is 22.4 points. With 10 assumed rallies, the rally sign-flip p is 0.016 to 0.086 if the extra hits are spread across rallies, but 0.43 to 0.50 if they sit in 2-3 rallies. Optimal matching also fixes a greedy-matching undercount in evaluation/metrics.py (example: gt [0,90] ms, pred [60,150] ms, tolerance 100 ms gives greedy 1 match, optimal 2).",
+    "plug_in": "Replace evaluation/metrics.py::_greedy_match with smalleval_lib.match_events (same return shape). Have EventStats emit one count row per rally [tpA,fpA,fnA,tpB,fpB,fnB]. Use sign_flip_test(rows_by_rally) when there are fewer than 6 videos and sign_flip_test(rows_by_video) when there are 6 or more, in learn_hits.py cmd_eval and compare_runs.py --labels."
+   },
+   {
+    "name": "statsmodels (proportion_confint wilson, mcnemar exact, TTestPower, cohens_kappa)",
+    "url": "https://github.com/statsmodels/statsmodels",
+    "licence": "BSD-3-Clause (LICENSE.txt read)",
+    "claim": "Cross-checked: Wilson 47/58 = 0.810 [0.691, 0.891] and 34/58 = 0.586 [0.458, 0.704]; statsmodels mcnemar exact p matches scipy (0.041 and 2.44e-4). TTestPower: for an F1 gap of 0.05 at 80% power with 60 hits per video, 9, 10 or 12 videos are needed for tau = 0, 0.03 or 0.06; at 240 hits per video, 4 to 7 videos (960 to 1680 hits).",
+    "plug_in": "Optional dependency in evaluation/requirements.txt for CI cross-checks and for planning how many videos to label. cohens_kappa covers agreement on hitter side and stroke type for matched hits."
+   },
+   {
+    "name": "Wilson-indirect F1 confidence interval (Lam, Gopal & Qian, arXiv 2309.14621)",
+    "url": "https://arxiv.org/abs/2309.14621",
+    "licence": "Paper; formula only, no code dependency",
+    "claim": "Take F* = TP/(TP+FP+FN), compute a Wilson interval with n = TP+FP+FN, then map the ends through F1 = 2F*/(1+F*). It needs no true negatives. Coverage at n=25: 0.950-0.954 (Wald 0.903-0.929, Clopper-Pearson 0.971-0.976). Hypothetical example: rules F1 0.797 [0.706, 0.864], learned 0.687 [0.575, 0.780].",
+    "plug_in": "Add f1_ci_iid to EventStats.summary() (about 5 lines in smalleval_lib.f1_ci_wilson_indirect). Report it as the within-video lower bound; the rally or video cluster interval is the result decisions rest on."
+   },
+   {
+    "name": "Power planning: Connor 1987 paired-sample size formula plus Card et al. 2020 simulation-based power analysis",
+    "url": "https://github.com/dallascard/NLP-power-analysis",
+    "licence": "Notebooks Apache-2.0 (LICENSE read); Connor 1987 is a paper (formula)",
+    "claim": "Connor: a 5-point recall gap needs 469 to 940 paired hits (discordance psi 0.15 to 0.30; DJI_0009 shows psi of at least 0.22), times a rally design effect of 1.25 to 2.0. Hierarchical simulation (60 hits per video): a 5-point F1 gap needs about 10 to 16 videos (600 to 960 hits) for 80% power; a 10-point gap needs 5 to 6 videos (300 to 360 hits). With one video, power is only 0.11 to 0.18. When true gains vary across videos (tau = 0.06), event-level McNemar rejects a true null 14 to 15% of the time instead of 5%; video-level tests stay at 3 to 7%. Card et al. found 2000-sentence MT test sets have about 75% power to detect 1 BLEU point.",
+    "plug_in": "Use power_sim.py as is; once 6 or more segments are labelled, rerun it with measured psi, sigma_rally and tau. Plan labelling as many short (about 60-hit) segments from different videos, not whole videos."
+   },
+   {
+    "name": "cleanlab >= 2.8 (confident learning) plus Northcutt et al. 2021 on test-set label errors",
+    "url": "https://github.com/cleanlab/cleanlab",
+    "licence": "Apache-2.0 for 2.8.0 and later (master LICENSE read; PyPI 2.8.0 released 2026-01-08, 2.9.0 released 2026-01-13). 2.7.1 and earlier are AGPL-3.0+ per PyPI classifier, so pin cleanlab>=2.8.0",
+    "claim": "Test sets of 10 benchmark datasets average at least 3.3% label errors (ImageNet validation at least 6%). 51% of confident-learning flags were confirmed as errors. On corrected ImageNet labels, ResNet-18 overtakes ResNet-50 if the mislabelled share of the test set rises by just 6%. Label noise is the same order of magnitude as a 5-point model gap.",
+    "plug_in": "Feed learn_hits.py oof_probs into cleanlab.filter.find_label_issues(labels=y, pred_probs=np.c_[1-p,p], return_indices_ranked_by='self_confidence'). Send the top 10 to 20 candidates to sam as screenshots, then re-evaluate both models on the corrected labels."
+   },
+   {
+    "name": "Temporal-event annotator agreement: positive specific agreement (Hripcsak & Rothschild 2005), own Krippendorff alpha, optional pygamma-agreement",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1090460",
+    "licence": "Paper. pygamma-agreement is MIT (LICENSE read; its default MIP solver GLPK is GPL). The PyPI krippendorff package is GPL-3.0 (LICENSE.txt read), so do not use it; the own implementation reproduces Krippendorff's published example (alpha = 0.743)",
+    "claim": "When negatives are undefined, kappa approaches the F-measure, so tolerance-matched F1 between annotators is the right agreement measure. On simulated data, time-bin alpha (0.817) understates the agreement that this F1 shows (0.967).",
+    "plug_in": "Blind review: once per test video (one rally), show sam shuffled screenshots of the union of both models' and the pre-label candidates plus random frames, with no source shown. Also seed 4 to 6 deliberate errors per video into the pre-labels and measure sam's catch rate. If this agreement is below 0.95, model gaps smaller than (1 - agreement) are not interpretable."
+   },
+   {
+    "name": "Sports spotting evaluation practice: SoccerNet tight/loose, E2E-Spot mAP@delta, F3Set, ShuttleSet",
+    "url": "https://github.com/SoccerNet/sn-spotting",
+    "licence": "sn-spotting MIT (code only); jhong93/spot BSD-3-Clause; CoachAI-Projects (ShuttleSet) MIT; F3Set/F3Set has no LICENSE file, so all rights reserved (method reference only)",
+    "claim": "SoccerNet 2023 tolerances: tight 1-5 s, loose 5-60 s; winner 71.31 tight / 78.56 loose; ball action spotting ranked by mAP@1 (86.47). E2E-Spot uses AP within 1 or 2 frames; Tennis has 28 matches and 33,791 events, mAP 96.1 at 1 frame. F3Set uses F1 at 1 frame plus edit score, takes test clips from distinct videos, and reports no annotator-agreement figure. None of these benchmarks report confidence intervals or variance; they rely on thousands of events.",
+    "plug_in": "Define tolerances in ms rather than frames (3 frames is 100 ms at 30 fps but 50 ms at 60 fps). Report tight average F1 at 33/67/100 ms plus loose F1 at 200 ms, split test data by video or session, and move DJI_0009 to dev because rules were tuned on it."
+   }
+  ],
+  "verify": {
+   "items": [
+    {
+     "name": "scipy.stats + scipy.optimize: cluster bootstrap and sign-flip permutation over rallies or videos, binomtest, linear_sum_assignment",
+     "verdict": "partly",
+     "licence_checked": "BSD-3-Clause confirmed: raw LICENSE.txt on main (3-clause text) and GitHub API spdx BSD-3-Clause.",
+     "corrections": "Recomputed with my own code: the recall gap is 13/58 = 0.2241. The both-found count can be 23 to 34. Exact McNemar p runs from 0.000244 (k=34) to 0.04096 (k=23) and rises steadily as k falls, so the range holds. Wald intervals match. Greedy vs optimal matching checked by brute force: gt [0,90], pred [60,150], tol 100 gives greedy 1 and optimal 2. The repo's _greedy_match really sorts by |dt| (evaluation/metrics.py:226-242). DIFFERENCE: the sign-flip p when hits are spread. The report took the median over only 40 random allocations. With 5000 allocations and exact enumeration over all 1024 sign patterns, the median is 0.0078 at k=34 (not 0.016) and 0.070 at k=23 (not 0.086). At k=23 the 10th to 90th percentile runs from 0.023 to 0.15 and the maximum is 0.28, so spread hits are not reliably significant. The concentrated case reproduces: 0.50 at k=34 and 0.42 to 0.50 at k=23. PLUG-IN: match_events is not a drop-in replacement. It returns the same (i, j, dt) tuples, but it takes arrays of times plus optional labels, while _greedy_match takes lists of dicts and a same_side flag. It needs a wrapper, and _greedy_match is also called directly in scripts/learn_hits.py:217 and scripts/public_diag.py:42,93. PREMISE CAVEAT: the rules version's 47/58 does not match the repo comment at rallyiq/events/config.py:46-47, which gives rules hit recall 78% (about 45/58) at the current settings. With 45/58 the gap is 19.0 points and McNemar p runs from 0.00098 to 0.099, so p is no longer below 0.05 for every possible table."
+    },
+    {
+     "name": "statsmodels (proportion_confint wilson, mcnemar exact, TTestPower, cohens_kappa)",
+     "verdict": "confirmed",
+     "licence_checked": "BSD-3-Clause confirmed: raw LICENSE.txt on main (has the 'Neither the name of statsmodels...' clause) and GitHub API spdx BSD-3-Clause.",
+     "corrections": "Wilson intervals match, both from my own formula and from statsmodels: 0.8103 [0.6915, 0.8907] and 0.5862 [0.4580, 0.7037]. statsmodels mcnemar exact gives 0.04096 and 0.000244, matching scipy. To check TTestPower I wrote my own version of the documented simulation model and my own noncentral-t solver. At 60 hits per video it needs 9, 9 and 12 videos for tau = 0, 0.03 and 0.06; the report says 9, 10 and 12. The middle value differs because of Monte Carlo noise in the per-video sd (0.0457 vs 0.048). At 240 hits it needs 4, 5 and 7, matching exactly. CAVEAT: in the model, tau varies only the recall gain, and every video gets the same fixed precision gain. Between-video spread in the F1 gain is therefore only about tau/2. If the real F1-gain spread is 0.06, about 20 videos are needed at 60 hits and about 16 at 240 hits."
+    },
+    {
+     "name": "Wilson-indirect F1 confidence interval (Lam, Gopal & Qian, arXiv 2309.14621)",
+     "verdict": "confirmed",
+     "licence_checked": "Paper (arXiv 2309.14621v2, revised 2024-06-09, stat.ME, no journal reference); formula only, so nothing to license.",
+     "corrections": "The PDF confirms the method. F* = TP/(TP+FP+FN), the Wilson score interval uses nu = TP+FP+FN, and the ends are mapped through F1 = 2F*/(1+F*) (eq. 10). Table 3 at n=25 confirms: Wilson indirect 0.950-0.954, Wilson direct 0.949-0.953, Wald 0.903-0.929, Clopper-Pearson 0.971-0.976. The paper recommends either Wilson method for n <= 100. My own simulation at n=25 gave 0.953-0.954 coverage. Recomputed: rules F1 0.7966 [0.7065, 0.8644] and learned F1 0.6869 [0.5753, 0.7803], matching. The FP counts (13 and 7) are hypothetical. They happen to match the 78% and 82% precisions in the rallyiq/events/config.py comments."
+    },
+    {
+     "name": "Power planning: Connor 1987 paired-sample size formula plus Card et al. 2020 simulation-based power analysis",
+     "verdict": "partly",
+     "licence_checked": "dallascard/NLP-power-analysis: Apache-2.0 confirmed (raw LICENSE on master, GitHub API Apache-2.0, last push 2020-10-15). Connor 1987 is a paper.",
+     "corrections": "Connor recomputed: delta 0.05 needs 312, 469, 626 and 940 pairs for psi 0.10, 0.15, 0.20 and 0.30, matching. DJI_0009 psi is at least 13/58 = 0.224, as stated. The 1.25-2.0 design effect is assumed (m=6, ICC 0.05-0.2), not measured. Card et al.'s abstract confirms that 2000-sentence MT test sets have about 75% power to detect 1 BLEU point. I wrote my own version of the hierarchical model and ran it. 5-point gap at 80% power: about 9 videos at tau=0 (power 0.75 at V=8, 0.93 at V=12), so the lower end is about 9, not 10. The upper end is about 15-16 at tau=0.06 (0.89 at V=16). 10-point gap: the video t-test already reaches 0.82 at V=4 (240 hits) when tau=0, so 4-6 videos. Only the sign-flip test needs at least 6. One video, 2000 simulations: power 0.10-0.20 against the stated 0.11-0.18. The report's own section 0 says 0.11-0.17, so it contradicts itself. At tau=0.06 part of this 'power' is just inflated type I error. Type I error at tau=0.06, 2000 simulations: event-level McNemar 0.13-0.16 against the stated 0.14-0.15. Video-level tests 0.024-0.061, consistent with 3-7%. The same tau caveat applies: tau varies only the recall gain, so between-video heterogeneity in F1 is about tau/2 and the required video counts are optimistic."
+    },
+    {
+     "name": "cleanlab >= 2.8 (confident learning) plus Northcutt et al. 2021 on test-set label errors",
+     "verdict": "confirmed",
+     "licence_checked": "PyPI JSON per version: 2.7.1 (uploaded 2025-02-27) has classifier 'AGPLv3+' and AGPL license text. 2.8.0 (uploaded 2026-01-08) has Apache 2.0 license text and no licence classifier. 2.9.0 (2026-01-13, the latest) is Apache 2.0. Master LICENSE is Apache-2.0, and the GitHub API says Apache-2.0. Pinning cleanlab>=2.8.0 is correct.",
+     "corrections": "The Northcutt abstract (arXiv 2103.14749) confirms every figure: at least 3.3% average across the 10 datasets, at least 6% of the ImageNet validation set, 51% of flagged candidates confirmed as errors, ResNet-18 beats ResNet-50 at a 6% higher prevalence, and VGG-11 beats VGG-19 at 5% (CIFAR-10). 'Label noise is the same order as a 5-point gap' is the report's own inference. Plug-in note: learn_hits.oof_probs returns a dict[str, np.ndarray] keyed by clip, so the arrays must be concatenated with matching y before calling find_label_issues. It cannot surface hits that are missing from the candidate list."
+    },
+    {
+     "name": "Temporal-event annotator agreement: positive specific agreement (Hripcsak & Rothschild 2005), own Krippendorff alpha, optional pygamma-agreement",
+     "verdict": "confirmed",
+     "licence_checked": "fast-krippendorff LICENSE.txt is GPL-3.0 (raw file and GitHub API). pygamma-agreement LICENSE is MIT, and its README names GLPK as the default MIP solver (CBC optional). Hripcsak is a paper.",
+     "corrections": "Hripcsak & Rothschild, JAMIA 2005;12(3):296-298 confirms that average pairwise F equals positive specific agreement, and that kappa approaches it 'as the number of negative cases grows large'. My own nominal-alpha implementation gives 0.7434 on Krippendorff's 4-coder, 12-unit example. The simulation reproduces exactly at seed 1: PSA 0.967 and time-bin alpha 0.817. Over 300 seeds, mean PSA is 0.949 (90% range 0.923-0.967) and bin alpha is 0.80 (0.705-0.876). Alpha is below PSA in 100% of seeds, so the direction holds, but 0.967 is at the top of the PSA range. The 0.95 gate and the '(1 - agreement)' rule are the report's own heuristics, not from the source. The simulated noise level (5% misses plus 3 spurious marks) on average just misses that gate (mean PSA 0.949)."
+    },
+    {
+     "name": "Sports spotting evaluation practice: SoccerNet tight/loose, E2E-Spot mAP@delta, F3Set, ShuttleSet",
+     "verdict": "confirmed",
+     "licence_checked": "sn-spotting LICENSE is MIT text (the GitHub API shows no SPDX id). jhong93/spot LICENSE is BSD-3-Clause (3 clauses). CoachAI-Projects LICENSE is MIT. F3Set/F3Set returns 404 for LICENSE, LICENSE.txt and LICENSE.md, and the API shows no licence. F3Set's paper also restricts the data to research use only.",
+     "corrections": "The SoccerNet 2023 report (2309.06006) confirms tight tolerances 1-5 s and loose 5-60 s, the winner SDU_VSISLAB at 71.31 / 78.56, ball action spotting ranked by mAP@1 with Baikulov at 86.47, and no confidence intervals or variance. E2E-Spot confirms 28 Tennis matches, 3,345 clips, 33,791 events and 9 test matches. Its mAP is 96.1 at delta=1 for the default 200MF RGB model (the best variant reaches 96.9), and it reports no variance. F3Set confirms F1_evt at an 'e.g. ±1 frame' tolerance (the introduction says 1-2 frames), F1_elm and Edit, test clips taken from distinct videos, no agreement figure (quality control was majority vote), and F3ED 40.3/75.2/74.0. I did not check whether F3Set or ShuttleSet report variance. The frame arithmetic is correct: 3 frames is 100 ms at 30 fps and 50 ms at 60 fps."
+    }
+   ]
+  },
+  "code_mapping_main_503aea2": {
+   "items": [
+    {
+     "recommendation": "scipy.stats cluster bootstrap and sign-flip permutation over rallies or videos, built on per-cluster count rows [tpA,fpA,fnA,tpB,fpB,fnB]",
+     "status": "not_done",
+     "where": "evaluation/metrics.py:198-219 (EventStats keeps only pooled tp/fp/fn/offsets); evaluation/metrics.py:245-253 (eval_hits throws away the matched indices); scripts/learn_hits.py:205-230 (score pools all clips); scripts/learn_hits.py:567-614 (cmd_eval: pooled P/R/F1 per variant plus a per-clip F1 table at :596-609, with no test); scripts/hitter_eval.py:108-128 and :147-209 (DJI_0009 labels already carry rally_id at :125 and predictions carry rally at :155, but only pooled ratios are output). A grep finds no bootstrap or permutation code anywhere in the repo. scipy is not a declared dependency: evaluation/requirements.txt does not list it, and pyproject.toml:26 only pulls it in indirectly through scikit-learn in the strokes-ml extra.",
+     "change": "1. New file evaluation/stats.py (numpy + scipy only). It provides sign_flip_test(rows, stat), which enumerates every sign pattern exactly when there are 16 clusters or fewer (the verdict found the report's 40 random allocations too few), and cluster_ci(rows, stat), which runs scipy.stats.bootstrap on cluster indices with method='BCa'.\n2. Give EventStats a rows list with one {clip, rally, tp, fp, fn} entry per gt rally. Assign hits to rallies by gt['rallies'] spans; the logic already exists in learn_hits._doc_seqs (:555-564, +-50 ms). False positives between rallies go to a per-clip 'inter' cluster. merge() concatenates rows.\n3. In learn_hits.cmd_eval, keep rows per variant and print the paired rally-level and match-level sign-flip p for each variant against 'rules'.\n4. For ShuttleSet the cluster unit must be the match. load_clips currently sets group = clip stem (learn_hits.py:159), and shuttleset_test holds about 14 clips from 6 matches (config.py:59-60; ids sx<match>_<set> from build_train_set.py:89-102). Take match_id from index.json. With 6 matches the smallest possible two-sided p is 2/64 = 0.031.\n5. In hitter_eval.score, build rows from labs[j]['rally'].\n6. Real DJI_0009 structure (events_labeled.json): 11 rallies of 12, 11, 9, 9, 4, 3, 3, 2, 2, 2 and 1 hits, not the report's assumed 10 rallies of 3-10. Four rallies hold 41 of the 58 hits, so exact enumeration covers 2^11 = 2048 patterns, and the report's 'concentrated' scenario is the realistic one.\n7. Premise check: the repo never states 47/58 vs 34/58. config.py:46-48 gives rules recall 78% (about 45/58, at hitter_eval's 200 ms default). The '34 of 58' at config.py:51-52 is rules hits with the right hitter at floor 0, not the learned scorer's recall.\n8. Add scipy>=1.11 to evaluation/requirements.txt.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Optimal one-to-one event matching (scipy.optimize.linear_sum_assignment) instead of greedy matching",
+     "status": "not_done",
+     "where": "evaluation/metrics.py:226-242 (_greedy_match sorts by |dt|), called at metrics.py:250-251, scripts/learn_hits.py:217 and scripts/public_diag.py:42,93. Separate greedy copies: scripts/learn_hits.py:111-121 (labels training positives), scripts/hitter_eval.py:131-144 (match), scripts/learn_strokes.py:129-138. scripts/compare_runs.py:65-76 uses an order-dependent nearest-first loop. No test covers crossing pairs (evaluation/tests/test_benchmark.py:75-85 only).",
+     "change": "Write _match(gt, pred, tol, same_side) with the same inputs and the same (i, j, dt) output:\n- cost = |dt| for feasible pairs (side rule as at metrics.py:233), and a constant larger than len(gt)*tol for infeasible ones;\n- run linear_sum_assignment, then drop the infeasible pairs. This gives maximum cardinality first, then minimum total |dt|.\nKeep the name _greedy_match as an alias so learn_hits.py:217 and public_diag.py:42,93 need no change. Point hitter_eval.match, learn_hits.Clip.collect, learn_strokes and compare_runs.hits_agreement at it through a small wrapper over {'t_ms'} dicts. Add a test: gt [0, 90], pred [60, 150], tol 100 must give 2 matches, and f1_ignore_side must be >= f1. On DJI_0009 the effect on counts is small: only one gap between labelled hits (300 ms) is shorter than 2 x 200 ms. The main gain is fixing the f1_ignore_side inconsistency (see bugs).",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Wilson intervals, exact McNemar, TTestPower and cohens_kappa (statsmodels, with scipy equivalents)",
+     "status": "not_done",
+     "where": "evaluation/metrics.py:144-153 (ShuttleStats.summary), :210-219 (EventStats.summary) and :269-276 (RallyStats.summary) return point estimates only. evaluation/benchmark.py:123-131 (Markdown table: no CI or n columns). scripts/hitter_eval.py:184-208 (recall, precision and side_acc as bare ratios). rallyiq/strokes/learned.py:175-200 and scripts/learn_strokes.py:149,192 (accuracy and macro F1 only; rules_v1 and the model are scored on the same shots with no paired test). statsmodels is neither installed nor declared.",
+     "change": "- In the three summary() methods, add recall_ci and precision_ci using scipy.stats.binomtest(k, n).proportion_ci(method='wilson').\n- For paired comparisons (rules vs learned in learn_hits cmd_eval; rules_v1 vs model in learn_strokes), keep a found/correct flag per labelled item. eval_hits currently drops the matched gt indices (metrics.py:250-253). Then compute exact McNemar as binomtest(min(b, c), b + c, 0.5), labelled 'iid reference only'.\n- Use cohens_kappa for near/far side (hitter_eval side_right) and for stroke-type agreement.\n- Add statsmodels>=0.14 to evaluation/requirements.txt as an optional dependency, used only for cross-check tests and for TTestPower in a planning script.\n- Caveat from the verdict: the report's simulation varies only the recall gain, so its TTestPower video counts are optimistic. If the real F1-gain spread is 0.06, about 20 videos are needed at 60 hits each, not 12.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Wilson-indirect F1 confidence interval (Lam, Gopal & Qian)",
+     "status": "not_done",
+     "where": "evaluation/metrics.py:75-79 (_prf), :210-219 (EventStats.summary), also used by RallyStats.summary :269-276 and ShuttleStats.summary :144-153. scripts/learn_hits.py:391-394 and :600-606 print F1 with no interval.",
+     "change": "Add f1_ci_iid(tp, fp, fn):\n- nu = tp + fp + fn;\n- Wilson interval on (tp, nu) via binomtest(tp, nu).proportion_ci('wilson');\n- map both ends through F1 = 2F*/(1 + F*).\nReport it as 'f1_ci_iid' in the EventStats and RallyStats summaries, and as a column in the benchmark and learn_hits reports, captioned as within-clips and iid. Also compute F1 as 2tp/(2tp + fp + fn), so it is 0 rather than None when labels exist but nothing was predicted (bug 2).",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Power and sample-size planning (Connor 1987 formula plus Card et al. simulation)",
+     "status": "not_done",
+     "where": "The repo has no planning code, and the inputs it would need are not produced yet: the discordance rate psi needs per-gt found flags (metrics.py:250-253 discards them); rally variance needs per-rally rows (item 1); between-video spread needs per-match rows (learn_hits.py:596-597 stores only per-clip F1).",
+     "change": "Port the report's Connor formula and power_sim.py into scripts/power_plan.py. It reads the per-rally and per-match rows from a learn_hits eval report.json, estimates psi, sigma_r and tau, and prints how many videos and hits are needed. Two fixes to the model before trusting its counts:\n- let tau act on the F1 gain, not only on recall (the verdict found the current counts optimistic);\n- measure the ICC for the design effect from the rows instead of assuming 1.25-2.0.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "cleanlab>=2.8.0 confident-learning ranking of likely label errors for sam's screenshot review",
+     "status": "partly_done",
+     "where": "Shuttle: a check driven by model disagreement already ranks labelled frames for review. rallyiq/perception/shuttle/training.py:444-474 (disagreements); scripts/shuttle_loop.py:183-185 (check_order sorts by model score), :188-239 (contact sheet), :242-258 (run_check); label_tool --check reads the result. It uses the last-epoch model trained on the train part (shuttle_loop.py:466; training.py:434-440), so frames in the train part are scored in-sample. Hits: nothing exists. scripts/learn_hits.py:285-296 (oof_probs returns a dict per clip), and :360-361 and :376 already concatenate y and the out-of-fold probabilities in clip order.",
+     "change": "Add a --label-audit option to cmd_train, after learn_hits.py:380:\n- y = np.concatenate([c.y for c in clips]); p = np.concatenate([probs[c.cid] for c in clips]);\n- run cleanlab.filter.find_label_issues(y.astype(int), np.c_[1 - p, p], return_indices_ranked_by='self_confidence');\n- map the indices back to (clip, candidate t_ms) and write a contact sheet like shuttle_loop.contact_sheet.\nCaveats:\n- cmd_train trains only on ShuttleSet (index.json), so this audits ShuttleSet labels and timing offsets, not sam's labels. For sam's DJI labels, score Clip.collect candidates with the bundled scorer, which was trained on ShuttleSet and is therefore out-of-sample there.\n- For the shuttle check, rank only val-part frames, or use an out-of-fold model.\n- Missed hits that are not in the candidate list cannot be found (recall_ceiling, learn_hits.py:127).\n- Pin cleanlab>=2.8.0 in an optional extra only, never in the base dependencies (2.7.1 and earlier are AGPL).",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Annotator agreement: positive specific agreement (PSA), an in-house nominal Krippendorff alpha, blind re-review and planted canary errors",
+     "status": "not_done",
+     "where": "evaluation/tools/label_tool.py:193-194 (hit() stores only t_ms, side and player: no unsure flag and no blind mode; its 'uncertain' list at :57 and :142-176 holds shuttle frames to check, taken from the prefill). evaluation/schema.py:18 and :91-95 (hits have no unsure field). scripts/hitter_eval.py:115-116 drops 'U' labels, but only in the doubles review format. config.py:116-117 mentions hits the reviewer marked unsure, recorded outside the schema.",
+     "change": "- Schema: add an optional hits[].unsure boolean (validate already accepts extra keys).\n- label_tool: a key to toggle unsure, and a --blind mode that hides prefill and sources and shows shuffled candidate times (the union of model A, model B, prefill and random frames).\n- New evaluation/agreement.py: match two label documents with the item-2 matcher, then report PSA = 2*matched/(n1 + n2), the SD of timing offsets in ms, and side agreement via about 20 lines of numpy nominal alpha. Do not use the GPL-3.0 krippendorff package.\n- Canary script: copy a prefill, delete, add or shift 4-6 hits, log them, and later report sam's catch rate with a Wilson CI.\n- In eval_hits, treat unsure labels as ignore zones in the main result, and also report the two variants (all unsure counted as hits, none counted).",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Tolerances in milliseconds, reported at several levels (tight 33/67/100 ms plus tight_avgF1, loose 200 ms), with timing offsets in ms",
+     "status": "partly_done",
+     "where": "Hit tolerance is set in frames: evaluation/metrics.py:18 (HIT_TOL_FRAMES = 3) and :247. Three frames is 120/100/60/50 ms at 25/30/50/60 fps; ShuttleSet fps values are listed at evaluation/public/shuttleset.py:30.\n\nA loose +-6-frame variant already exists, but it works by temporarily overwriting the module global HIT_TOL_FRAMES: scripts/learn_hits.py:587-592, scripts/public_eval.py:44-51, and learn_hits.score :209-225.\n\nhitter_eval matches at +-200 ms (scripts/hitter_eval.py:218), so the DJI_0009 figures in config.py:46-53 use a different tolerance from the ShuttleSet figures in config.py:59-62. events_tune uses +-3 frames and ignores side (events_tune.py:8-9, 95-98). Offsets are reported in frames (metrics.py:204, 218, 253).\n\nShuttle: the benchmark counts a hit at 12 px@1080p (metrics.py:17), but fine-tune validation and shuttle_loop promotion use 10 px (training.py:68).",
+     "change": "- Give eval_hits(gt, pred, tol_ms=None) a real argument, defaulting to HIT_TOL_MS = 100, and add TIGHT_MS = (33, 67, 100) and LOOSE_MS = 200.\n- EventStats.summary returns F1 per tolerance plus tight_avgF1; benchmark settings record tol_ms.\n- Replace every HIT_TOL_FRAMES override with the argument, and report offsets in ms.\n- hitter_eval prints both 100 and 200 ms.\n- Shuttle: use one pixel tolerance, or report both 10 and 12 px.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Video-level dev/test/train split with a sealed, logged test set, and DJI_0009 moved to dev",
+     "status": "partly_done",
+     "where": "Already done: clips.yaml has eval/train splits that keep each match on one side (evaluation/README.md:25); ShuttleSet is held out by match (evaluation/public/shuttleset.py:63-73); hit-scorer CV is grouped by match (scripts/learn_hits.py:278-282); the stroke classifier uses GroupKFold by match (rallyiq/strokes/learned.py:192; scripts/learn_strokes.py:140, group = match_id).\n\nMissing:\n- only eval and train exist as splits (evaluation/benchmark.py:177), and nothing logs test runs;\n- DJI_0009 and the '14 held-out ShuttleSet clips' are both used again and again for parameter decisions (config.py:46-53, 59-62, 93-95, 116-118, 127-128, 135-137, 139-140), so both are now dev sets;\n- shuttle_loop validates on the last 30% of the same clips it trains on (scripts/shuttle_loop.py:131-146; scripts/finetune_shuttle.py:56-59), and whole-clip --holdout is optional (:138-140);\n- events_tune's generalisation check alternates clips rather than matches (events_tune.py:172).",
+     "change": "- Add 'dev' and 'test' split values to clips.yaml and to the benchmark --split choices.\n- benchmark --split test appends {time, git commit, clips, view count} to evaluation/test_log.jsonl and prints how many times the set has been viewed.\n- Re-label the DJI_0009 and shuttleset_test figures in config.py comments as dev numbers.\n- Build a fresh test set split by video or match: at least 6 videos with about 60 hits each.\n- shuttle_loop: default to whole-clip holdout once 2 or more reviewed clips exist, and warn when validation is only a time split.\n- events_tune: split its halves by match.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Protocol for comparing versions A and B: rally-level test when there are fewer than 6 videos, video-level sign-flip when there are 6 or more, and 'indistinguishable' as the default verdict",
+     "status": "not_done",
+     "where": "scripts/learn_hits.py:567-614 (cmd_eval ranks variants by pooled F1); scripts/learn_hits.py:386-389 and :493 (choose by maximum F1); scripts/shuttle_loop.py:152-171 (decide uses a fixed min_gain of 0.01 and max_precision_drop of 0.03 on pooled frame F1, after the candidate's epoch and threshold were already chosen on those same frames, as the docstring admits at :20-21); rallyiq/perception/shuttle/training.py:247 and :305-310 (counts pooled across clips); scripts/events_tune.py:118 (accepts any objective gain above 1e-4).",
+     "change": "- In cmd_eval, for each variant against rules, print: delta F1, the rally-level sign-flip p with a BCa interval, the match-level sign-flip p (V = 6 for ShuttleSet), and a verdict string following the report's table. Never print 'better' when V < 6.\n- In shuttle_loop.decide, require the lower bound of a cluster bootstrap of delta F1 (over clips, or over rallies when only a time split is available), taken at each model's own threshold, to be above 0.\n- Keep shuttle counts per clip. disagreements already evaluates one clip at a time (training.py:461-468) and then pools the counts. Shuttle frames are strongly autocorrelated, so a frame-level iid interval would be far too narrow.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "compare_runs.py --labels: turn 'how much did the output change' into 'which run is more accurate, with p-value and CI'",
+     "status": "not_done",
+     "where": "scripts/compare_runs.py:9-11 (the docstring says it cannot tell which run is more accurate), :65-76 (hits_agreement), :79-102 (compare).",
+     "change": "Add --labels DIR and --manifest. For each clip both runs share:\n- convert both runs' artifacts with evaluation.from_contracts.convert, the same way learn_hits._events_preds does (learn_hits.py:511-521);\n- score both with eval_hits and eval_shuttle, keeping per-rally rows;\n- print delta F1 with the rally-level sign-flip p, the CI, n_hits and n_videos.\nKeep the existing label-free agreement table.",
+     "effort": "medium"
+    },
+    {
+     "recommendation": "Reporting rules: give n_hits and n_videos next to every F1, and base the pass threshold on a confidence interval",
+     "status": "partly_done",
+     "where": "evaluation/benchmark.py:99-111 stores clip counts, and hit gt/pred counts (metrics.py:216), in the JSON. But the Markdown row (benchmark.py:123-131) shows no n_hits and no CI. The pass threshold compares a point estimate with 0.90 (benchmark.py:27-30 and :143-146; evaluation/README.md:72; README.md:329). _weakest ranks conditions by point estimate whatever their size (benchmark.py:160-169). Per-condition groups exist (GROUP_KEYS = discipline, camera, source, venue at benchmark.py:24), but there is no device key.",
+     "change": "- Add n_hits, n_videos and f1_ci columns to HEADER and _row.\n- Replace the threshold with something like 'video-level 95% CI lower bound >= 0.85 and V >= 6', and print 'not testable' when V < 6.\n- Rank weakest conditions by CI upper bound, or require a minimum n.\n- Add device to GROUP_KEYS and to the clips.yaml conditions.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Sports spotting evaluation practice: report several tolerances (SoccerNet tight/loose, E2E-Spot mAP@delta) and split the test set by video (F3Set, E2E-Spot)",
+     "status": "partly_done",
+     "where": "A single loose variant exists: +-6 frames at scripts/learn_hits.py:587-592 and scripts/public_eval.py:44-51. ShuttleSet's test set is held out by match (evaluation/public/shuttleset.py:63-73).",
+     "change": "Covered by the multi-tolerance item (millisecond tight/loose sets) and the split item (test set by video or match). Do not vendor F3Set code: its repo has no LICENSE. ShuttleSet usage terms are already noted at scripts/public_eval.py:12-13.",
+     "effort": "small"
+    },
+    {
+     "recommendation": "Feed detector reliability per condition (recall and precision CIs) into MatchStats confidence and the coach",
+     "status": "not_done",
+     "where": "rallyiq/report/stats.py:81-93 (_conf derives status and confidence from sample size n only; it already has a degrade flag). rallyiq/report/coach/grounding.py:6 and :98-104 (an insight's confidence is capped at its weakest evidence). No detector_reliability.json exists.",
+     "change": "- Have the benchmark write per-condition recall and precision CIs to a detector_reliability.json shipped with the models.\n- In report/stats.py, set degrade=True (or cap confidence) for metrics that depend on hit counts, such as shots per rally and stroke-type shares, when the matching condition's recall CI lower bound is below a threshold or V < 6.\n- grounding.py then carries the lower confidence through to the coach output on its own.",
+     "effort": "medium"
+    }
+   ],
+   "bugs": [
+    {
+     "where": "evaluation/metrics.py:226-253 (_greedy_match / eval_hits); scripts/events_tune.py:96-98 optimises on its tp_any_side output",
+     "problem": "Greedy matching by smallest |dt| does not find the maximum one-to-one matching, so it can undercount TP. As a result f1_ignore_side can come out lower than the side-aware f1, even though matching without the side rule allows every pair that matching with it allows and more. events_tune builds its objective from tp_any_side.",
+     "evidence": "Ran the repo code with fps 30 (tol = 100 ms). gt = [{t 0, near}, {t 90, far}], pred = [{t 60, near}, {t 150, far}]. _greedy_match with same_side=True gives [(0,0,60), (1,1,60)]; with same_side=False it gives [(1,0,-30)]. eval_hits(...).summary() reports f1 = 1.0 and f1_ignore_side = 0.5."
+    },
+    {
+     "where": "evaluation/metrics.py:75-79 (_prf), then evaluation/benchmark.py:160-169 (_weakest) and scripts/learn_hits.py:596-609",
+     "problem": "F1 is None instead of 0 when there are labelled events but no predictions. The Markdown shows a dash, and _weakest skips None values (benchmark.py:167), so a condition where the detector found nothing at all is never listed among the weakest conditions. The per-clip table in learn_hits cmd_eval also shows a dash.",
+     "evidence": "benchmark.evaluate_clip(gt_doc(), None) with the test fixture returns hits {'recall': 0.0, 'precision': None, 'f1': None}; rallies and shuttle F1 are None as well. In _prf, 'if p and r' fails because p is None, and the fallback also returns None."
+    },
+    {
+     "where": "scripts/events_tune.py:63-64 (Clip.predict) and scripts/hits_ablation.py:72-73",
+     "problem": "segment_events is called without off_court, so mask_off_court_views (default True, config.py:63) is silently switched off. Production passes it (rallyiq/events/stage.py:38-45), and so do learn_hits.py:80-84 and hitter_eval.py:77-80. events_tune therefore tunes rule parameters for a pipeline that is not the one shipped, on the very broadcast clips where config.py:56-62 says masking moves rule hit F1 from 56.4 to 62.2% and rally F1 from 55.0 to 82.1%. Its Clip never loads calibration.json. hits_ablation's counts likewise differ from production.",
+     "evidence": "events_tune.py:64: segment_events(self.shuttle, self.poses, cfg, video_end_ms=float(self.meta.duration_ms)). hits_ablation.py:73: segment_events(shuttle_from_contract(track), poses, cfg, video_end_ms=...). Compare stage.py:45: off_court=off."
+    },
+    {
+     "where": "scripts/learn_hits.py:375-383, 386-389, 400-401, 419 (and the search command at :455-456 and :493)",
+     "problem": "Several choices are made on the same out-of-fold predictions whose F1 is then reported: hidden/l2 by OOF log-loss (:379-380), the three thresholds (:381) and the side threshold (:383). The tuned maximum is then labelled 'out-of-fold' in the report and saved as spec['trained_on']['cv']. The 'rules, re-thresholded' row is also tuned on that data, but the plain 'rules' row is not, so the learned rows look better than they are. cmd_search adds another round of selection on the same clips.",
+     "evidence": "tune_thresholds(clips, probs, base) at :381 searches a 5 x 11 x 5 grid on the out-of-fold probabilities of all clips and returns the best score as cv. That cv is printed as 'learned (...), out-of-fold' at :400 and stored at :419."
+    },
+    {
+     "where": "scripts/events_tune.py:172",
+     "problem": "The tune-on-one-half, test-on-the-other check alternates clips in sorted order. When --dir holds several clips per match (build_train_set output, ids sx<match>_<set> or st<match>_<set>), sets from the same match end up in both halves, so match, venue and broadcast leak into the 'does it generalise' result. The default dir (public_eval output, one clip per match) is not affected.",
+     "evidence": "halves = (clips[0::2], clips[1::2]). scripts/build_train_set.py:91-102 creates one clip per set of every match, with id f\"{prefix}{int(m['id']):02d}_{set_csv.stem}\"."
+    },
+    {
+     "where": "scripts/finetune_shuttle.py:56-59 (split_by_time), called from scripts/shuttle_loop.py:141",
+     "problem": "split_by_time crashes when frac = 1.0. That is what shuttle_loop --val-frac 0 passes, for example when validating only on --holdout clips.",
+     "evidence": "cut = frames[int(len(frames) * frac)]: with frac = 1.0 the index equals len(frames), which raises IndexError. shuttle_loop passes 1.0 - val_frac."
+    }
+   ]
+  }
+ }
+]

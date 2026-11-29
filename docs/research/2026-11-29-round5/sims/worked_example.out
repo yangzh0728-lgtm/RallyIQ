@@ -1,0 +1,39 @@
+== 1. Marginal Wilson 95% CIs (recall, iid hits)
+  rules    47/58 = 0.810  Wilson [0.691, 0.891]  scipy [0.691, 0.891]
+  learned  34/58 = 0.586  Wilson [0.458, 0.704]  scipy [0.458, 0.704]
+  statsmodels wilson rules: [0.691 0.891]  learned: [0.458 0.704]
+
+== 2. Paired McNemar over all tables consistent with the margins
+  both  rules_only(b) learned_only(c) neither  p_exact   p_midp   d=(b-c)/n  Wald95%
+    23            24              11       0  4.10e-02  2.88e-02  0.224  [0.033, 0.416]  statsmodels exact p=4.10e-02
+    24            23              10       1  3.51e-02  2.43e-02  0.224  [0.039, 0.409]
+    25            22               9       2  2.94e-02  2.01e-02  0.224  [0.045, 0.403]
+    26            21               8       3  2.41e-02  1.61e-02  0.224  [0.052, 0.397]
+    27            20               7       4  1.92e-02  1.25e-02  0.224  [0.058, 0.390]
+    28            19               6       5  1.46e-02  9.36e-03  0.224  [0.065, 0.383]
+    29            18               5       6  1.06e-02  6.61e-03  0.224  [0.073, 0.376]
+    30            17               4       7  7.20e-03  4.34e-03  0.224  [0.080, 0.368]
+    31            16               3       8  4.43e-03  2.58e-03  0.224  [0.089, 0.360]
+    32            15               2       9  2.35e-03  1.31e-03  0.224  [0.097, 0.351]
+    33            14               1      10  9.77e-04  5.19e-04  0.224  [0.107, 0.342]
+    34            13               0      11  2.44e-04  1.22e-04  0.224  [0.117, 0.331]  statsmodels exact p=2.44e-04
+
+== 3. F1 with hypothetical FP counts, Wilson-indirect CI (iid)
+  rules    TP=47 FP=13 FN=11  P=0.783 R=0.810 F1=0.797  95% [0.706, 0.864]
+  learned  TP=34 FP=7 FN=24  P=0.829 R=0.586 F1=0.687  95% [0.575, 0.780]
+
+== 4. Rally-clustered tests (10 assumed rallies)
+  both=23 alloc=spread       sign-flip p(recall) median=0.0859 max=0.2500 | p(F1) median=0.1885 max=0.3750
+      cluster-bootstrap BCa dRecall=0.224 [0.020, 0.411]   dF1=0.110 [-0.069, 0.266]
+  both=23 alloc=concentrated sign-flip p(recall) median=0.4316 max=0.4316 | p(F1) median=0.5527 max=0.5527
+      cluster-bootstrap BCa dRecall=0.224 [-0.185, 0.638]   dF1=0.110 [-0.184, 0.475]
+  both=34 alloc=spread       sign-flip p(recall) median=0.0156 max=0.0312 | p(F1) median=0.0488 max=0.1562
+      cluster-bootstrap BCa dRecall=0.224 [0.125, 0.324]   dF1=0.110 [-0.002, 0.189]
+  both=34 alloc=concentrated sign-flip p(recall) median=0.5000 max=0.5000 | p(F1) median=0.6875 max=0.6875
+      cluster-bootstrap BCa dRecall=0.224 [0.000, 0.632]   dF1=0.110 [-0.057, 0.500]
+
+== 5. Sample size (Connor 1987) for paired recall difference, alpha=.05, power=.8
+  psi = share of hits found by exactly one model (DJI_0009 observed: 13/58=0.22 .. 35/58=0.60)
+  delta=0.05  psi=0.10:   312 hits  psi=0.15:   469 hits  psi=0.20:   626 hits  psi=0.30:   940 hits
+  delta=0.10  psi=0.10:    77 hits  psi=0.15:   116 hits  psi=0.20:   155 hits  psi=0.30:   234 hits
+  x design effect 1+(m-1)*ICC for direction clustering in rallies (m~6): {0.05: 1.25, 0.1: 1.5, 0.2: 2.0}

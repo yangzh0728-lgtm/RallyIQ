@@ -1,0 +1,67 @@
+H=60 hits/video, psi=0.2, sigma_rally=0.1, base P=R=0.8, sims=400
+
+# Type I error (delta = 0)
+tau=0.00 V= 1 mcnemar_hits=0.050 rally_flip=0.030 video_t=0.000 video_flip=0.000
+tau=0.00 V= 3 mcnemar_hits=0.065 rally_flip=0.052 video_t=0.052 video_flip=0.000
+tau=0.00 V= 6 mcnemar_hits=0.052 rally_flip=0.040 video_t=0.050 video_flip=0.025
+tau=0.00 V=12 mcnemar_hits=0.087 rally_flip=0.052 video_t=0.060 video_flip=0.055
+tau=0.06 V= 1 mcnemar_hits=0.152 rally_flip=0.092 video_t=0.000 video_flip=0.000
+tau=0.06 V= 3 mcnemar_hits=0.147 rally_flip=0.092 video_t=0.070 video_flip=0.000
+tau=0.06 V= 6 mcnemar_hits=0.138 rally_flip=0.117 video_t=0.043 video_flip=0.028
+tau=0.06 V=12 mcnemar_hits=0.138 rally_flip=0.100 video_t=0.055 video_flip=0.058
+
+# Power
+delta=0.05 tau=0.00 V= 1 hits~  60 mcnemar_hits=0.11 rally_flip=0.12 video_t=0.00 video_flip=0.00
+delta=0.05 tau=0.00 V= 2 hits~ 120 mcnemar_hits=0.17 rally_flip=0.29 video_t=0.08 video_flip=0.00
+delta=0.05 tau=0.00 V= 4 hits~ 240 mcnemar_hits=0.38 rally_flip=0.61 video_t=0.29 video_flip=0.00
+delta=0.05 tau=0.00 V= 6 hits~ 360 mcnemar_hits=0.46 rally_flip=0.74 video_t=0.54 video_flip=0.37
+delta=0.05 tau=0.00 V= 8 hits~ 480 mcnemar_hits=0.56 rally_flip=0.87 video_t=0.76 video_flip=0.73
+delta=0.05 tau=0.00 V=12 hits~ 720 mcnemar_hits=0.76 rally_flip=0.96 video_t=0.92 video_flip=0.93
+delta=0.05 tau=0.00 V=16 hits~ 960 mcnemar_hits=0.88 rally_flip=1.00 video_t=0.98 video_flip=0.99
+delta=0.05 tau=0.00 V=24 hits~1440 mcnemar_hits=0.97 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.05 tau=0.00 V=32 hits~1920 mcnemar_hits=0.99 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.05 tau=0.03 V= 1 hits~  60 mcnemar_hits=0.13 rally_flip=0.13 video_t=0.00 video_flip=0.00
+delta=0.05 tau=0.03 V= 2 hits~ 120 mcnemar_hits=0.23 rally_flip=0.34 video_t=0.08 video_flip=0.00
+delta=0.05 tau=0.03 V= 4 hits~ 240 mcnemar_hits=0.39 rally_flip=0.60 video_t=0.32 video_flip=0.00
+delta=0.05 tau=0.03 V= 6 hits~ 360 mcnemar_hits=0.48 rally_flip=0.76 video_t=0.55 video_flip=0.36
+delta=0.05 tau=0.03 V= 8 hits~ 480 mcnemar_hits=0.57 rally_flip=0.81 video_t=0.69 video_flip=0.67
+delta=0.05 tau=0.03 V=12 hits~ 720 mcnemar_hits=0.73 rally_flip=0.94 video_t=0.88 video_flip=0.88
+delta=0.05 tau=0.03 V=16 hits~ 960 mcnemar_hits=0.84 rally_flip=0.99 video_t=0.96 video_flip=0.97
+delta=0.05 tau=0.03 V=24 hits~1440 mcnemar_hits=0.96 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.05 tau=0.03 V=32 hits~1920 mcnemar_hits=0.98 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.05 tau=0.06 V= 1 hits~  60 mcnemar_hits=0.17 rally_flip=0.18 video_t=0.00 video_flip=0.00
+delta=0.05 tau=0.06 V= 2 hits~ 120 mcnemar_hits=0.23 rally_flip=0.33 video_t=0.08 video_flip=0.00
+delta=0.05 tau=0.06 V= 4 hits~ 240 mcnemar_hits=0.36 rally_flip=0.51 video_t=0.22 video_flip=0.00
+delta=0.05 tau=0.06 V= 6 hits~ 360 mcnemar_hits=0.45 rally_flip=0.67 video_t=0.41 video_flip=0.27
+delta=0.05 tau=0.06 V= 8 hits~ 480 mcnemar_hits=0.58 rally_flip=0.81 video_t=0.56 video_flip=0.58
+delta=0.05 tau=0.06 V=12 hits~ 720 mcnemar_hits=0.66 rally_flip=0.92 video_t=0.72 video_flip=0.77
+delta=0.05 tau=0.06 V=16 hits~ 960 mcnemar_hits=0.76 rally_flip=0.97 video_t=0.87 video_flip=0.91
+delta=0.05 tau=0.06 V=24 hits~1440 mcnemar_hits=0.89 rally_flip=1.00 video_t=0.98 video_flip=0.98
+delta=0.05 tau=0.06 V=32 hits~1920 mcnemar_hits=0.95 rally_flip=1.00 video_t=0.99 video_flip=0.99
+delta=0.10 tau=0.00 V= 1 hits~  60 mcnemar_hits=0.30 rally_flip=0.46 video_t=0.00 video_flip=0.00
+delta=0.10 tau=0.00 V= 2 hits~ 120 mcnemar_hits=0.55 rally_flip=0.84 video_t=0.18 video_flip=0.00
+delta=0.10 tau=0.00 V= 4 hits~ 240 mcnemar_hits=0.85 rally_flip=0.98 video_t=0.81 video_flip=0.00
+delta=0.10 tau=0.00 V= 6 hits~ 360 mcnemar_hits=0.96 rally_flip=1.00 video_t=0.98 video_flip=0.91
+delta=0.10 tau=0.00 V= 8 hits~ 480 mcnemar_hits=0.99 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.00 V=12 hits~ 720 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.00 V=16 hits~ 960 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.00 V=24 hits~1440 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.00 V=32 hits~1920 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.03 V= 1 hits~  60 mcnemar_hits=0.30 rally_flip=0.42 video_t=0.00 video_flip=0.00
+delta=0.10 tau=0.03 V= 2 hits~ 120 mcnemar_hits=0.53 rally_flip=0.82 video_t=0.15 video_flip=0.00
+delta=0.10 tau=0.03 V= 4 hits~ 240 mcnemar_hits=0.83 rally_flip=0.97 video_t=0.73 video_flip=0.00
+delta=0.10 tau=0.03 V= 6 hits~ 360 mcnemar_hits=0.94 rally_flip=1.00 video_t=0.97 video_flip=0.85
+delta=0.10 tau=0.03 V= 8 hits~ 480 mcnemar_hits=0.97 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.03 V=12 hits~ 720 mcnemar_hits=0.99 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.03 V=16 hits~ 960 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.03 V=24 hits~1440 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.03 V=32 hits~1920 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.06 V= 1 hits~  60 mcnemar_hits=0.36 rally_flip=0.51 video_t=0.00 video_flip=0.00
+delta=0.10 tau=0.06 V= 2 hits~ 120 mcnemar_hits=0.56 rally_flip=0.83 video_t=0.14 video_flip=0.00
+delta=0.10 tau=0.06 V= 4 hits~ 240 mcnemar_hits=0.75 rally_flip=0.95 video_t=0.63 video_flip=0.00
+delta=0.10 tau=0.06 V= 6 hits~ 360 mcnemar_hits=0.90 rally_flip=0.99 video_t=0.90 video_flip=0.76
+delta=0.10 tau=0.06 V= 8 hits~ 480 mcnemar_hits=0.95 rally_flip=1.00 video_t=0.97 video_flip=0.97
+delta=0.10 tau=0.06 V=12 hits~ 720 mcnemar_hits=0.99 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.06 V=16 hits~ 960 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.06 V=24 hits~1440 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
+delta=0.10 tau=0.06 V=32 hits~1920 mcnemar_hits=1.00 rally_flip=1.00 video_t=1.00 video_flip=1.00
