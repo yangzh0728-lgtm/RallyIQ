@@ -121,3 +121,28 @@
 
 ## 上传页 / 拍摄指引
 - `web/src/pages/Home.tsx:104` 现在写“不限机位和帧率”。建议改为：底线后 ≥3 m、高 ≥1.5 m；DJI Wide + 关 RockSteady；GoPro Linear；iPhone 1x；帧率对齐电网（50 Hz 地区 25/50 fps）；最高码率。`probe.py` 读码率，`ingest/quality.py` 加频闪和码率检查。
+
+---
+
+# 第五轮补充（教练报告核查与评测、小样本评测）
+
+详见 `../2026-11-29-web-research-round5.md`。
+
+## 教练报告（LLM coach）
+- **Bug**：`report/coach/grounding.py:65` 的“分数写成百分比”分支对计数 1 也生效，引用含计数 1 的分布时 94–106 的任何数字都通过。只对非整数、(0,1] 的 Metric 值启用。
+- **Bug**：`grounding.py:32` 的 `_LABEL_TOKENS` 会剥掉右括号前、比较号后的数字（“30%（n=99），…”不被查）。列表编号锚定到行首或句首。
+- **Bug**：`coach/__init__.py:69` 的 summary 原样照抄不核查，`ground_training` 也不查 why 里的数字；契约注释（`contracts/models.py:841-842`）说每条都核查。
+- **Bug**：`prompt.py:39-41,146-149` 通过 style_card 发给 LLM 的战术成功率、推荐占比、习惯百分比不在任何证据 key 里，正确引用也会被标“含未核实数字”。
+- 新检查（纯正则加查表，按顺序）：数字绑定球员/单位/分母 → 取消 ≤3 跳过并加入派生计数 → 中文数词 → 量词阈值表 → 比较方向和差值 → 技术词门控 → 保留措辞和 n → 因果措辞降级 → 球员字段一致。之后再改契约加 denominator、改 schema 让 LLM 声明数字来源。
+- 离线评测：先做第 0 层（对正确报告做变异，测每类检出率和正确句误报率），建 `evaluation/coach/`；判官与生成模型不同家族；缓存原始生成并加 PROMPT_VERSION。
+
+## 击球检测 / 评测（所有在比版本的训练线程）
+- DJI_0009 已用来调参，改称开发集；先凑 6 个视频片段、每段约 60 拍作第一版测试集（能检测 10 个点 F1 差异）。5 个点差异需要 9–20 段。标注分散到更多视频，每段短。
+- `EventStats` 按回合输出计数行；比较版本时视频 <6 用回合级符号翻转，只能说“在这几段上更好”；视频 ≥6 用视频级检验。每个 F1 都附 n_hits、n_videos 和区间。
+- **Bug/偏差**：`scripts/learn_hits.py:379-383` 在同一批 OOF 预测上选超参和阈值，再把最好值标为 “out-of-fold”（`:400,419`），学习版被高估。
+- **Bug**：`scripts/events_tune.py:63-64`、`scripts/hits_ablation.py:72-73` 调 `segment_events` 没传 `off_court`，调参用的流水线和线上不同（线上默认屏蔽非球场画面，转播片段回合 F1 55.0→82.1%）。
+- `events_tune.py:172` 的两半划分按排序交替，同一场比赛的多局会跨两边；改为按比赛分。
+- `evaluation/metrics.py:226-242` 贪心匹配换成 `linear_sum_assignment`；容差改成毫秒（现在 3 帧在 60 fps 只有 ±50 ms）；`metrics.py:75-79` 无预测时 F1 应为 0 不是 None。
+- `scripts/finetune_shuttle.py:56-59` 的 `split_by_time` 在 frac=1.0 时 IndexError（`shuttle_loop --val-frac 0`）。
+- `shuttle_loop.decide`（`:152-171`）的采纳规则改为“簇 bootstrap 的 ΔF1 下界 >0”，阈值和 epoch 不要在同一批验证帧上选完再比。
+- 标签审计：盲复核 1 个回合算 PSA；预标里植入 4–6 处已知错误估计残余错误率；`cleanlab>=2.8.0`（Apache-2.0）排最可疑的标签给 sam。
