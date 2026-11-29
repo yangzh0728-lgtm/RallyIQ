@@ -74,6 +74,22 @@ export function rallyLog(ev: EventsResult, label: (t: string) => string = (t) =>
   return { rallies, games };
 }
 
+/**
+ * The game each rally was played in, for reading the log one game at a time. A rally with a point carries its
+ * game from the running score. One without a point (no winner was called) was played in the game of the next
+ * point, because a game only ends on a point; after the last point it stays in that game.
+ */
+export function gameOfRallies(rallies: { game_no: number | null }[]): (number | null)[] {
+  const out: (number | null)[] = [];
+  let game: number | null = null;
+  for (let i = rallies.length - 1; i >= 0; i--) {
+    game = rallies[i].game_no ?? game;
+    out[i] = game;
+  }
+  for (let i = 1; i < out.length; i++) out[i] ??= out[i - 1];
+  return out;
+}
+
 /** Lead after each decided rally: positive = first side ahead. */
 export function leadSeries(rallies: RallyLine[], sides: [string, string]) {
   return rallies

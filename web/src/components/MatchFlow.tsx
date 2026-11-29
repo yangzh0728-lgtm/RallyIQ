@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { compareRows, leadSeries, type CompareRow } from "../lib/flow";
+import { compareRows, gameOfRallies, leadSeries, type CompareRow } from "../lib/flow";
 import { colorOf, labelOf } from "../lib/players";
 import { fmtValue, STATUS_LABEL } from "../lib/report";
 import { formatMs } from "../lib/corrections";
@@ -250,15 +250,14 @@ export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId:
   const [game, setGame] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
   const sides = useMemo(() => [...new Set(rallies.map((r) => r.winner).filter((w): w is NonNullable<typeof w> => !!w))].sort(), [rallies]);
-  const games = useMemo(() => [...new Set(rallies.map((r) => r.game_no).filter((g): g is number => g != null))].sort((a, b) => a - b), [rallies]);
+  // A rally nobody won has no game of its own in the log; it is listed with the game it was played in.
+  const gameOf = useMemo(() => gameOfRallies(rallies), [rallies]);
+  const games = useMemo(() => [...new Set(gameOf.filter((g): g is number => g != null))].sort((a, b) => a - b), [gameOf]);
   if (!rallies.length) return null;
   const maxShots = Math.max(1, ...rallies.map((r) => r.shots));
   const inGame = games.length > 1 && game != null && games.includes(game) ? game : null;
-  const shown = rallies.filter(
-    (r: RallyLine) =>
-      (inGame == null || r.game_no === inGame) &&
-      (filter === "all" ? true : filter === "long" ? r.shots >= 7 : filter === "short" ? r.shots <= 4 : r.winner === filter),
-  );
+  const pool = inGame == null ? rallies : rallies.filter((_, i) => gameOf[i] === inGame);
+  const shown = pool.filter((r: RallyLine) => (filter === "all" ? true : filter === "long" ? r.shots >= 7 : filter === "short" ? r.shots <= 4 : r.winner === filter));
   const narrowed = filter !== "all" || inGame != null;
   // A full match has 60+ rallies: start with the first rows, the button below shows the rest.
   const foldable = shown.length > RALLY_ROWS + 4;
@@ -268,7 +267,7 @@ export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId:
   const firstLen = mean(rallies.slice(0, half).map((r) => r.shots));
   const secondLen = mean(rallies.slice(half).map((r) => r.shots));
   const options: { value: Filter; label: string; title: string; side?: string }[] = [
-    { value: "all", label: `全部 ${rallies.length}`, title: `全部 ${rallies.length} 个回合` },
+    { value: "all", label: `全部 ${pool.length}`, title: inGame == null ? `全部 ${pool.length} 个回合` : `第 ${inGame} 局的全部 ${pool.length} 个回合` },
     { value: "long", label: "长回合 ≥7 拍", title: "长回合（≥7 拍）" },
     { value: "short", label: "短回合 ≤4 拍", title: "短回合（≤4 拍）" },
     ...sides.map((s) => ({ value: s, label: `${s} 得分`, title: `${s} 得分的回合`, side: s })),
@@ -283,7 +282,7 @@ export function RallyTable({ stats, videoId, id }: { stats: MatchStats; videoId:
           <select
             className="small"
             aria-label="按局筛选"
-            title="只看某一局；没有标注胜负的回合不属于任何一局"
+            title="只看某一局的回合"
             value={inGame ?? ""}
             onChange={(e) => setGame(e.target.value ? Number(e.target.value) : null)}
           >
