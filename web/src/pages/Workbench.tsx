@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CorrectionPanel, StatusPill } from "../components/CorrectionPanel";
 import { HeatmapPanel } from "../components/HeatmapPanel";
 import { JobDetail, useJob } from "../components/JobProgress";
@@ -265,6 +265,23 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
   );
   const [showKeys, setShowKeys] = useState(false);
 
+  // The left column (overview, video conditions, heatmap) is reference material: on laptop-sized windows it
+  // starts hidden so the video gets the width. A choice made with the toggle wins and is remembered.
+  const wide = useSyncExternalStore(subscribeWide, isWide);
+  const [infoPref, setInfoPref] = useState<boolean | null>(readInfoPref);
+  const infoWanted = infoPref ?? wide;
+  const toggleInfo = useCallback(() => {
+    const next = !infoWanted;
+    setInfoPref(next);
+    try {
+      localStorage.setItem(INFO_KEY, next ? "1" : "0");
+    } catch {
+      /* private mode: the choice lasts for this page load only */
+    }
+  }, [infoWanted]);
+  // Court tools live in that column, so it stays open while one of them is in use.
+  const showInfo = infoWanted || calibrating || choosingCourt;
+
   // The button that holds focus because it was clicked, as opposed to reached with Tab (see the Space shortcut).
   const clickedButton = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
@@ -320,6 +337,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
         },
         n: () => nextReview(1),
         N: () => nextReview(-1),
+        i: () => toggleInfo(),
         "?": () => setShowKeys((v) => !v),
         Escape: () => setShowKeys(false),
       };
@@ -331,7 +349,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [clock, events, fps, seekShot, nextReview]);
+  }, [clock, events, fps, seekShot, nextReview, toggleInfo]);
 
   const doExport = async (format: "json" | "csv") => {
     const url = api.exportUrl(video.video_id, format);
@@ -390,14 +408,18 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
               <Icon name="flag" />
               {reviewQueue.length ? `下一个待复核 · ${reviewQueue.length}` : "没有待复核项"}
             </button>
+            <button className={`info-toggle${showInfo ? " active" : ""}`} aria-pressed={showInfo} aria-label="分析信息面板" title="显示或隐藏左侧的分析概览、视频条件和热力图（快捷键 i）" onClick={toggleInfo}>
+              <Icon name="sidebar" />
+              <span>分析信息</span>
+            </button>
             <button className="ghost icon-btn" title="快捷键（?）" aria-label="快捷键" onClick={() => setShowKeys(true)}>
               <Icon name="keyboard" />
             </button>
           </>
         }
       />
-      <div className="wb">
-        <aside className="wb-left">
+      <div className={`wb${showInfo ? "" : " no-info"}`}>
+        <aside className="wb-left" hidden={!showInfo}>
           <div className="panel">
             <div className="panel-head">
               <h3>分析概览</h3>
@@ -517,8 +539,10 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
               <input type="range" min={0.2} max={1} step={0.05} value={layers.opacity} onChange={(e) => setLayers((l) => ({ ...l, opacity: Number(e.target.value) }))} />
               <span className="mono range-value">{Math.round(layers.opacity * 100)}%</span>
             </label>
-            <span className="spacer" />
-            <div className="legend" title="球：实线=检测，虚线=插值">
+          </div>
+          <VideoStage overlay={overlay} videoUrl={api.videoFileUrl(video.video_id)} clock={clock} layers={layers} calibrating={calibrating} onCalibrated={onCalibrated} choosingCourt={choosingCourt} onCourtChosen={onCalibrated} />
+          {layers.ai && !calibrating && !choosingCourt && (
+            <div className="legend stage-legend" aria-label="图例">
               {playerIdsFor(overlay.match_format).map((id) => (
                 <span key={id}>
                   <span className="dot" style={{ background: colorOf(id) }} />
@@ -534,8 +558,7 @@ function Analysis({ video, startMs, onRerun }: { video: Video; startMs: number |
                 球 · 插值
               </span>
             </div>
-          </div>
-          <VideoStage overlay={overlay} videoUrl={api.videoFileUrl(video.video_id)} clock={clock} layers={layers} calibrating={calibrating} onCalibrated={onCalibrated} choosingCourt={choosingCourt} onCourtChosen={onCalibrated} />
+          )}
         </section>
 
         <aside className="wb-right">
@@ -624,12 +647,30 @@ function Stat({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+const INFO_KEY = "rallyiq.wb.info";
+const WIDE_QUERY = "(min-width: 1600px)";
+const isWide = () => window.matchMedia(WIDE_QUERY).matches;
+function subscribeWide(cb: () => void) {
+  const m = window.matchMedia(WIDE_QUERY);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
+function readInfoPref(): boolean | null {
+  try {
+    const v = localStorage.getItem(INFO_KEY);
+    return v === null ? null : v === "1";
+  } catch {
+    return null;
+  }
+}
+
 const SHORTCUTS: [string[], string][] = [
   [["空格"], "播放 / 暂停"],
   [["←", "→"], "上一帧 / 下一帧"],
   [["j", "k"], "上一拍 / 下一拍"],
   [["[", "]"], "上一个 / 下一个回合"],
   [["n", "Shift+N"], "下一个 / 上一个待复核项"],
+  [["i"], "显示 / 隐藏左侧分析信息"],
   [["?"], "显示或关闭这个面板"],
 ];
 

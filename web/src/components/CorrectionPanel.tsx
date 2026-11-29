@@ -189,8 +189,8 @@ export function CorrectionPanel(p: Props) {
           <h3>击球</h3>
           {p.shots.length > 0 && <span className="pill">{p.shots.length}</span>}
           <span className="spacer" />
-          <select className="small" disabled={p.busy} value="" title="模型漏掉了一拍时使用" onChange={(e) => e.target.value && p.submit({ op: "add_shot", payload: { frame, hitter: e.target.value as PlayerId } })}>
-            <option value="">＋ 在当前帧加一拍（漏检）</option>
+          <select className="small" disabled={p.busy} value="" title="模型漏掉了一拍（漏检）时使用：在当前帧补上这一拍" onChange={(e) => e.target.value && p.submit({ op: "add_shot", payload: { frame, hitter: e.target.value as PlayerId } })}>
+            <option value="">＋ 在当前帧加一拍</option>
             {PLAYER_IDS.map((id) => (
               <option key={id} value={id}>
                 击球者 {labelOf(id)}
@@ -210,7 +210,7 @@ export function CorrectionPanel(p: Props) {
                 <TypeChip shot={s} />
               </span>
               <span className="row nowrap" style={{ gap: 6 }}>
-                {s.source === "model" && <span className="muted small mono">{Math.round(s.confidence * 100)}%</span>}
+                {s.source === "model" && <span className="muted small mono conf" title="击球检测置信度">{Math.round(s.confidence * 100)}%</span>}
                 <StatusPill status={s.status} source={s.source} />
               </span>
             </div>

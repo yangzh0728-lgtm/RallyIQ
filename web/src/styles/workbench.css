@@ -23,6 +23,13 @@
 .stage-bar .toggle:disabled { opacity: 0.4; }
 .legend-line { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--shuttle); }
 .legend-line.dashed { border-top-style: dashed; opacity: 0.7; }
+/* The legend describes the overlay, so it sits on the stage (bottom-left) instead of taking a toolbar row. */
+.stage-legend { position: absolute; left: 22px; bottom: 22px; z-index: 3; flex-wrap: nowrap; padding: 4px 10px; border-radius: 999px; background: rgba(8, 10, 13, 0.78); backdrop-filter: blur(6px); border: 1px solid var(--line-strong); pointer-events: none; }
+.info-toggle .icon { width: 15px; height: 15px; }
+@media (max-width: 1320px) {
+  .info-toggle { width: 32px; padding: 0; justify-content: center; }
+  .info-toggle > span { display: none; }
+}
 
 /* right column */
 .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
