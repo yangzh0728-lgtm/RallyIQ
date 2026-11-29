@@ -1,0 +1,8 @@
+{'rows': 201, 'decided': 176, 'hit_agree': 169, 'both_hit': 101, 't_close': 99, 'side_agree': 101, 'hitter_n': 100, 'hitter_agree': 100, 'stroke_n': 94, 'stroke_agree': 75, 'either_unsure': 25, 'stroke_sure_n': 45, 'stroke_sure_agree': 43}
+('own_20250820_7698', 70, 'gap_none', '124.10', 'gap_hit', '124.92', 'shuttle in high flight to P2 who prepares overhead; contact ', "shuttle high in flight from P1's shot at ~123.2 through the ")
+('own_20250820_7698', 89, 'gap_none', '147.45', 'gap_hit', '146.75', "shuttle in high flight from P1's serve down to P2 preparing ", 'P1 holds shuttle at chest, underhand swing, streak rises at ')
+('own_20260906_0623', 5, 'hit', '20.80', 'not_a_hit', '20.79', 'near player swings underarm, falling shuttle meets racket at', "far player's high shot from ~19.6 s drops behind near player")
+('own_20260906_0623', 15, 'hit', '43.15', 'not_a_hit', '43.21', "shuttle by near player's upper body at -0.2, then trail rise", 'between rallies: near player picks shuttle off the floor wit')
+('own_20260906_0623', 141, 'gap_none', '367.53', 'gap_hit', '368.38', 'shuttle high in flight over far court with P1 waiting below ', "shuttle high from P2's shot before the gap; P1 moves back an")
+('own_20260906_0623', 157, 'not_a_hit', '395.23', 'hit', '395.22', 'P2 knocks the shuttle over to P1, who serves next at 395.73;', 'first hit of rally: P2 in serve stance with racket in front,')
+('own_20260906_0623', 174, 'gap_none', '416.68', 'gap_hit', '415.40', "P2's lift goes high, P1 stands and lets it fall; shuttle fal", "after P1's net shot, lunging P2's racket comes up under the ")
