@@ -195,3 +195,7 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
 - I (rally-length prior, pre-registered, scripts/i_rule.py): 21 dev videos, 6 sessions, p_low nested by session (0.2 chosen
   everywhere): 0.8490 -> 0.8418, session CI [-0.011, -0.002]; 5 of 6 sessions lower. Admitted low-probability candidates
   in sparse rallies are mostly not hits (sparse rallies are sparse because of pickups/feeds, not missed hits). Not shipped.
+- B3 (pose-only timing, pre-registered, scripts/b3.py): hit time moved to the weighted wrist/elbow/shoulder speed peak;
+  (w, q) nested by session (80 ms / q 2 mostly): 21 dev videos 0.8490 -> 0.8474, session CI [-0.011, +0.003]. Not shipped
+  (the 0529 session loses 0.023: pose peaks on the low far player are noisy). The swing_curve comparison was not run since
+  the primary arm did not pass.
