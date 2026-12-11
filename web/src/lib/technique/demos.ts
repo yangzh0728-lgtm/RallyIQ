@@ -587,6 +587,48 @@ const netFake: TechniqueDemo = {
   shuttle: { contact: 0.84, from: [0.3, 2.2, 4.0], to: [0.15, 1.45, 2.05], arcIn: 0.4, arcOut: 0.18, inDur: 0.55, outDur: 0.35 },
 };
 
+const netCross: TechniqueDemo = {
+  id: "net-cross",
+  name: "正手勾对角：肘往外绕，匀速带送",
+  group: "网前",
+  summary: "球偏外侧时换成劈吊式握法；手腕和小臂连成一体，肘往外绕到和手腕一条平线，整条手臂像内旋一样翻转、自然压腕；碰球后不停顿，匀速把球带向对角。低点要到球底下，多翻一点往上带。",
+  strokes: ["net_shot"],
+  aspects: ["technique", "deception"],
+  sources: [src("BV1tUEY6WE8u", "正手被动勾球"), src("BV1mS4y187pc", "网前技术要点")],
+  mistakes: [
+    "用手臂横着拉，球又高又远。",
+    "握法没换，只靠压手腕，球慢且飘。",
+    "沉肘或收肘去勾，拍面朝上，容易被对手扑。",
+    "碰到球就停或突然发力，球飘起来。",
+  ],
+  camera: { yaw: 150, pitch: 28 },
+  view: { cx: 0.1, cy: 0.8, cz: 1.3, size: 3.4 },
+  keys: [
+    { t: 0, pose: { ...READY, root: { x: 0, z: 0.35, h: 0.82, yaw: 0 }, feet: { l: [-0.28, 0.35, 0, -15], r: [0.28, 0.4, 0, 15] } } },
+    {
+      t: 0.38,
+      pose: {
+        ...NET_LUNGE,
+        root: { x: 0.4, z: 0.95, h: 0.66, yaw: 5 },
+        feet: { l: [0.0, 0.35, 0.06, -30], r: [0.65, 1.45, 0, 25] },
+        rh: { hand: [0.28, 0.18, 0.5], elbow: [0.8, -0.5, 0] },
+        racket: { dir: [0.35, 0.45, 0.82], face: 0 },
+      },
+    },
+    { t: 0.58, pose: { rh: { hand: [0.36, 0.14, 0.5], elbow: [1, 0.05, 0] }, racket: { dir: [0.55, 0.25, 0.8], face: 25 } } },
+    { t: 0.7, pose: { rh: { hand: [0.3, 0.14, 0.55], elbow: [1, 0.05, 0] }, racket: { dir: [-0.1, 0.25, 0.96], face: 60 } } },
+    { t: 0.86, pose: { rh: { hand: [0.22, 0.14, 0.56], elbow: [1, 0, 0] }, racket: { dir: [-0.55, 0.2, 0.8], face: 80 } } },
+    { t: 1.3, pose: { root: { x: 0.2, z: 0.55, h: 0.8, yaw: 0 }, trunk: { pitch: 15, roll: 0, twist: 0 }, feet: { l: [-0.1, 0.3, 0, -15], r: [0.45, 0.85, 0, 10] }, rh: { hand: [0.12, -0.05, 0.4], elbow: [0.7, -0.5, -0.2] }, racket: { dir: [0.15, 0.8, 0.6], face: 0 } } },
+  ],
+  phases: [
+    { from: 0, to: 0.4, name: "换握法、伸拍到位", cue: "球偏外侧时换成劈吊式握法（拍柄靠虎口），舒展伸拍；高点击球让球在拍面上方。", joints: ["r_wrist", "racket"] },
+    { from: 0.4, to: 0.62, name: "肘往外绕", cue: "手腕和小臂连成一体，肘往外绕到和手腕差不多一条平线；不是收肘，也不是往下压。", joints: ["r_elbow", "r_wrist"] },
+    { from: 0.62, to: 0.88, name: "转臂、匀速带送", cue: "整条手臂像内旋一样翻转，自然带出压腕；碰到球不停顿，匀速往对角带过去，球才平、贴网。", joints: ["r_wrist", "racket"] },
+    { from: 0.88, to: 1.3, name: "回动", cue: "后腿收回、前脚蹬回，准备对手的挑球或放网。", joints: ["r_ankle"] },
+  ],
+  shuttle: { contact: 0.7, from: [0.6, 2.3, 4.2], to: [-1.9, 1.15, 2.6], arcIn: 0.4, arcOut: 0.12, inDur: 0.55, outDur: 0.55 },
+};
+
 const flickLift: TechniqueDemo = {
   id: "flick-lift",
   name: "弹挑（快挑）：短引拍但环节不省",
@@ -915,7 +957,7 @@ const doublesReceive: TechniqueDemo = {
 
 export const DEMOS: TechniqueDemo[] = [
   overheadClear, fastSmash, sliceDrop, passiveForehand, backhandClear,
-  netFake, flickLift,
+  netFake, netCross, flickLift,
   backhandDrive, dive,
   lungeSteps, rearFootwork, smashToNet,
   doublesDefense, doublesReceive, shortServe,

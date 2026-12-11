@@ -92,9 +92,12 @@ export function mountDemoView(root: HTMLElement, demo: TechniqueDemo, opts: { at
   });
 
   const angEls = {
-    rElbow: h("b"), rKnee: h("b"), lKnee: h("b"),
+    rElbow: h("b"), rKnee: h("b"), lKnee: h("b"), hipShoulder: h("b"), trunkLean: h("b"),
   };
-  ang.append(h("div", {}, "右肘角", angEls.rElbow), h("div", {}, "右膝角", angEls.rKnee), h("div", {}, "左膝角", angEls.lKnee));
+  ang.append(
+    h("div", {}, "右肘角", angEls.rElbow), h("div", {}, "右膝角", angEls.rKnee), h("div", {}, "左膝角", angEls.lKnee),
+    h("div", { title: "俯视时肩连线和髋连线的夹角" }, "髋肩分离", angEls.hipShoulder), h("div", { title: "脊柱偏离竖直的角度" }, "躯干前倾", angEls.trunkLean),
+  );
 
   let lastPhase = -1;
   let scrubbing = false;
@@ -110,6 +113,8 @@ export function mountDemoView(root: HTMLElement, demo: TechniqueDemo, opts: { at
       angEls.rElbow.textContent = `${Math.round(rig.angles.rElbow)}°`;
       angEls.rKnee.textContent = `${Math.round(rig.angles.rKnee)}°`;
       angEls.lKnee.textContent = `${Math.round(rig.angles.lKnee)}°`;
+      angEls.hipShoulder.textContent = `${Math.round(rig.angles.hipShoulder)}°`;
+      angEls.trunkLean.textContent = `${Math.round(rig.angles.trunkLean)}°`;
       if (!scrubbing) slider.value = String(Math.round((t / player.duration) * 1000));
     },
   });

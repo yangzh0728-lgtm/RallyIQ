@@ -55,7 +55,13 @@ export interface Rig {
   pelvis: V3;
   racket: { butt: V3; tip: V3; head: V3; rim: V3[] };
   /** Joint angles in degrees, for the read-outs. */
-  angles: { rElbow: number; lElbow: number; rKnee: number; lKnee: number; trunkYaw: number; shoulderTilt: number };
+  angles: {
+    rElbow: number; lElbow: number; rKnee: number; lKnee: number; trunkYaw: number; shoulderTilt: number;
+    /** Hip–shoulder separation seen from above (deg, + = shoulders turned further than hips, either way). */
+    hipShoulder: number;
+    /** Spine lean from vertical (deg). */
+    trunkLean: number;
+  };
 }
 
 // ---------------------------------------------------------------- vector helpers
@@ -93,6 +99,12 @@ const yawFrame = (yawDeg: number): Frame => {
   return { f: [Math.sin(y), 0, Math.cos(y)], r: [Math.cos(y), 0, -Math.sin(y)], u: [0, 1, 0] };
 };
 const toWorld = (fr: Frame, v: V3): V3 => add(add(mul(fr.r, v[0]), mul(fr.u, v[1])), mul(fr.f, v[2]));
+
+/** Signed angle (deg) between two vectors projected on the floor plane. */
+function flatAngle(a: V3, b: V3): number {
+  const d = Math.atan2(b[2], b[0]) - Math.atan2(a[2], a[0]);
+  return deg(Math.atan2(Math.sin(d), Math.cos(d)));
+}
 
 export function solvePose(p: Pose): Rig {
   const B = BONES;
@@ -171,6 +183,8 @@ export function solvePose(p: Pose): Rig {
       rElbow: angleAt(shR, elR, wrR), lElbow: angleAt(shL, elL, wrL),
       rKnee: angleAt(hipR, knR, anR), lKnee: angleAt(hipL, knL, anL),
       trunkYaw, shoulderTilt: deg(Math.asin(Math.max(-1, Math.min(1, (shL[1] - shR[1]) / (2 * B.shoulderHalf))))),
+      hipShoulder: Math.abs(flatAngle(sub(hipR, hipL), sub(shR, shL))),
+      trunkLean: deg(Math.acos(Math.max(-1, Math.min(1, tf.u[1])))),
     },
   };
 }
