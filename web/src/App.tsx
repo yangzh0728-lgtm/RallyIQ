@@ -4,6 +4,7 @@ import { Home } from "./pages/Home";
 import { Login } from "./pages/Login";
 import { Profile } from "./pages/Profile";
 import { Report } from "./pages/Report";
+import { Techniques } from "./pages/Techniques";
 import { Workbench } from "./pages/Workbench";
 
 function useHashRoute(): string {
@@ -46,6 +47,7 @@ export function App() {
   const [path, query = ""] = route.split("?");
   const m = path.match(/^\/videos\/([^/]+)(\/report)?/);
   const pm = path.match(/^\/profile(?:\/(.+))?$/);
+  const tm = path.match(/^\/techniques(?:\/(.+))?$/);
   const startMs = Number(new URLSearchParams(query).get("t")) || null;
   const needLogin = session.state === "ready" && session.config.auth && !session.user;
   const user = session.state === "ready" ? session.user : null;
@@ -64,6 +66,7 @@ export function App() {
         </a>
         <span className="muted small">单打 / 双打分析工作台</span>
         <span className="spacer" />
+        <a className="small" href="#/techniques">动作演示</a>
         <a className="small" href="#/profile">我的档案</a>
         {api.mode === "mock" ? (
           <span className="mode-badge" title="使用前端合成数据，未连接后端">演示模式 · 合成数据</span>
@@ -93,6 +96,8 @@ export function App() {
         ) : (
           <Workbench key={m[1]} videoId={decodeURIComponent(m[1])} startMs={startMs} />
         )
+      ) : tm ? (
+        <Techniques id={tm[1] ? decodeURIComponent(tm[1]) : null} />
       ) : pm ? (
         <Profile key={pm[1] ?? ""} person={pm[1] ? decodeURIComponent(pm[1]) : null} />
       ) : (
