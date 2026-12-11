@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-06",
+  "updated": "2026-12-11",
   "coaches": [
     {
       "coach": "Viktor Axelsen",
@@ -1644,6 +1644,1511 @@
           "date": "2024-04-23",
           "status": "skipped",
           "reason": "非教学内容（Vlog、广告、活动或宣传等）。"
+        }
+      ]
+    },
+    {
+      "coach": "李宇轩 (Li Yuxuan)",
+      "platform": "bilibili",
+      "channel": "https://space.bilibili.com/519050265",
+      "scope": "B 站 UP 主“李宇轩教练”空间里全部 187 个投稿（截至 2026-12-11）。有 B 站 AI 字幕的教学视频逐期写成笔记；集训班/直播/网课上架/抽奖/商品宣传和 Vlog 列为 skipped；2025 年 9 月以前上传的视频 B 站基本没有字幕，暂列 skipped 待音频转写。付费网课不在范围内。",
+      "status": "partial",
+      "videos": [
+        {
+          "id": "BV12w1RzbEy8",
+          "title": "12月16-20（5天）广州集训班可以报名啦！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV12w1RzbEy8/",
+          "date": "2026-12-01",
+          "status": "skipped",
+          "reason": "广州集训班报名宣传，不是教学。"
+        },
+        {
+          "id": "BV1Ty1pzrEAa",
+          "title": "【正手被动抽球】的发力秘诀！原来不是靠蛮力，而且重心转换的技巧！学了连被动时都能进攻了【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Ty1pzrEAa/",
+          "date": "2026-11-27",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1Ty1pzrEAa.json"
+        },
+        {
+          "id": "BV1nf1pzcEE2",
+          "title": "【接发偷后场球】到底如何轻松的接甚至进攻呢？不是步伐的问题！简单几步解决这一个问题【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1nf1pzcEE2/",
+          "date": "2026-11-26",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1nf1pzcEE2.json"
+        },
+        {
+          "id": "BV18xxw6WEzd",
+          "title": "【快速步：接快速球的秘诀】如何瞬间跑到位，轻松接快速球【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV18xxw6WEzd/",
+          "date": "2026-10-30",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV18xxw6WEzd.json"
+        },
+        {
+          "id": "BV1wBnG6tEhG",
+          "title": "【假动作—假推真放/假放真推】为什么做不好，特别难贴拍做技术，没隐蔽性没质量，其实只需要调整两个动作【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1wBnG6tEhG/",
+          "date": "2026-10-18",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1wBnG6tEhG.json"
+        },
+        {
+          "id": "BV1uKaK6LET9",
+          "title": "后退步伐慢的3大原因！尤其是第二原因，学起来，解决了就是闪电侠【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1uKaK6LET9/",
+          "date": "2026-09-25",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1uKaK6LET9.json"
+        },
+        {
+          "id": "BV18xYm6iEEW",
+          "title": "【转换重心】是所有业余球员必须学的，是重杀的核心动作！但很多人学的不对，今天学起来进化重炮【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV18xYm6iEEW/",
+          "date": "2026-09-12",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV18xYm6iEEW.json"
+        },
+        {
+          "id": "BV17W8d6FEwu",
+          "title": "李宇轩xEBC国际卫星赛，8月30日6点晚上，在深圳林丹馆现场直播，我们不见不散",
+          "url": "https://www.bilibili.com/video/BV17W8d6FEwu/",
+          "date": "2026-08-26",
+          "status": "skipped",
+          "reason": "卫星赛直播预告，不是教学。"
+        },
+        {
+          "id": "BV1fH8W6gEMq",
+          "title": "【鱼跃】不是往下飞或往下摔，而是降低后横向舒展，难怪你们做不了反而受伤，难怪你们不敢做！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1fH8W6gEMq/",
+          "date": "2026-08-23",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1fH8W6gEMq.json"
+        },
+        {
+          "id": "BV1oZgE6rEBq",
+          "title": "霸王杀的秘诀！业余球员的学习方法！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1oZgE6rEBq/",
+          "date": "2026-08-13",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1oZgE6rEBq.json"
+        },
+        {
+          "id": "BV1EEga62EMt",
+          "title": "【陶菲克被动反手低点平抽球】不再害怕对手快推你反手【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1EEga62EMt/",
+          "date": "2026-07-24",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1EEga62EMt.json"
+        },
+        {
+          "id": "BV1XfN46LESH",
+          "title": "【李宇轩教练】Newest video is live, come join the crowd!",
+          "url": "https://www.bilibili.com/video/BV1XfN46LESH/",
+          "date": "2026-07-11",
+          "status": "skipped",
+          "reason": "深圳双打集训班宣传，不是教学。"
+        },
+        {
+          "id": "BV1FmMP6KEDF",
+          "title": "打球没有【连贯性】到底怎么办，步伐都练熟悉了但打球时就是莫名的连贯不上。今天帮你们解决这难题【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1FmMP6KEDF/",
+          "date": "2026-07-05",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1FmMP6KEDF.json"
+        },
+        {
+          "id": "BV1VB7B6kE4R",
+          "title": "为什么你们打球没有一致性？即便学过但用不上也没有欺骗性。今天教会你们顶级球员的一致性【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1VB7B6kE4R/",
+          "date": "2026-06-26",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1VB7B6kE4R.json"
+        },
+        {
+          "id": "BV1tUEY6WE8u",
+          "title": "【正手被动勾球】为什么你们的勾球又高，又远，甚至还总出界下网呢，到底如何调整",
+          "url": "https://www.bilibili.com/video/BV1tUEY6WE8u/",
+          "date": "2026-06-11",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1tUEY6WE8u.json"
+        },
+        {
+          "id": "BV1iFGC6LEA9",
+          "title": "一致性极强的技术",
+          "url": "https://www.bilibili.com/video/BV1iFGC6LEA9/",
+          "date": "2026-05-27",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1iFGC6LEA9.json"
+        },
+        {
+          "id": "BV1dVG766EtN",
+          "title": "遇到暴力进攻选手应该怎么办？怎么才可以轻松接住他的各种进攻球【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1dVG766EtN/",
+          "date": "2026-05-24",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1dVG766EtN.json"
+        },
+        {
+          "id": "BV1LJR2BtEn5",
+          "title": "志田千阳“轮臂反手式”合理吗？到底对还是错？我们可以学吗？更适合女孩吗？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1LJR2BtEn5/",
+          "date": "2026-05-09",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1LJR2BtEn5.json"
+        },
+        {
+          "id": "BV1rZ9YBcELY",
+          "title": "没球鞋穿？口粮羽球鞋开箱测评来了",
+          "url": "https://www.bilibili.com/video/BV1rZ9YBcELY/",
+          "date": "2026-05-01",
+          "status": "skipped",
+          "reason": "球鞋开箱测评（商品推广），不是教学。"
+        },
+        {
+          "id": "BV1aB9vBQEiy",
+          "title": "网前技术完整版来啦！搓、勾、推、挑、扑！细节教学看评论【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1aB9vBQEiy/",
+          "date": "2026-05-01",
+          "status": "skipped",
+          "reason": "网前技术网课上架宣传视频（约4分钟），只罗列课程内容和常见错误，没有具体教学方法。"
+        },
+        {
+          "id": "BV1Pud1BgE3v",
+          "title": "挑了球被对手往反手区打平高球怎么接？或被对手劈吊“罚站”了怎么办？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Pud1BgE3v/",
+          "date": "2026-04-21",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1Pud1BgE3v.json"
+        },
+        {
+          "id": "BV1AtD3BhE3j",
+          "title": "9字握法是使不上劲的！一个特反人类的动作！一定要看完！【李宇轩】",
+          "url": "https://www.bilibili.com/video/BV1AtD3BhE3j/",
+          "date": "2026-04-05",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1AtD3BhE3j.json"
+        },
+        {
+          "id": "BV18GwPzmER4",
+          "title": "遇到速度快的球员如何限制？单打双打混双都一样！3招解决！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV18GwPzmER4/",
+          "date": "2026-03-12",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV18GwPzmER4.json"
+        },
+        {
+          "id": "BV1ztPAzvEm2",
+          "title": "杀了球下一拍衔接不上，连贯不了导致对分该怎么办？杀上网最好的步伐是哪种？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1ztPAzvEm2/",
+          "date": "2026-03-04",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1ztPAzvEm2.json"
+        },
+        {
+          "id": "BV1xQfwBaEZL",
+          "title": "超级丹【断腕杀】正确发力和使用方法！再也不用怕别人打你平高球，或担心杀球得不了分！",
+          "url": "https://www.bilibili.com/video/BV1xQfwBaEZL/",
+          "date": "2026-02-23",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1xQfwBaEZL.json"
+        },
+        {
+          "id": "BV1SwcWzAExP",
+          "title": "遇到防守好球员应该怎么进攻得分？杀球轻又怎么杀才能得分？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1SwcWzAExP/",
+          "date": "2026-02-14",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1SwcWzAExP.json"
+        },
+        {
+          "id": "BV13uzDBoEeY",
+          "title": "总是被对方快速压后场两点怎么办？所有后场都是被动球？一招顶尖球员常用的绝招！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV13uzDBoEeY/",
+          "date": "2026-01-25",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV13uzDBoEeY.json"
+        },
+        {
+          "id": "BV1eUr9ByE2P",
+          "title": "挥拍没速度，始终发不上力，打球挥拍总卡，打不准！这是99%无意当中养成的坏习惯导致的【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1eUr9ByE2P/",
+          "date": "2026-01-18",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1DyiUBVEpA",
+          "title": "单打球员不会打双打怎么办？到底怎么学双打套路？一招教会你搞明白双打套路【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1DyiUBVEpA/",
+          "date": "2026-01-08",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1DyiUBVEpA.json"
+        },
+        {
+          "id": "BV1GriNB4EDG",
+          "title": "遇到爱打平高和劈吊的球员怎么接怎么反击呢？一招解决！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1GriNB4EDG/",
+          "date": "2025-12-31",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1GriNB4EDG.json"
+        },
+        {
+          "id": "BV1dJBnBCEjs",
+          "title": "【反手高远球】的正确发力方法和借力方法！转换重心是关键！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1dJBnBCEjs/",
+          "date": "2025-12-22",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1dJBnBCEjs.json"
+        },
+        {
+          "id": "BV1KS2yBDEuf",
+          "title": "弹挑，快挑，推挑，一种让对方反应不过来的挑球！单打双打必学技术【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1KS2yBDEuf/",
+          "date": "2025-12-09",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1KS2yBDEuf.json"
+        },
+        {
+          "id": "BV1idUjBfELZ",
+          "title": "接杀【分球反攻】技术！双打混双如何轻松防住重炮且立即反攻转主动！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1idUjBfELZ/",
+          "date": "2025-11-22",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1idUjBfELZ.json"
+        },
+        {
+          "id": "BV1eDyQBLEed",
+          "title": "【移动中启动】解决步伐卡顿，很多小碎步，启动时机不对的秘诀！专业球员的启动，细化顺畅【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1eDyQBLEed/",
+          "date": "2025-11-02",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1eDyQBLEed.json"
+        },
+        {
+          "id": "BV12JsvzXEBL",
+          "title": "一招解决 双打混双【接发】没有主动权，没法压球限制对手，出球没速度的问题！接发再也不会没有威胁力【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV12JsvzXEBL/",
+          "date": "2025-10-23",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV12JsvzXEBL.json"
+        },
+        {
+          "id": "BV1Z34WzjEQT",
+          "title": "【正手滑板吊直线】5个关键点做的细化，快，隐蔽！特别省力的得分手段【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Z34WzjEQT/",
+          "date": "2025-10-11",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1Z34WzjEQT.json"
+        },
+        {
+          "id": "BV1qjHPzCENS",
+          "title": "双打和混双【轮转/跑位】到底怎么做？目的是什么？来学学顶尖球员的秘诀【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1qjHPzCENS/",
+          "date": "2025-10-02",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1qjHPzCENS.json"
+        },
+        {
+          "id": "BV1mqJ2zGEQr",
+          "title": "为什么打双打和混双网前封网总漏球，打不着球，即便提前预判了还是挥空拍？秘诀到底是什么【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1mqJ2zGEQr/",
+          "date": "2025-09-24",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1mqJ2zGEQr.json"
+        },
+        {
+          "id": "BV1UmpNzNE3J",
+          "title": "后场预判不了球的落点，从而找不到击球点，总感觉总来不及打后场球！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1UmpNzNE3J/",
+          "date": "2025-09-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV17zaxzeEak",
+          "title": "99%球员做错了击球时手指抓紧时机！导致发不上力，切拍，打歪！来学发力的秘诀【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV17zaxzeEak/",
+          "date": "2025-09-05",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1xRvKzYE3x",
+          "title": "打球套路很单一，没有球路，没有打球意识，怎么办？怎么加强意识，怎么加强套路？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1xRvKzYE3x/",
+          "date": "2025-08-27",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1MibBz5E9U",
+          "title": "挑球怎么轻松挑得又高又到位？隐蔽性挑球和假动作挑球，把防守转为进攻！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1MibBz5E9U/",
+          "date": "2025-08-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1XibyzqE1h",
+          "title": "杀对角总被对方接回来陷入被动？那就学滑板杀球！隐蔽又有威胁力的假动作杀球！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1XibyzqE1h/",
+          "date": "2025-07-25",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Eg3mz3EYd",
+          "title": "陶菲克/李梓嘉反手反抽斜线！反攻技术【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Eg3mz3EYd/",
+          "date": "2025-07-05",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV17YTczNEfq",
+          "title": "收吊球：特别省力且威胁力大的得分技术！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV17YTczNEfq/",
+          "date": "2025-06-27",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1xVMNztEE3",
+          "title": "李宗伟必杀技-正手不转身突击杀球（斜线），隐蔽且有爆发力【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1xVMNztEE3/",
+          "date": "2025-06-13",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV14qMJzMEbf",
+          "title": "T1100+M40碳素，对标YY/李宁旗舰，你觉得宇冠这把拍子该卖多少钱？#宇冠寒光#宇冠发布会",
+          "url": "https://www.bilibili.com/video/BV14qMJzMEbf/",
+          "date": "2025-06-11",
+          "status": "skipped",
+          "reason": "球拍发布会宣传，不是教学。"
+        },
+        {
+          "id": "BV1T87Ez4ELj",
+          "title": "一直被对手压底线怎么办？越打越被动！学学如何用软压/轻杀限制对手打底线球，并且反压【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1T87Ez4ELj/",
+          "date": "2025-05-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1emE8zqEgG",
+          "title": "【掉肘】导致发不上力怎么改？5个原因和解决方案！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1emE8zqEgG/",
+          "date": "2025-05-17",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1jhVmzyE2C",
+          "title": "林丹太极步伐和太极大法！到底怎么跑的如此轻松？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1jhVmzyE2C/",
+          "date": "2025-05-07",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1JD5oz1EMN",
+          "title": "3步学会顶尖球员【弓箭步】专门接又低又远的球【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1JD5oz1EMN/",
+          "date": "2025-04-20",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1PGo3Y9ERg",
+          "title": "重杀和快杀有区别吗？到底怎么做和用处是什么？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1PGo3Y9ERg/",
+          "date": "2025-04-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Qnd7YmEZV",
+          "title": "如何准确瞄边线打球，让球一直压边线，准确控制好球的方向？一招搞定！【李宇轩教练】～购买网课以及衣服看平论置顶",
+          "url": "https://www.bilibili.com/video/BV1Qnd7YmEZV/",
+          "date": "2025-04-08",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV128fwYTEGo",
+          "title": "正手底线被动抽球是最困扰球员的技术，很难发力同时回位也难！几分钟解决这难题【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV128fwYTEGo/",
+          "date": "2025-04-02",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1rroWYHE65",
+          "title": "正确内旋动作/发力动作！内旋不对就没有鞭打发力，不仅切球还减速，打球不响【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1rroWYHE65/",
+          "date": "2025-03-25",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1XSRtYyEoT",
+          "title": "打球好，就看基本功！轻松搞定基本功！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1XSRtYyEoT/",
+          "date": "2025-03-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1hG9hYyEAS",
+          "title": "林丹【劈杀对角】必杀技！轻松学会！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1hG9hYyEAS/",
+          "date": "2025-03-03",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1k4ARe9Evm",
+          "title": "切推假动作技术！把你的网前技术加强，多一个假动作，多一写威胁力！一推就得分【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1k4ARe9Evm/",
+          "date": "2025-02-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1YGNjeqEUz",
+          "title": "10分钟学会让对手反应不过来的快速球/变速球/爆发力球【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1YGNjeqEUz/",
+          "date": "2025-02-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1aHweeCEVB",
+          "title": "如何轻松杀得尖？几乎所有人对杀的尖技巧都搞错了！难怪越杀越没劲！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1aHweeCEVB/",
+          "date": "2025-01-22",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1f7cpeXEfQ",
+          "title": "反手假动作平抽！学顶尖球员用的有速度，又隐蔽，又有威胁力的平抽球，双打/混双绝招【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1f7cpeXEfQ/",
+          "date": "2025-01-11",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1KnruY1En6",
+          "title": "一招 解决头顶接不到球 和 总把球打出界的问题！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1KnruY1En6/",
+          "date": "2025-01-06",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1hikDYzEjt",
+          "title": "双腿起跳杀球的学习秘诀！学了轻松正确发力，当个大炮，一杀就得分！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1hikDYzEjt/",
+          "date": "2024-12-21",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1A8iyYZEK6",
+          "title": "启动是需要带着方向启动（方向性启动）否者动不了？启动怎么帮助移动？为什么时机会不对【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1A8iyYZEK6/",
+          "date": "2024-12-07",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1DJUiY1Egb",
+          "title": "为什么你们打球没有爆发力？手指发力/集中发力/鞭打发力全都做错了？放松抓紧方法就没做对【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1DJUiY1Egb/",
+          "date": "2024-11-17",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1FMmpY9Eao",
+          "title": "双打必须的技术！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1FMmpY9Eao/",
+          "date": "2024-11-12",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1FMmpY9Eao.json"
+        },
+        {
+          "id": "BV1Z9SZYdEBn",
+          "title": "【单打与双打龙卷风搓球区别】和【双腿起跳杀球】赶紧学上来！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Z9SZYdEBn/",
+          "date": "2024-11-02",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV13PyZYYEXZ",
+          "title": "双打/混双总抢球，漏球，跑错位，怎么解决？不管防守或进攻，都可以完美配合【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV13PyZYYEXZ/",
+          "date": "2024-10-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1q22WYQEhN",
+          "title": "勾球的秘诀！如何像顶尖球员打个贴网，快速，隐蔽的勾球？关键就是“公鸡” 对，没错，🐓 【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1q22WYQEhN/",
+          "date": "2024-10-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1nJtUeYEmP",
+          "title": "后场尤其是头顶总来不及，转身慢，被动如何解决？即便学过步伐就是来不及！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1nJtUeYEmP/",
+          "date": "2024-09-22",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1FE421c7ei",
+          "title": "不要再当捡球师了！3步学好被动过渡球，再也不怕别人推正手底线！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1FE421c7ei/",
+          "date": "2024-08-28",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Gw4m1k7gD",
+          "title": "为什么不用非持拍手就没法打好球？！到底有什么用处？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Gw4m1k7gD/",
+          "date": "2024-08-16",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1ZW421X75r",
+          "title": "封网再也不漏球的秘诀！让你每一个球都可以封着！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1ZW421X75r/",
+          "date": "2024-07-26",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1dW421R7AE",
+          "title": "每周三周日10点晚上直播！不见不散 【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1dW421R7AE/",
+          "date": "2024-07-07",
+          "status": "skipped",
+          "reason": "直播预告，不是教学。"
+        },
+        {
+          "id": "BV1gx4y187cr",
+          "title": "秘诀来了！学了步伐但总是接不了吊球，移动特僵硬，不协调，到底怎么解决？赶紧学起来！！！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1gx4y187cr/",
+          "date": "2024-06-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1in4y1Q7nW",
+          "title": "霸王杀！杀球杀的尖，快，狠！对手满地找球！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1in4y1Q7nW/",
+          "date": "2024-06-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Mb421i7pf",
+          "title": "侧身展肩架拍慢，动作来不及做导致没办法发力怎么解决？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Mb421i7pf/",
+          "date": "2024-05-28",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1cr421g7m6",
+          "title": "滑板吊球！如何做的有隐蔽性又丝滑的滑板？为什么你们却吊的又远又高？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1cr421g7m6/",
+          "date": "2024-05-07",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV111421o7kk",
+          "title": "遇到爱打假动作球员怎么办？一招解决这问题！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV111421o7kk/",
+          "date": "2024-04-12",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Rt421V7MS",
+          "title": "正手转换重心很难，到底该怎么做？为什么不转身更好？到底怎么发力？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Rt421V7MS/",
+          "date": "2024-03-19",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1fH4y1L7aT",
+          "title": "暴力杀球，鞭打/闪动发力是如何正确的做？教你如何打出有速度，隐蔽与突然的球！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1fH4y1L7aT/",
+          "date": "2024-03-06",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1N1421f7Ry",
+          "title": "到底什么重复球？用处是什么，怎么更完美的利用重复球得分呢？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1N1421f7Ry/",
+          "date": "2024-02-25",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1g6421u7oM",
+          "title": "到底哪些步伐训练最有效，最适合你呢？哪些步伐训练可以提高速度和爆发力【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1g6421u7oM/",
+          "date": "2024-02-10",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV14N4y1n7Rw",
+          "title": "李梓嘉反手杀球！怎么做？同时为什么总转一圈再杀？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV14N4y1n7Rw/",
+          "date": "2024-01-21",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1na4y1z7Ga",
+          "title": "简单又有效的‘假动作’，怎么很容易的改变出球时机与节奏，让对手被动甚至接不了！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1na4y1z7Ga/",
+          "date": "2024-01-01",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1794y177Dp",
+          "title": "学习安洗莹的漂亮步伐！她怎么动的如此轻盈？桃田，李宗伟步伐又有什么区别呢？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1794y177Dp/",
+          "date": "2023-12-07",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Ra4y1U7pu",
+          "title": "怎么做个像李宗伟，安赛龙，林丹，桃田一样的反手过渡球？又稳又隐蔽！想学完整教学看咱们过渡球网课【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Ra4y1U7pu/",
+          "date": "2023-11-22",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV13N411g7sS",
+          "title": "完整正反手过渡直线，斜线教学！怎么打得像李梓佳，安赛龙，林丹等！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV13N411g7sS/",
+          "date": "2023-11-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV17N411G7bh",
+          "title": "害人的拳式握法，不要再用了！只会越打越没速度！来看看为什么发不上力【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV17N411G7bh/",
+          "date": "2023-11-06",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1zC4y1n7FJ",
+          "title": "#秘诀教学【怎么单打接杀挡斜线如：李宗伟，桃田，林丹，李梓佳】和【 双打混双中场球挡斜线】防守斜线的秘诀！「李宇轩教练」",
+          "url": "https://www.bilibili.com/video/BV1zC4y1n7FJ/",
+          "date": "2023-10-28",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Tw411w7wD",
+          "title": "对付大高个 和 矮个子的战术！教你们怎么得分同时限制对方回球路线 【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Tw411w7wD/",
+          "date": "2023-10-18",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV12w411r7nd",
+          "title": "咱们的衣服已经可以拿下啦！！！！【李宇轩】",
+          "url": "https://www.bilibili.com/video/BV12w411r7nd/",
+          "date": "2023-10-11",
+          "status": "skipped",
+          "reason": "服装上架宣传，不是教学。"
+        },
+        {
+          "id": "BV1E94y1p7wt",
+          "title": "单打，双打与混双 的打远网套路！教你们怎么抓对手出球 同时反攻！！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1E94y1p7wt/",
+          "date": "2023-09-19",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV18w411S7eS",
+          "title": "单打，双打，混双有欺骗性的挑球！从被动立传主动！来学顶尖球员的秘密武器（反攻技术）！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV18w411S7eS/",
+          "date": "2023-08-31",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1xh4y1S7Vz",
+          "title": "挥拍舒展不了，肘抬不起来，总是切拍，到问题在哪？为什么学了挥拍还是错呢？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1xh4y1S7Vz/",
+          "date": "2023-08-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV17N411e7cK",
+          "title": "又高又远又边的头顶球总接不到，对不上节奏，步伐跑不到位，怎么办？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV17N411e7cK/",
+          "date": "2023-07-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Ls4y1r7b1",
+          "title": "动作姿势很丑，打球很僵硬，移动不协调，身体不协调 ，有救吗？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Ls4y1r7b1/",
+          "date": "2023-07-10",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1dV411u7pV",
+          "title": "不会接平高球？太难受？太被动？今天教你们几招，再也不怕平高球！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1dV411u7pV/",
+          "date": "2023-06-27",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Bh411T7TR",
+          "title": "打单打/双打/混双 抽球没力量，球总减速怎么办？抽球是换拍慢怎么办！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Bh411T7TR/",
+          "date": "2023-06-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1bh411F7YA",
+          "title": "怎么在打混双或双打时防守都可以得分？怎么在来不及的情况打出对手反应不过来的球？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1bh411F7YA/",
+          "date": "2023-05-20",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1BV4y1d7jQ",
+          "title": "球太靠边怎么接？为什么我防守总差半步，就是接不到？而且防守姿势还丑！！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1BV4y1d7jQ/",
+          "date": "2023-05-03",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1yM4y1171R",
+          "title": "单打快速得分套路，在两三招内让对方满地找球！转身球套路",
+          "url": "https://www.bilibili.com/video/BV1yM4y1171R/",
+          "date": "2023-04-10",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1MY4y197aV",
+          "title": "各种技术怎么打出快速球/加速球？所谓的贴拍发力 和 短发力是怎么做？用处是什么？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1MY4y197aV/",
+          "date": "2023-03-11",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Ux4y1c7uP",
+          "title": "弓箭步用前脚掌落地会更快？！不是说必须用脚后跟要不然会崴脚吗？？为什么顶尖球员弓箭步不一样？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Ux4y1c7uP/",
+          "date": "2023-02-18",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1X24y1B7v2",
+          "title": "打球时步子越大，越接不了球！！太慢！改了立马快得离谱！！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1X24y1B7v2/",
+          "date": "2023-02-04",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1by4y1979n",
+          "title": "现场教各种战术，技术和不同顶尖球员选择的球路！又要送球拍了！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1by4y1979n/",
+          "date": "2023-01-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1eD4y1H7N5",
+          "title": "为什么挑球总是挑不远，挑不高，而且还得网球肘？！被动时完全没法挑起来！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1eD4y1H7N5/",
+          "date": "2023-01-16",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1624y1v7DC",
+          "title": "为什么双打/混双封网是总打漏球，打不上力，压不下去？怎么加强一致性？（20个难题系列）【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1624y1v7DC/",
+          "date": "2023-01-02",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1kA411Q763",
+          "title": "在泰国看总决赛现场解说，明白他们在用什么套路和战术，告诉你们为什么他们选择某某套路",
+          "url": "https://www.bilibili.com/video/BV1kA411Q763/",
+          "date": "2022-12-20",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV15K411Z7e9",
+          "title": "我们又要送球拍了！这一次24支球拍！不要错过！！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV15K411Z7e9/",
+          "date": "2022-11-18",
+          "status": "skipped",
+          "reason": "送球拍活动宣传，不是教学。"
+        },
+        {
+          "id": "BV1NP4y127HW",
+          "title": "反手完整版上架啦！11月8号！让你们把反手打的和陶菲克/李梓嘉/专业球员一样！不在于力量，全在于方法！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1NP4y127HW/",
+          "date": "2022-11-07",
+          "status": "skipped",
+          "reason": "反手网课上架宣传，不是教学。"
+        },
+        {
+          "id": "BV1a8411a7BB",
+          "title": "【打羽毛球的20个大难题&解答系列】大部分时间架拍高是很难发上力的，很不合理！不管杀球，吊球，高远等都一样！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1a8411a7BB/",
+          "date": "2022-10-25",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1iP4y1S7fy",
+          "title": "羽毛球界里最常见，最致命的20个世纪大难题和解决方案！统统帮你们解决，让你们更上一个档次！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1iP4y1S7fy/",
+          "date": "2022-10-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Kd4y1B7Nw",
+          "title": "到底怎么选球拍？该用进攻还是防守拍子？为什么有些球员用不同拍子？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Kd4y1B7Nw/",
+          "date": "2022-10-05",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1yT411T78Y",
+          "title": "我发了短球对方总推我底线就特别难受！怎么解决？",
+          "url": "https://www.bilibili.com/video/BV1yT411T78Y/",
+          "date": "2022-09-23",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1eN4y1G7tr",
+          "title": "勾球怎么勾个过了中间线才过网的球？勾球不是打过去，是带过去的？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1eN4y1G7tr/",
+          "date": "2022-08-11",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Z94y1Q74k",
+          "title": "拉转杀球，霸王杀 和 李梓嘉杀球有区别吗？怎么做？怎么杀的又重又快？为什么小孩都能轻松杀快球？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Z94y1Q74k/",
+          "date": "2022-07-17",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1n94y127z9",
+          "title": "单打最佳套路，国际球员常用的（转身球套路），学上这套路，不只是限制对方进攻而且还是限制对方回球位置",
+          "url": "https://www.bilibili.com/video/BV1n94y127z9/",
+          "date": "2022-06-16",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1T34y1772e",
+          "title": "反手怎么打？到底有多少种握拍方法？为什么发不上力？",
+          "url": "https://www.bilibili.com/video/BV1T34y1772e/",
+          "date": "2022-05-26",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1mS4y187pc",
+          "title": "网前技术，搓球，勾球，推球，挑球，扑球！怎么做的隐蔽，稳和有威胁力！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1mS4y187pc/",
+          "date": "2022-04-30",
+          "status": "noted",
+          "note": "notes/liyuxuan/BV1mS4y187pc.json"
+        },
+        {
+          "id": "BV1uS4y1e715",
+          "title": "我们来看看你们的假动作，是否隐蔽，是否可以欺骗对手",
+          "url": "https://www.bilibili.com/video/BV1uS4y1e715/",
+          "date": "2022-04-19",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1qY411778G",
+          "title": "为什么做了启动反而接不到球！！启动感觉是个多余动作，并没帮上忙【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1qY411778G/",
+          "date": "2022-04-07",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1NP4y1M7Kf",
+          "title": "国际羽球员为什么总打中间？这是什么奇怪套路？不是应该打边线让对方跑吗？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1NP4y1M7Kf/",
+          "date": "2022-03-27",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Dq4y1e7KR",
+          "title": "羽毛球假动作技术，把对方骗的满地找球！秘诀是什么 【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Dq4y1e7KR/",
+          "date": "2022-03-16",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1JS4y157v1",
+          "title": "春节期间在家怎么训练/减肥/保持水平？球馆不营业，不慌！",
+          "url": "https://www.bilibili.com/video/BV1JS4y157v1/",
+          "date": "2022-02-05",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1AF411i7AS",
+          "title": "单打双打混双 网前怎么勾对角？为什么很多人勾的又远又高？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1AF411i7AS/",
+          "date": "2022-01-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1ur4y1S7Lb",
+          "title": "12月25日准备当圣诞老人直播送30样东西！！记得要点赞，转发，评论，关注我才能参加哦！明天不见不散",
+          "url": "https://www.bilibili.com/video/BV1ur4y1S7Lb/",
+          "date": "2021-12-24",
+          "status": "skipped",
+          "reason": "圣诞直播抽奖预告，不是教学。"
+        },
+        {
+          "id": "BV1SL4y1J77Z",
+          "title": "球拍磅数怎么选？高磅数打不远，磅数低发不上力？怎么办呢！今天教你们怎么选 【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1SL4y1J77Z/",
+          "date": "2021-12-21",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1iR4y1s71B",
+          "title": "双打和混双杀不死对方怎么办？该怎么去得分呢？有什么好套路呢？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1iR4y1s71B/",
+          "date": "2021-12-04",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Q34y1d7md",
+          "title": "头顶区怎么就吊不出有隐蔽有威胁力的斜线球？滑板是什么？为什么就切不着球？专业球员怎么做的？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Q34y1d7md/",
+          "date": "2021-11-19",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Wg411K79D",
+          "title": "答应你们的吊球网课目录，晚上8点见【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Wg411K79D/",
+          "date": "2021-11-08",
+          "status": "skipped",
+          "reason": "吊球网课目录宣传，不是教学。"
+        },
+        {
+          "id": "BV1Jr4y1C7Kt",
+          "title": "吊球网课终于要上架啦！！看看目录，11月8日，不见不散！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Jr4y1C7Kt/",
+          "date": "2021-11-02",
+          "status": "skipped",
+          "reason": "吊球网课上架宣传，不是教学。"
+        },
+        {
+          "id": "BV1iQ4y1q7Ja",
+          "title": "打羽球怎么准备活动？你们一直要求拉伸放松，避开受伤的视频到了！吊球网课上架！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1iQ4y1q7Ja/",
+          "date": "2021-10-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Yb4y1h7tL",
+          "title": "又要送好几支尤尼克斯天斧99，几支天斧88pro!!来看怎么参加！【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1Yb4y1h7tL/",
+          "date": "2021-10-18",
+          "status": "skipped",
+          "reason": "送球拍活动宣传，不是教学。"
+        },
+        {
+          "id": "BV1nT4y1o7wq",
+          "title": "很多人接杀，封网，打反拍时转换球拍都来不及，到底是为什么呢？什么解决方案呢？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1nT4y1o7wq/",
+          "date": "2021-10-12",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV12R4y1p7yD",
+          "title": "战术/比赛经验/训练方法【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV12R4y1p7yD/",
+          "date": "2021-10-01",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1B64y1h7mw",
+          "title": "到底要怎么打球时看对方的站位，然后打去反方向让对方每一个球都很被动呢？【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1B64y1h7mw/",
+          "date": "2021-09-13",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1ag411j7kb",
+          "title": "发力时所谓的“放松-抓紧”是必须做到的，但怎么做和什么时候做呢？为什么很多人做的时候做的动作很僵，发不了力呢【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1ag411j7kb/",
+          "date": "2021-08-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV11q4y1X7PJ",
+          "title": "第二集 如何反拍搓个又转又贴网的球，把漏的补上 【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV11q4y1X7PJ/",
+          "date": "2021-07-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1bg41177ef",
+          "title": "教你如何搓个又转又贴网的球（龙卷风搓球）【李宇轩教练】",
+          "url": "https://www.bilibili.com/video/BV1bg41177ef/",
+          "date": "2021-07-27",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1CK4y1g7VL",
+          "title": "很多人问我头顶球不会反拍怎么办？！打得很被动！如果要加速的去杀球或进攻怎么办？马来步是什么呢？用处是什么然后怎么做呢？",
+          "url": "https://www.bilibili.com/video/BV1CK4y1g7VL/",
+          "date": "2021-06-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1jX4y1A7wi",
+          "title": "怎么打个有威胁力平高球，为什么你们平高球总被对方拦住？秘诀是什么？羽毛球（李宇轩教练）",
+          "url": "https://www.bilibili.com/video/BV1jX4y1A7wi/",
+          "date": "2021-06-16",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1J64y1o7sn",
+          "title": "为什么学了羽毛球步伐，但实战时还是接不到劈吊？我哪里做错了？秘诀是什么？（李宇轩教练）",
+          "url": "https://www.bilibili.com/video/BV1J64y1o7sn/",
+          "date": "2021-05-31",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1vv411578J",
+          "title": "这几天来到了上海旅游，放松一下，然后～ 谢谢你们的爱上海☺️☺️ 李宇轩羽毛球世界",
+          "url": "https://www.bilibili.com/video/BV1vv411578J/",
+          "date": "2021-05-13",
+          "status": "skipped",
+          "reason": "上海旅游 Vlog，不是教学。"
+        },
+        {
+          "id": "BV1fK4y1d7DD",
+          "title": "为什么学了羽毛球启动，学了还反应不过来呢。总是接不了球？今天和你们分享秘诀",
+          "url": "https://www.bilibili.com/video/BV1fK4y1d7DD/",
+          "date": "2021-05-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1M5411w7DS",
+          "title": "羽毛球步伐网课上架啦！步伐步伐步伐步伐！步法步法 （李宇轩教练）",
+          "url": "https://www.bilibili.com/video/BV1M5411w7DS/",
+          "date": "2021-04-23",
+          "status": "skipped",
+          "reason": "步法网课上架宣传，不是教学。"
+        },
+        {
+          "id": "BV1kX4y1g7L4",
+          "title": "前几天球员问我一个很好的问题，今天和你们分享",
+          "url": "https://www.bilibili.com/video/BV1kX4y1g7L4/",
+          "date": "2021-04-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1ti4y1N7wA",
+          "title": "教你们打个快速球，每个球都能让对方特难受，特被动！不是力量！不是力量！不是力量！全是方法！！赶紧学起来吧",
+          "url": "https://www.bilibili.com/video/BV1ti4y1N7wA/",
+          "date": "2021-04-06",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1A64y1Q72n",
+          "title": "（下）防守怎么打底线的最大秘诀之一！赶紧学起来！！现在就知道为什么连小孩可以顶底线了！虽然是简单版，但希望你们都学到东子！记得先看（上）哦",
+          "url": "https://www.bilibili.com/video/BV1A64y1Q72n/",
+          "date": "2021-03-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1t54y187or",
+          "title": "（第一期）双打防守顶后场。为什么大部分学不对，防不了，而小孩却做得了，秘诀是什么呢？不能力，是方法",
+          "url": "https://www.bilibili.com/video/BV1t54y187or/",
+          "date": "2021-03-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1SK4y1S7Nb",
+          "title": "今天带你们学新“技术”，猜猜是什么！！是最近特别对人在问的哦",
+          "url": "https://www.bilibili.com/video/BV1SK4y1S7Nb/",
+          "date": "2021-02-23",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV16p4y1p7iX",
+          "title": "一个套路教你网前封网一个都不漏，不是能力，是深深的套路，让对方每个球打到你手上",
+          "url": "https://www.bilibili.com/video/BV16p4y1p7iX/",
+          "date": "2021-02-12",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Gy4y127mB",
+          "title": "教你们一个套路让你们在网前打得和苏卡，亨德拉等一样快，你们一直认为是纯能力和经验，其实都是你们能学会的套路",
+          "url": "https://www.bilibili.com/video/BV1Gy4y127mB/",
+          "date": "2021-02-05",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Gy4y1p7b2",
+          "title": "双打前三拍上架啦！！！！教你们怎么打双打时懂得封网，那网前抓的死死的",
+          "url": "https://www.bilibili.com/video/BV1Gy4y1p7b2/",
+          "date": "2021-01-25",
+          "status": "skipped",
+          "reason": "双打前三拍网课上架宣传，不是教学。"
+        },
+        {
+          "id": "BV1Rp4y1x7WW",
+          "title": "又隐蔽又有威胁力的吊球！一吊就让人满地找球！",
+          "url": "https://www.bilibili.com/video/BV1Rp4y1x7WW/",
+          "date": "2021-01-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1qK4y157p6",
+          "title": "正手不转身突击杀球，怎么发力？怎么杀？（李宗伟绝招）",
+          "url": "https://www.bilibili.com/video/BV1qK4y157p6/",
+          "date": "2021-01-02",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Ry4y1S7Zv",
+          "title": "后场球为什么会切球，打个减速球！今天给你们透露一丢丢！今天视频稍微不一样，不要骂我哦～",
+          "url": "https://www.bilibili.com/video/BV1Ry4y1S7Zv/",
+          "date": "2020-12-16",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1nA41147kZ",
+          "title": "杀球网课上架！最最最重要的是挥拍，但竟然没人做对！！挥拍不对，那转身和发力都没法完完全全做对！",
+          "url": "https://www.bilibili.com/video/BV1nA41147kZ/",
+          "date": "2020-12-06",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV12t4y1e7L4",
+          "title": "羽毛球改怎么练力量，为什么和健身不一样呢？爆发力和耐力怎么练？",
+          "url": "https://www.bilibili.com/video/BV12t4y1e7L4/",
+          "date": "2020-11-22",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1fy4y1z7ck",
+          "title": "很重要很重要的事（网课？）",
+          "url": "https://www.bilibili.com/video/BV1fy4y1z7ck/",
+          "date": "2020-11-21",
+          "status": "skipped",
+          "reason": "网课相关通知，不是教学。"
+        },
+        {
+          "id": "BV1vt4y1a7Kz",
+          "title": "打羽毛球该怎么样练力量才能帮组杀球、反拍、爆发力等 更好？",
+          "url": "https://www.bilibili.com/video/BV1vt4y1a7Kz/",
+          "date": "2020-11-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1cA411j7BJ",
+          "title": "混双，双打单打怎么扑个贴网球？怎么扑的又轻松又简单，而且再也不会拍子打网了！尤其是女孩打打混双总不敢扑球",
+          "url": "https://www.bilibili.com/video/BV1cA411j7BJ/",
+          "date": "2020-10-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1h5411L7qq",
+          "title": "双打接发教学。如何一直保持主动，就算对方发的再好的球，都可以下压，可以一拍限制对方回球，如何打不同的高水平技术等",
+          "url": "https://www.bilibili.com/video/BV1h5411L7qq/",
+          "date": "2020-10-19",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1mA41177be",
+          "title": "拉转拉转，杀球讲解视频最后一期",
+          "url": "https://www.bilibili.com/video/BV1mA41177be/",
+          "date": "2020-10-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1pK411N7PS",
+          "title": "杀球讲解视频（4） 蹬转？拉转，拉转，拉转才对！ 加油各位",
+          "url": "https://www.bilibili.com/video/BV1pK411N7PS/",
+          "date": "2020-10-08",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1yt4y1q7ZW",
+          "title": "回答你们在杀球教学所问的问题！ 还没看的，记得先看前阵子发的杀球教学视频，然后再看这一个讲解和解答",
+          "url": "https://www.bilibili.com/video/BV1yt4y1q7ZW/",
+          "date": "2020-10-04",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1sh411X7Af",
+          "title": "羽毛球双打发球教学 看了这视频让你的双打发球更隐蔽更具有威胁力！从发球就开始建立优势！",
+          "url": "https://www.bilibili.com/video/BV1sh411X7Af/",
+          "date": "2020-09-26",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV17a4y1j7KV",
+          "title": "虽然学会了步伐，启动，跨步，弓箭步什么蹬步，为什么一直接不了吊球，会觉得很困难呢？",
+          "url": "https://www.bilibili.com/video/BV17a4y1j7KV/",
+          "date": "2020-09-09",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV12p4y1Y7HS",
+          "title": "在还没开始发双打混双的教学视频前，先来回答最多人问的双腿/单腿起跳杀球问题！",
+          "url": "https://www.bilibili.com/video/BV12p4y1Y7HS/",
+          "date": "2020-09-05",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1wK411K7Kw",
+          "title": "会了前面我教的方法，学双腿起跳杀球就会特别简单了。完整版等网课",
+          "url": "https://www.bilibili.com/video/BV1wK411K7Kw/",
+          "date": "2020-08-30",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1ff4y1Q7TD",
+          "title": "教你们最好发力可以杀的最快的方法，国际专业球员的秘诀。先学会了第一个视频教的再看这一个",
+          "url": "https://www.bilibili.com/video/BV1ff4y1Q7TD/",
+          "date": "2020-08-29",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Hv41117wQ",
+          "title": "说真的，杀球杀的好，是方法，不是力量！先教你们一些基础的再进入正题！",
+          "url": "https://www.bilibili.com/video/BV1Hv41117wQ/",
+          "date": "2020-08-28",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV155411h7ry",
+          "title": "有没有发觉平时练步伐跑的挺好，但一打球就废吗？学会了前场，中场和后场步伐，现在就学全场步伐。",
+          "url": "https://www.bilibili.com/video/BV155411h7ry/",
+          "date": "2020-08-24",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Yp4y1v7jN",
+          "title": "介绍你们个技术!! 想学吗？等我发了杀球教学，后期给这一个技术做的完整的教学视频！",
+          "url": "https://www.bilibili.com/video/BV1Yp4y1v7jN/",
+          "date": "2020-08-23",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1uh411o75P",
+          "title": "（第二集）为什么别人杀球你防得很困难？你的防守对吗？防守技巧最后一段，看完它！",
+          "url": "https://www.bilibili.com/video/BV1uh411o75P/",
+          "date": "2020-08-22",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Bi4y1g7RU",
+          "title": "为什么别人杀球你防得很困难？你防守对吗？怎么感觉你反应过来了但就是总慢一步？答案是什么？！！",
+          "url": "https://www.bilibili.com/video/BV1Bi4y1g7RU/",
+          "date": "2020-08-21",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1754y1U7F6",
+          "title": "有问过为什么有些人站着就能杀的那么快那么重吗？“透露一下，和力量没太大关系，都是方法，不要告诉别人，嘘～”",
+          "url": "https://www.bilibili.com/video/BV1754y1U7F6/",
+          "date": "2020-08-20",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1zi4y1g7Lp",
+          "title": "后场步伐怎么样才是最轻松最合理的？平时怎么练习步伐更加有效？看了这个视频你就懂了！",
+          "url": "https://www.bilibili.com/video/BV1zi4y1g7Lp/",
+          "date": "2020-08-19",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Dh411d7xq",
+          "title": "和自己的高水平打单打，退役了，就不打了腿动不了了，加不了速，也就只能这样打了",
+          "url": "https://www.bilibili.com/video/BV1Dh411d7xq/",
+          "date": "2020-08-18",
+          "status": "skipped",
+          "reason": "93 秒打球片段，不是教学；且 B 站没有这期视频的字幕。"
+        },
+        {
+          "id": "BV1dV411U7FZ",
+          "title": "启动 步伐 学了还是用不出来？过来看看你是不是犯了这些错误（先看上期的步伐教学视频再看此视频会更有效果噢）",
+          "url": "https://www.bilibili.com/video/BV1dV411U7FZ/",
+          "date": "2020-08-17",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Ut4y1U7x9",
+          "title": "场地太大接不了球，对的步伐很关键！你知道什么时候用并步，什么时候用交叉步吗？",
+          "url": "https://www.bilibili.com/video/BV1Ut4y1U7x9/",
+          "date": "2020-08-17",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Ev411i7ZS",
+          "title": "为什么怎么跑都接不到球？问题出在哪里呢？ 解决方案是什么？",
+          "url": "https://www.bilibili.com/video/BV1Ev411i7ZS/",
+          "date": "2020-08-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1Z64y1F7Ys",
+          "title": "高远球打不到位？转身挥拍老发不上力？来看看你是不是跟他们一样有同样的问题。",
+          "url": "https://www.bilibili.com/video/BV1Z64y1F7Ys/",
+          "date": "2020-08-15",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1hZ4y1M7wB",
+          "title": "羽毛球高远球教学之-教你如何转身挥拍！   什么？！上一个视频你已经看完了？那来学学怎么转身打高远球吧！（没看上一个视频的一定要回去先看高远球教学视频噢）",
+          "url": "https://www.bilibili.com/video/BV1hZ4y1M7wB/",
+          "date": "2020-08-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV13C4y1t7Sn",
+          "title": "羽毛球高远球教学之-五分钟教会你羽毛球高远球到底该怎么打！高远球打不到后场？看了视频后这个问题将不再存在！",
+          "url": "https://www.bilibili.com/video/BV13C4y1t7Sn/",
+          "date": "2020-08-14",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
+        },
+        {
+          "id": "BV1VZ4y1K7d5",
+          "title": "羽毛球搓球教学之-噢，不。这不是教学，我只是把“幸运”天赋点满了！（如果我能忍住不笑，应该能搓的更多）",
+          "url": "https://www.bilibili.com/video/BV1VZ4y1K7d5/",
+          "date": "2020-08-14",
+          "status": "skipped",
+          "reason": "59 秒搓球娱乐片段（非教学）；且 B 站没有这期视频的字幕。"
+        },
+        {
+          "id": "BV1CZ4y1M7ho",
+          "title": "羽毛球搓球教学之-教你如何搓出“龙卷风”      什么？！这个人居然搓出了龙卷风？！",
+          "url": "https://www.bilibili.com/video/BV1CZ4y1M7ho/",
+          "date": "2020-08-13",
+          "status": "skipped",
+          "reason": "B 站没有这期的 AI 字幕（2025 年 9 月以前上传的视频基本都没有字幕），按“只用字幕”的规则暂不整理；以后可用音频转写补上。"
         }
       ]
     }

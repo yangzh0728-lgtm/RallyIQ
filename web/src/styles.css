@@ -209,3 +209,9 @@ kbd { background: var(--panel-2); border: 1px solid var(--line); border-bottom-w
 .modal { width: 100%; max-width: 380px; }
 kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
 input[type="search"] { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; min-width: 180px; }
+
+/* technique demos (#/techniques) */
+.page.wide { max-width: 1200px; }
+.technique-tabs { display: grid; gap: 6px; }
+.technique-tabs a.chip { border: 1px solid var(--line); font-size: 12px; padding: 3px 10px; text-decoration: none; color: var(--text); }
+.technique-tabs a.chip.active { border-color: var(--warn); color: var(--warn); }

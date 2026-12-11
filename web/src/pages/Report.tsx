@@ -3,6 +3,7 @@ import { PlayerCompare, RallyTable, ScoreFlow } from "../components/MatchFlow";
 import { MemoryCommit } from "../components/MemoryCommit";
 import { api } from "../lib/api";
 import { download } from "../lib/export";
+import { demoHref, demosForNotes } from "../lib/technique";
 import { colorOf } from "../lib/players";
 import { clock, CONF_LABEL, evidenceText, fmtValue, indexStats, KIND_LABEL, PHASE_LABEL, reportMarkdown, shotZh, STATUS_LABEL, styleWho, videoLink, type Evidence } from "../lib/report";
 import type { CoachReport, Distribution, MatchReport, Metric, PlayerStyle, Video } from "../lib/types";
@@ -285,6 +286,16 @@ function CoachView({ coach, idx, onJump }: { coach: CoachReport; idx: Map<string
                       <a key={r.note_id} className="chip" href={videoLink(r)} target="_blank" rel="noreferrer" title={r.title}>
                         {r.coach.split(" (")[0]} · {r.title}
                         {r.drill ? ` · ${r.drill}` : ""}
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {demosForNotes((t.sources ?? []).map((r) => r.note_id)).length > 0 && (
+                  <div className="row sources small">
+                    <span className="muted">动作演示</span>
+                    {demosForNotes((t.sources ?? []).map((r) => r.note_id)).map((d) => (
+                      <a key={d.id} className="chip" href={demoHref(d)} title={d.summary}>
+                        ▶ {d.name.split("：")[0]}
                       </a>
                     ))}
                   </div>
