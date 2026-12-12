@@ -338,26 +338,3 @@ def test_coreml_rejects_empty_frame_falls_back_to_cpu():
     s = CpuFallbackSession(Rejects(), lambda: made.append(1) or Cpu())
     assert s.run(None, {}) == ["cpu"] and s.run(None, {}) == ["cpu"]
     assert s.fallbacks == 2 and made == [1] and s.get_inputs() == ["input"]
-
-
-def test_apply_relabels_swaps_instead_of_dropping_earlier_holder():
-    from rallyiq.perception.players.models import PlayerState
-    from rallyiq.perception.players.postprocess import apply_relabels
-
-    def st(pid, tid, x):
-        b = np.array([x, 0, x + 1, 1.0])
-        return PlayerState(pid, tid, "near", b, np.ones((17, 3)), np.array([x, 1.0]), np.array([1.0, 1.0]), True, 0.9)
-
-    # track 4 was P1, later moved to P2; P2's earlier holder (track 6) is a real player
-    frames = [PlayerFrameResult(0, 0.0, [st("P1", 4, 0), st("P2", 6, 5), st("P3", 7, 9)]),
-              PlayerFrameResult(1, 33.3, [st("P2", 4, 0), st("P1", 6, 5)])]
-    apply_relabels(frames, {4: "P2"})
-    assert sorted((p.player_id, p.track_id) for p in frames[0].players) == [("P1", 6), ("P2", 4), ("P3", 7)]
-    assert sorted((p.player_id, p.track_id) for p in frames[1].players) == [("P1", 6), ("P2", 4)]
-    # frames where the moved track is missing before the move: the earlier holder is renamed too (no id flip)
-    frames = [PlayerFrameResult(0, 0.0, [st("P1", 4, 0), st("P2", 6, 5)]),
-              PlayerFrameResult(1, 33.3, [st("P2", 6, 5)]),
-              PlayerFrameResult(2, 66.6, [st("P2", 4, 0), st("P1", 9, 5)])]
-    apply_relabels(frames, {4: "P2"})
-    assert [sorted((p.player_id, p.track_id) for p in f.players) for f in frames] == [
-        [("P1", 6), ("P2", 4)], [("P1", 6)], [("P1", 9), ("P2", 4)]]

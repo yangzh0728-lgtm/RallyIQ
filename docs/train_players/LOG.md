@@ -41,3 +41,7 @@
   new held-out 24 -> 10; coverage, hits and attribution unchanged everywhere.
 - Swap window limited to the moved track's lifetime (an earlier, different holder of the old slot is left alone):
   jumps dev 11 -> 10, new held-out 10 -> 6; everything else unchanged.
+- Correction: the swap variants mixed teams across halves in 0312_01k (team-half consistency 99.6 -> 79 %), because the
+  retroactive rename itself is wrong there. Final: no retroactive relabel at all (runner no longer calls apply_relabels;
+  moved tracks keep their online ids). Same coverage/hits as the swap; jumps dev 11, new held-out 2; team-half
+  consistency 0312_01k 94 % (rest in a break with non-players on court), all other videos unchanged. scripts/teamcons.py.

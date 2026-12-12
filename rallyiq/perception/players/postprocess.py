@@ -194,37 +194,20 @@ def apply_relabels(frames: list[PlayerFrameResult], relabels: dict[int, str]) ->
     """Rename whole tracks the tracker moved to another slot (``PlayerTracker.relabels``).
 
     Frames emitted before the move carry the old id; afterwards the track's
-    earlier frames follow it. While the track held its old id (from its first
-    frame up to the move) the two ids are swapped: whoever held the destination id then (a real player tracked in that slot, or a
-    bystander) takes the id the moved track left, so nobody is deleted and no id
-    flips between two people. A remaining clash in a frame (should not happen)
-    keeps the moved track. Returns the number of observations renamed.
+    earlier frames follow it. Where that leaves two people with one id in a
+    frame, the moved track wins (the slot's earlier holder was a bystander or
+    was lost). Returns the number of observations renamed.
     """
     if not relabels:
         return 0
-    moves = []
-    for tid, new in relabels.items():
-        seen = [(i, p.player_id) for i, f in enumerate(frames) for p in f.players if p.track_id == tid]
-        if not seen:
-            continue
-        old = seen[0][1]
-        m = next((i for i, pid in seen if pid == new), seen[-1][0] + 1)
-        moves.append((m, seen[0][0], tid, old, new))
     n = 0
-    for m, start, tid, old, new in sorted(moves):
-        for i, f in enumerate(frames):
-            for p in f.players:
-                if p.track_id == tid:
-                    target = new
-                elif start <= i < m and old != new and p.player_id == new and p.track_id not in relabels:
-                    target = old
-                else:
-                    continue
-                if p.player_id != target:
-                    p.player_id = target
-                    p.team = TEAM_OF.get(target, p.team)
-                    n += 1
     for f in frames:
+        for p in f.players:
+            new = relabels.get(p.track_id)
+            if new is not None and p.player_id != new:
+                p.player_id = new
+                p.team = TEAM_OF.get(new, p.team)
+                n += 1
         ids = [p.player_id for p in f.players]
         if len(ids) != len(set(ids)):
             keep: dict[str, PlayerState] = {}
