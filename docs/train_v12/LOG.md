@@ -239,3 +239,9 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
 - Z2 result (dev, pre-registered): v3b 0.8490 -> Z2 0.8363, video CI [-0.020, -0.005], session CI [-0.017, -0.009]; every
   session lower. Z2 recovers some missed hits but adds about twice the false hits (e.g. 0623: fn 32 -> 26, fp 11 -> 23).
   Not shipped. AICUP clips as extra scorer training data do not help own footage (same story as FineBadminton F2).
+- Locked test, scored once this round (scripts/test_score.py, RALLYIQ_SCORE_TEST=1, sha256 checked): shipped v3b + own
+  profile, full scorer and dead-ball models (they never saw these videos).
+  Hard-view 7: F1 0.817 (tp 746 / fp 124 / fn 210), video bootstrap [0.756, 0.860]; per video 3505 0.895, 0255 0.788,
+  0256 0.759, 0257 0.822, 0312_01 0.652 (55 misses), 0302_01 0.818, 0302_05 0.876.
+  The 6 older windowed test videos (0529_0003/4/6/8, 0906_0615/0620): 0.701 [0.616, 0.750]. All 13: 0.804 [0.740, 0.844].
+  Dev (21 videos) is 0.849, so hard views cost ~3 points; misses outnumber false hits ~1.7 : 1 there.
