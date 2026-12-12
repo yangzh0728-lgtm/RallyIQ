@@ -29,3 +29,11 @@
   dev cov .9725 all4 .89 hitF1 .8456 attr 109/111 jumps 29 (= base for hits); held cov .95 all4 .82 hitF1 .7385 attr 22/23 (= base).
   Shipped as default max_occluded_gap_s=2.5. Note: reports/stats skip interpolated boxes, so the gain is in the player
   track itself (overlay, downstream users), not in the stats numbers.
+
+## 2026-12-12: two more held-out doubles videos, relabel swap fix
+- New held-out (coverage/jumps only, no hit labels): own_20260302_01 (Anna&Nandini) and own_20260312_01k (0312_01, 300-780 s).
+  Courts from court_v1 fits; 50 Claude-labelled frames each (labels/raw/new_*.txt), reviewer-noted duplicate boxes parsed.
+- Occluded bridge (PR #97 default) on new videos: cov .905/.894 -> .920/.920, all4 .66/.64 -> .70/.70. lost_relax_s=10: identical, not shipped.
+- Bug: apply_relabels renamed a moved track's earlier frames and dropped the slot's real earlier holder on collision
+  (0312_01k lost a correctly tracked far player for minutes). Now the earlier holder takes the vacated id (swap).
+  0312_01k cov .920 -> .975, all4 .70 -> .88; dev and 0302_06 identical (cov .9725/.95, hitF1 .8456/.7385, attr 109/111, 22/23).

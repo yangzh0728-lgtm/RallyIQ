@@ -196,20 +196,33 @@ def apply_relabels(frames: list[PlayerFrameResult], relabels: dict[int, str]) ->
     Frames emitted before the move carry the old id; afterwards the track's
     earlier frames follow it. Where that leaves two people with one id in a
     frame, the moved track wins (the slot's earlier holder was a bystander or
-    was lost). Returns the number of observations renamed.
+    was lost) and takes the id the moved track left, if that id is free in the frame;
+    otherwise it is dropped. Returns the number of observations renamed.
     """
     if not relabels:
         return 0
     n = 0
     for f in frames:
+        old_id: dict[str, str] = {}  # new id -> the id the moved track had in this frame
         for p in f.players:
             new = relabels.get(p.track_id)
             if new is not None and p.player_id != new:
+                old_id[new] = p.player_id
                 p.player_id = new
                 p.team = TEAM_OF.get(new, p.team)
                 n += 1
         ids = [p.player_id for p in f.players]
         if len(ids) != len(set(ids)):
+            # The slot's earlier holder takes the id the moved track left (a swap), so a
+            # player tracked correctly before the move is not deleted. Drop only when that id is taken.
+            for i, p in enumerate(f.players):
+                if p.track_id in relabels or ids.count(p.player_id) < 2:
+                    continue
+                vacated = old_id.get(p.player_id)
+                if vacated is not None and vacated not in ids:
+                    ids[i] = vacated
+                    p.player_id = vacated
+                    p.team = TEAM_OF.get(vacated, p.team)
             keep: dict[str, PlayerState] = {}
             for p in f.players:
                 cur = keep.get(p.player_id)

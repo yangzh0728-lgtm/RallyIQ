@@ -7,12 +7,13 @@ env={**os.environ,'RTREPO':os.environ.get('RTREPO',os.path.expanduser('~/RallyIQ
 subprocess.run(['nice','-n','10',py,f'{S}/runall.py',name,*ov],check=True,env=env,stdout=subprocess.DEVNULL)
 import covmetric,jumps
 out={}
-for grp,keys in (('dev',base.DEV),)+((('held',base.HELD),) if held else ()):
+for grp,keys in (('dev',base.DEV),)+((('held',base.HELD),('held2',base.HELD2)) if held else ()):
     tot,per=covmetric.evaluate(f'{base.PL}/tracks/{name}',keys)
     n=tot.get('players',0)+tot.get('missing',0)
     cov={'coverage':round((tot.get('covered',0)+tot.get('missing_filled',0))/max(n,1),4),'det_cov':round(tot.get('covered',0)/max(tot.get('players',1),1),4),
          'all4':round(tot.get('all4',0)/max(tot.get('frames',1),1),4),'extra':tot.get('extra_boxes',0),'frames':tot.get('frames',0)}
     J=sum(jumps.jumps(json.load(open(f'{base.PL}/tracks/{name}/{k}.json')))[0] for k in keys)
+    if grp=='held2': out[grp]={**cov,'jumps':J}; continue
     r=subprocess.run(['nice','-n','10',py,f'{S}/hiteval.py',name,'--keys',','.join(keys)],env=env,capture_output=True,text=True)
     if r.returncode: print(r.stderr[-3000:]); sys.exit(1)
     H=json.load(open(f'{base.PL}/ckpt/hits_{name}.json'))

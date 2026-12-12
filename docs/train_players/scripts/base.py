@@ -7,9 +7,12 @@ import numpy as np
 PL='/Volumes/T7/RallyIQ_training/players'
 DEV=['own_20260310_01','own_20260320_0239','own_20260324_0241','own_20260906_0622']
 HELD=['own_20260302_06']
+HELD2=['own_20260302_01','own_20260312_01k']  # coverage/jumps only (no shuttle cands yet)
 NEWRUNS=os.path.expanduser('~/Desktop/RallyIQ/train_v11/inputs/new_runs')
 V11=json.load(open('/Volumes/T7/RallyIQ_training/train_v11/labels/v11_new.json'))
-def art(k): return f'{NEWRUNS}/{k}'
+def art(k):
+    p=f'{PL}/newvids/{k}'
+    return p if os.path.exists(f'{p}/calibration.json') else f'{NEWRUNS}/{k}'
 def meta(k): return rt.VideoMeta.model_validate_json(rt.rd(art(k),'probe'))
 def calib(k):
     fp=f'{rt.B}/inputs/fixcal/{k}.json'
@@ -47,8 +50,10 @@ def hit_times(k):
     """labelled hit times (s): dev from train_v6 hitter_px, others from v11 labels (hits only)."""
     TR=json.load(open(f'{rt.H}/train_v6/labels/hitter_px.json'))
     if k in TR: return sorted(r['t'] for r in TR[k])
+    if k not in V11['hits']:   # no hit labels: whole video in 3 s steps (labellers mark frames between rallies)
+        return [float(t) for t in range(5,int(meta(k).duration_ms/1000)-5,3)]
     return sorted(h['t'] for h in V11['hits'][k] if h['status'] in ('reviewed_sure','reviewed_unsure'))
 def src(k):
-    for s in (f'{rt.H}/train_v4/inputs/sources/{k}.mp4',f'/Volumes/T7/RallyIQ_training/videos/train_v11_src/{k}.mp4',f'{art(k)}/source.mp4'):
+    for s in (f'{PL}/newvids/{k}/source.mp4',f'{rt.H}/train_v4/inputs/sources/{k}.mp4',f'/Volumes/T7/RallyIQ_training/videos/train_v11_src/{k}.mp4',f'{art(k)}/source.mp4'):
         if os.path.exists(s): return s
 def save(t,path): open(path,'w').write(t.model_dump_json())

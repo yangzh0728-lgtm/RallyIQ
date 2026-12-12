@@ -7,4 +7,4 @@ def w(k):
     t,r=base.run_tracking(k,**ov); base.save(t,f'{base.PL}/tracks/{name}/{k}.json'); return k,r.match_format
 if __name__=='__main__':
     with Pool(int(os.environ.get('NP',3))) as p:
-        for k,f in p.imap_unordered(w,base.DEV+base.HELD): print(k,f,flush=True)
+        for k,f in p.imap_unordered(w,base.DEV+base.HELD+base.HELD2): print(k,f,flush=True)
