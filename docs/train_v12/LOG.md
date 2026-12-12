@@ -245,3 +245,5 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
   0256 0.759, 0257 0.822, 0312_01 0.652 (55 misses), 0302_01 0.818, 0302_05 0.876.
   The 6 older windowed test videos (0529_0003/4/6/8, 0906_0615/0620): 0.701 [0.616, 0.750]. All 13: 0.804 [0.740, 0.844].
   Dev (21 videos) is 0.849, so hard views cost ~3 points; misses outnumber false hits ~1.7 : 1 there.
+- Z1 result (pre-registered; broadcast TCN + 300 AICUP clips, grouped 5-fold by ShuttleSet match, 43 matches): r3 0.8626 ->
+  ac 0.8704, diff +0.0077, match CI [-0.0027, +0.0178]. CI includes 0 -> not shipped (broadcast profile stays R3).
