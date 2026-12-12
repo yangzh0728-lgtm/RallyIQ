@@ -236,3 +236,6 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
   neighbouring court. I checked each against pass 1's neighbouring rows (rally over, catches, next serve seconds later):
   pass 1 kept on all 20. Pass-2 rows lack rally context; that is the source of the lower rate, not contact errors.
 - convert.py -> labels/test_hardview.json, 10 near-duplicates (< 0.25 s) dropped, sha256 in PLAN.md.
+- Z2 result (dev, pre-registered): v3b 0.8490 -> Z2 0.8363, video CI [-0.020, -0.005], session CI [-0.017, -0.009]; every
+  session lower. Z2 recovers some missed hits but adds about twice the false hits (e.g. 0623: fn 32 -> 26, fp 11 -> 23).
+  Not shipped. AICUP clips as extra scorer training data do not help own footage (same story as FineBadminton F2).
