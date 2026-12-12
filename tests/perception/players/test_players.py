@@ -354,7 +354,10 @@ def test_apply_relabels_swaps_instead_of_dropping_earlier_holder():
     apply_relabels(frames, {4: "P2"})
     assert sorted((p.player_id, p.track_id) for p in frames[0].players) == [("P1", 6), ("P2", 4), ("P3", 7)]
     assert sorted((p.player_id, p.track_id) for p in frames[1].players) == [("P1", 6), ("P2", 4)]
-    # when the vacated id is taken, the earlier holder is still dropped
-    frames = [PlayerFrameResult(0, 0.0, [st("P1", 4, 0), st("P2", 6, 5), st("P1", 8, 9)])]
+    # frames where the moved track is missing before the move: the earlier holder is renamed too (no id flip)
+    frames = [PlayerFrameResult(0, 0.0, [st("P1", 4, 0), st("P2", 6, 5)]),
+              PlayerFrameResult(1, 33.3, [st("P2", 6, 5)]),
+              PlayerFrameResult(2, 66.6, [st("P2", 4, 0), st("P1", 9, 5)])]
     apply_relabels(frames, {4: "P2"})
-    assert sorted((p.player_id, p.track_id) for p in frames[0].players) == [("P1", 8), ("P2", 4)]
+    assert [sorted((p.player_id, p.track_id) for p in f.players) for f in frames] == [
+        [("P1", 6), ("P2", 4)], [("P1", 6)], [("P1", 9), ("P2", 4)]]

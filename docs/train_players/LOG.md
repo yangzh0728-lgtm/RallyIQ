@@ -37,3 +37,5 @@
 - Bug: apply_relabels renamed a moved track's earlier frames and dropped the slot's real earlier holder on collision
   (0312_01k lost a correctly tracked far player for minutes). Now the earlier holder takes the vacated id (swap).
   0312_01k cov .920 -> .975, all4 .70 -> .88; dev and 0302_06 identical (cov .9725/.95, hitF1 .8456/.7385, attr 109/111, 22/23).
+- Whole-track swap (ids swapped for all frames before the move, not only clash frames): ID-jump proxy dev 29 -> 11,
+  new held-out 24 -> 10; coverage, hits and attribution unchanged everywhere.
