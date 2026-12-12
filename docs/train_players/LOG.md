@@ -39,3 +39,5 @@
   0312_01k cov .920 -> .975, all4 .70 -> .88; dev and 0302_06 identical (cov .9725/.95, hitF1 .8456/.7385, attr 109/111, 22/23).
 - Whole-track swap (ids swapped for all frames before the move, not only clash frames): ID-jump proxy dev 29 -> 11,
   new held-out 24 -> 10; coverage, hits and attribution unchanged everywhere.
+- Swap window limited to the moved track's lifetime (an earlier, different holder of the old slot is left alone):
+  jumps dev 11 -> 10, new held-out 10 -> 6; everything else unchanged.

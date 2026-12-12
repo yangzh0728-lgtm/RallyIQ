@@ -194,8 +194,8 @@ def apply_relabels(frames: list[PlayerFrameResult], relabels: dict[int, str]) ->
     """Rename whole tracks the tracker moved to another slot (``PlayerTracker.relabels``).
 
     Frames emitted before the move carry the old id; afterwards the track's
-    earlier frames follow it. Before the move the two ids are swapped: whoever
-    held the destination id then (a real player tracked in that slot, or a
+    earlier frames follow it. While the track held its old id (from its first
+    frame up to the move) the two ids are swapped: whoever held the destination id then (a real player tracked in that slot, or a
     bystander) takes the id the moved track left, so nobody is deleted and no id
     flips between two people. A remaining clash in a frame (should not happen)
     keeps the moved track. Returns the number of observations renamed.
@@ -209,14 +209,14 @@ def apply_relabels(frames: list[PlayerFrameResult], relabels: dict[int, str]) ->
             continue
         old = seen[0][1]
         m = next((i for i, pid in seen if pid == new), seen[-1][0] + 1)
-        moves.append((m, tid, old, new))
+        moves.append((m, seen[0][0], tid, old, new))
     n = 0
-    for m, tid, old, new in sorted(moves):
+    for m, start, tid, old, new in sorted(moves):
         for i, f in enumerate(frames):
             for p in f.players:
                 if p.track_id == tid:
                     target = new
-                elif i < m and old != new and p.player_id == new and p.track_id not in relabels:
+                elif start <= i < m and old != new and p.player_id == new and p.track_id not in relabels:
                     target = old
                 else:
                     continue
