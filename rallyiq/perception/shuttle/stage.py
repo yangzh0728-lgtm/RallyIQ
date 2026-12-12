@@ -39,6 +39,7 @@ from pathlib import Path
 from ...contracts import CourtCalibration, FrameGap, PlayerTracks, ShuttlePoint, ShuttleTrack, VideoMeta
 from ...pipeline.context import StageContext, demo_mode
 from ..target_court import PlayerProximity, PlayerSpanRegion, SegmentRegions
+from .flight3d import geometry_for
 from .ownership import CourtOwnership
 from .tracker import Candidate, RegionFn, RestFn, ShuttleTracker, SupportFn, TrackerConfig
 
@@ -412,7 +413,9 @@ def run(ctx: StageContext) -> ShuttleTrack:
         rest = rest_area(ctx.calibration, ctx.players)
         strict, held = contact_tests(ctx.players, meta, cfg.get("contact", "box"))
         if cfg.get("ownership", "auto") != "off":
-            own = CourtOwnership(ctx.players, meta.fps, meta.width)
+            geo = geometry_for(ctx.calibration, meta.width, meta.height, meta.fps) \
+                if cfg.get("flight3d", "auto") != "off" else None
+            own = CourtOwnership(ctx.players, meta.fps, meta.width, geo)
         log.info("shuttle: court lock using %s", mode)
     track, selected = build_track(meta, candidates, size[0], size[1], detector.name,
                                   tracker_config(cfg.get("tracker"), det_cfg.peak_threshold), region, support, rest, strict, held, own)

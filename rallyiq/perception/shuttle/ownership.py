@@ -10,6 +10,10 @@ in the same pixels as a high shuttle over ours. The players can:
   ``SPAN_S``). A neighbour's rally spends most of its time outside that strip.
 * **Who turns it round.** Our shuttle changes direction at a swinging racket of ours. A
   trajectory that keeps reversing where none of our wrists swings is somebody else's.
+* **Where it flies (optional, ``flight3d``).** With the court calibration, each flight between
+  sharp turns is fitted in 3D (gravity + drag) and we ask how much worse the fit gets when it
+  must stay over our court (``lrat``) and how much of the free fit is over it (``inside``).
+  This also works where our players are not tracked (3D-only weights ``WEIGHTS_3D_ONLY``).
 
 ``CourtOwnership.logit`` combines both into one log-odds (> 0: another court's). The
 weights are a logistic regression on hand-labelled tracklets of 17 own-footage videos and
@@ -42,14 +46,23 @@ WEIGHTS: dict[str, float] = {
     "contact_start": -1.574, "contact_end": -1.22,
 }
 BIAS = 1.108
+# 3D flight terms added to the logit (scripts/shuttle_v12/own_stack.py: logistic regression with
+# the logit above, concurrency prior included, as offset; fitted on the tracker's own ownership calls on the 17 own videos,
+# labelled by overlap with the hand-labelled tracklets, scripts/shuttle_v12/fit_calls.py).
+WEIGHTS_3D: dict[str, float] = {"off_x": 0.018, "lrat": 1.877, "inside": -1.465, "bias": -0.39}
+WEIGHTS_3D_ONLY: dict[str, float] = {"off_x": 0.016, "lrat": 1.843, "inside": -1.514, "bias": -0.289}
+FLIGHT_MAX_POINTS = 90
 # Log-odds per unit of log(concurrency + 0.02): how much of the video has two shuttles in
 # flight at once (``ShuttleTracker.concurrency``). One court alone never does.
 CONCURRENCY_WEIGHT = 2.431
 
 
 class CourtOwnership:
-    def __init__(self, players: PlayerTracks | None, fps: float, width: int):
+    def __init__(self, players: PlayerTracks | None, fps: float, width: int, geometry=None):
+        """``geometry``: optional ``frame -> FlightGeometry | None`` (flight3d) for the 3D terms."""
         self.fps, self.width = float(fps), float(width)
+        self.geometry = geometry
+        self._f3: dict[tuple, dict | None] = {}
         self.expected = 4 if players is not None and players.match_format == "doubles" else 2
         rows: dict[int, list] = {}
         self.wrists: dict[str, dict[int, dict[int, tuple[float, float]]]] = {}
@@ -70,7 +83,7 @@ class CourtOwnership:
         self._strip: dict[int, tuple | None] = {}
 
     def __bool__(self) -> bool:
-        return bool(self.frames)
+        return bool(self.frames) or self.geometry is not None
 
     def strip(self, frame: int):
         """``(lo0, hi0, lo4, hi4)``: image x range of our players around ``frame`` with 0 and
@@ -140,8 +153,46 @@ class CourtOwnership:
             "contact_end": float(self.contact(frames[-1], *xy[-1])),
         }
 
+    def flight3d(self, frames: Sequence[int], xy: Sequence[tuple[float, float]], turns: Sequence[int]) -> dict | None:
+        """3D terms of a trajectory: its flights (split at ``turns``) fitted one by one, averaged
+        by points. ``None`` without a calibration or without a flight long enough to fit."""
+        if self.geometry is None or not len(frames):
+            return None
+        # Two shuttles can fly over the same frames (ours and the next court's): key on positions too.
+        m = len(frames) // 2
+        key = (int(frames[0]), int(frames[-1]), len(frames), tuple(turns),
+               tuple(round(float(v), 1) for i in (0, m, -1) for v in xy[i]))
+        if key in self._f3:
+            return self._f3[key]
+        bounds = [0, *[i + 1 for i in turns], len(frames)]
+        fl = []
+        for a, b in zip(bounds, bounds[1:]):
+            b = min(b, a + FLIGHT_MAX_POINTS)
+            geo = self.geometry(int(frames[a])) if b - a >= 8 else None
+            r = geo.flight(list(frames[a:b]), list(xy[a:b])) if geo else None
+            if r:
+                fl.append(r)
+        out = None
+        if fl:
+            w = np.array([f["n"] for f in fl], float)
+            w /= w.sum()
+            g = lambda k: float((w * np.array([f[k] for f in fl])).sum())  # noqa: E731
+            out = {"off_x": g("off_x"), "inside": g("inside"),
+                   "lrat": float(math.log((g("rms_box") + 2) / (g("rms") + 2)))}
+        self._f3[key] = out
+        return out
+
     def logit(self, frames, xy, turns, concurrency: float = 0.3) -> float | None:
         """Log-odds that this trajectory belongs to another court."""
         ft = self.features(frames, xy, turns)
         prior = BIAS + CONCURRENCY_WEIGHT * math.log(concurrency + 0.02)
-        return None if ft is None else prior + sum(WEIGHTS.get(k, 0.0) * v for k, v in ft.items())
+        g3 = self.flight3d(frames, xy, turns)
+        if ft is None and g3 is None:
+            return None
+        z = prior
+        if ft is not None:
+            z += sum(WEIGHTS.get(k, 0.0) * v for k, v in ft.items())
+        if g3 is not None:
+            w3 = WEIGHTS_3D if ft is not None else WEIGHTS_3D_ONLY
+            z += w3["bias"] + sum(w3[k] * v for k, v in g3.items())
+        return z

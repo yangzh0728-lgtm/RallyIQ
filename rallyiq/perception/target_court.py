@@ -34,6 +34,10 @@ from ..contracts.models import COURT_LENGTH_M, COURT_WIDTH_M, CourtCalibration, 
 W, L = COURT_WIDTH_M, COURT_LENGTH_M
 
 
+# Our players (doubles partners included): the shuttle-support tests read every assigned slot.
+OUR_IDS: tuple[str, ...] = ("P1", "P2", "P3", "P4")
+
+
 @dataclass(frozen=True)
 class RegionConfig:
     # Floor run-off for players (metres beyond the outer lines). Same as players.PlayArea.
@@ -350,7 +354,7 @@ class PlayerSpanRegion:
         xs, hs = [], []
         for f in players.frames:
             for p in f.players:
-                if p.player_id not in ("P1", "P2") or p.interpolated:
+                if p.player_id not in OUR_IDS or p.interpolated:
                     continue
                 x1, y1, x2, y2 = p.bbox
                 xs.append(p.foot_px[0] if p.foot_px else (x1 + x2) / 2)
@@ -402,7 +406,7 @@ class PlayerProximity:
         self.reach = reach_bodies
         self.by_frame: dict[int, list[tuple[float, float, float, float]]] = {}
         for f in (players.frames if players else []):
-            boxes = [tuple(p.bbox) for p in f.players if p.player_id in ("P1", "P2")]
+            boxes = [tuple(p.bbox) for p in f.players if p.player_id in OUR_IDS]
             if boxes:
                 self.by_frame[f.frame] = boxes
         self._frames = np.array(sorted(self.by_frame), dtype=np.int64)
