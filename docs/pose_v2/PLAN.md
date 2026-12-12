@@ -36,3 +36,19 @@ generalises to the new halls (iPhone hall, wood-floor doubles gyms, hand-held 03
 Visual self-check of the sheet (16 far-player tiles, green = PR #94, red = old): green lands on the shoe (heel at the back,
 toe at the front) in 14/16; red misplaces the toe below/outside the shoe in about 5/16 (e.g. 0302_06, 0255 f8722, 0302_01).
 Both fail where the two feet overlap (0255 f5488) and on the dark shoe in 0310_03.
+
+## P3: horizontal-flip test-time augmentation for the feet model (pre-registered 2026-12-12 ~09:45 LA, before any result)
+RTMPose-m halpe26: run each crop also mirrored, swap left/right keypoints, average the SimCC vectors (standard flip test).
+Cost 2x feet-stage inference. Config rtmpose-m-h26-flip+rtmpose-m-h26-flip vs rtmpose-m-h26+rtmpose-m-h26 in eval_clips.
+Ship rule: far jitter >= 5% better on dev AND test, and far usable-direction players / sole% / heel wander / dtoe not worse
+by > 5% on dev, test or new; near not worse by > 5%. Visual sheet on new (green flip vs red plain) checked before shipping.
+
+## P3 result (2026-12-12 ~10:25 LA)
+| split | far jitter | far heel wander | far dtoe med | far players w/ direction | near jitter |
+|---|---|---|---|---|---|
+| dev | 0.061 -> 0.059 (-3%) | 0.064 -> 0.055 | 9.9 -> 8.6 | 16 -> 18 /24 | 0.022 -> 0.023 |
+| test | 0.057 -> 0.056 (-2%) | 0.057 -> 0.053 | 9.6 -> 8.4 | 22 -> 22 /31 | 0.020 -> 0.021 |
+| new | 0.063 -> 0.056 (-11%) | 0.069 -> 0.060 | 9.5 -> 8.5 | 30 -> 27 /42 | 0.023 -> 0.023 |
+Fails the pre-registered rule (far jitter not >= 5% better on dev or test; new loses 3 far players with a usable direction).
+Not shipped. Flip averaging does steady the heel/toe while the foot is planted (heel wander -7 to -14%, toe-direction change
+-1 deg everywhere), so if foot direction quality becomes the goal it is worth a new pre-registered test; it doubles feet cost.
