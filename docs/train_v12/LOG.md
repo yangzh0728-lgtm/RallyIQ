@@ -225,3 +225,14 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
   (w, q) nested by session (80 ms / q 2 mostly): 21 dev videos 0.8490 -> 0.8474, session CI [-0.011, +0.003]. Not shipped
   (the 0529 session loses 0.023: pose peaks on the low far player are noisy). The swing_curve comparison was not run since
   the primary arm did not pass.
+
+## 2026-12-12 (resumed after T7 reconnect; times Los Angeles)
+- kf_ac.py line 66 fixed (closing paren was inside the comment); Z1 final step rerun directly (features were already built).
+- Z2 dev scoring: scripts/z2_score.py (v3b LOVO vs Z2 LOVO, own profile, nested dead-ball; video + session bootstrap).
+- Locked test: refine (75 rows) and independent 10% pass 2 (244 rows) labelled by read-only helpers that returned text.
+  Pass-2 agreement on the 7 test videos: decided hit/no-hit 124/144 (86%; v11 videos were 96%); contact time within 0.15 s
+  73/76; side 74/76; hitter 63/64; sure strokes 30/30. All 20 hit/no-hit disagreements are pass 2 calling a lone row a hit
+  where pass 1 (which saw the neighbouring rows) said between-rally knock-back / serve already on the previous row /
+  neighbouring court. I checked each against pass 1's neighbouring rows (rally over, catches, next serve seconds later):
+  pass 1 kept on all 20. Pass-2 rows lack rally context; that is the source of the lower rate, not contact errors.
+- convert.py -> labels/test_hardview.json, 10 near-duplicates (< 0.25 s) dropped, sha256 in PLAN.md.

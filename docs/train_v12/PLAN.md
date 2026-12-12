@@ -170,3 +170,8 @@ the locked test is scored once at the end of the round for whatever ships.
   +86 ms median offset): planned difference = per-video offset estimated from high-confidence hits + onset-match features in a
   post-rule (no retrain). Pre-registered as G-post: drop a predicted hit with scorer prob < 0.5 when no onset lies within
   +-60 ms of (t + video offset), only for videos with audio; no parameters.
+
+## Locked test labels frozen (2026-12-12 ~02:40 Los Angeles time, before any scoring on them)
+labels/test_hardview.json (train_v11 folder; 7 videos 3505, 0255, 0256, 0257, 0312_01, 0302_01, 0302_05; 956 hits incl. 425 sure,
+186 unsure_hit ignored, 1,056 not_a_hit) sha256 3aee1123cb36a316a1a307b60bcffe7b9dc3786c7219a62de23e9513001fc370.
+Scored once per round (RALLYIQ_SCORE_TEST=1), only for whatever ships.
