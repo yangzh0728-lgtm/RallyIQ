@@ -1,0 +1,62 @@
+diff --git a/rallyiq/footwork/sole.py b/rallyiq/footwork/sole.py
+index 74f7667..33e0b45 100644
+--- a/rallyiq/footwork/sole.py
++++ b/rallyiq/footwork/sole.py
+@@ -21,6 +21,7 @@ from dataclasses import dataclass
+ import numpy as np
+ 
+ from ..contracts import NET_Y_M, FootLandmarks
++from . import tracks as T
+ from .tracks import Run, apply_h
+ 
+ MIN_CONF = 0.5  # heel and toe visibility from the model
+@@ -60,6 +61,8 @@ def attach_feet(runs: list[Run], feet: FootLandmarks | None) -> None:
+                     continue
+                 heel[i, j] = h[m, :2]
+                 toe[i, j] = t[m, :2]
++        if T.OUTLIER_FILTER == "hampel":
++            heel, toe = T.hampel(heel), T.hampel(toe)
+         run.heel, run.toe = heel, toe
+ 
+ 
+diff --git a/rallyiq/footwork/tracks.py b/rallyiq/footwork/tracks.py
+index a55310a..ce51b19 100644
+--- a/rallyiq/footwork/tracks.py
++++ b/rallyiq/footwork/tracks.py
+@@ -89,6 +89,27 @@ def _odd(n: float) -> int:
+     return k if k % 2 else k + 1
+ 
+ 
++OUTLIER_FILTER = "med3"  # "med3" = smooth()'s median of 3 only; "hampel" = pose-v2 P2 experiment on foot image points
++HAMPEL_K, HAMPEL_T, HAMPEL_MAD_FLOOR_PX = 3, 3.0, 1.0
++
++
++def hampel(a: np.ndarray, k: int = HAMPEL_K, t: float = HAMPEL_T, floor: float = HAMPEL_MAD_FLOOR_PX) -> np.ndarray:
++    """Replace samples further than t x 1.4826 x MAD (floored, px) from the +-k window median by that median (axis 0).
++    NaN samples stay NaN and are ignored in the window statistics."""
++    if len(a) < 3:
++        return a.copy()
++    pad = np.concatenate([np.full((k,) + a.shape[1:], np.nan), a, np.full((k,) + a.shape[1:], np.nan)])
++    win = np.stack([pad[i:i + len(a)] for i in range(2 * k + 1)])
++    with np.errstate(all="ignore"):
++        import warnings
++        with warnings.catch_warnings():
++            warnings.simplefilter("ignore", RuntimeWarning)
++            med = np.nanmedian(win, axis=0)
++            mad = np.maximum(1.4826 * np.nanmedian(np.abs(win - med), axis=0), floor)
++    out = np.where(np.abs(a - med) > t * mad, med, a)
++    return np.where(np.isfinite(a), out, np.nan)
++
++
+ def smooth(a: np.ndarray, w: int) -> np.ndarray:
+     """Median-of-3 (outliers) then centred moving average of width ``w`` along axis 0, edges held."""
+     if len(a) < 3:
+@@ -289,7 +310,7 @@ def _make_run(pid: str, rows: list, calibration: CourtCalibration, fps: float, m
+         c0 = apply_h(H, ft)
+         sx, _ = _scales(H, Hinv, c0)
+         floor = ft + np.stack([np.zeros_like(sx), ANKLE_HEIGHT_M * sx], axis=-1)
+-        img = smooth(floor, w)
++        img = smooth(hampel(floor) if OUTLIER_FILTER == "hampel" else floor, w)
+         court = apply_h(H, img)
+         scale, dscale = _scales(H, Hinv, court)
+         vel = np.gradient(img, axis=0) * fps
