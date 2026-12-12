@@ -45,3 +45,13 @@
   retroactive rename itself is wrong there. Final: no retroactive relabel at all (runner no longer calls apply_relabels;
   moved tracks keep their online ids). Same coverage/hits as the swap; jumps dev 11, new held-out 2; team-half
   consistency 0312_01k 94 % (rest in a break with non-players on court), all other videos unchanged. scripts/teamcons.py.
+
+## 2026-12-12 (later): held-out hitter attribution on the new videos
+- Shuttle candidates via production detector (scripts/candump.py; slow under load: 2-5 h per video). Hits predicted with the
+  current tracker (n_fwd2); Claude labelled the hitter box on each predicted-hit sheet (HIT_PROTOCOL.md, 161 sheets,
+  136 with a hitter box, 126 sure). Truth times = n_fwd2 predicted times (biased toward n_fwd2 matching).
+- Attribution ok/matched (sure labels): 0302_01 77/84 for base, PR default and n_fwd2 alike (91.7 %);
+  0312_01k base 31/35 (tracked 37/42) -> n_fwd2 39/42 (tracked 41/42). Dev stays 109/111.
+- 0302_01 and 0312_01 are also in the hits thread's locked hard-view test: report only, no tuning on them.
+  Tuning set for attribution: own_20260320_0238 and own_20260324_0242 (doubles, no test role), prep running (queue_dev2.sh).
+- 0302_01 errors: 3 wrong-half (61.0, 89.07 serve by a weakly detected far player, 89.77), 3 partner mix (9.5, 102.7, 192.0), 1 untracked.

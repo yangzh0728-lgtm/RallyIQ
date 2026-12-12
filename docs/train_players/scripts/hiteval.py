@@ -15,7 +15,11 @@ from covmetric import iou
 INP=Path(base.rt.H)/'train_v11/inputs'; LOVO=Path(base.rt.H)/'train_v4/ckpt/lovo_B5'
 LAB={**{k:Path(base.rt.H)/'train_v10/labels/amateur_v6.json' for k in base.DEV},**{k:Path('/Volumes/T7/RallyIQ_training/train_v11/labels/v11_new.json') for k in base.HELD}}
 def hitter_truth(k):
-    """[{t,frame,bbox}] : dev = train_v6 hitter_px (boxes); held-out = v11 hits whose hitter id is sure, box from the v11 run."""
+    """[{t,frame,bbox}] : dev = train_v6 hitter_px (boxes); held-out = v11 hits whose hitter id is sure, box from the v11 run;
+    HELD2 = Claude-labelled hitter boxes at predicted hit times (labels/hitter_new.json)."""
+    if k in base.HELD2:
+        P=f'{base.PL}/labels/hitter_new.json'
+        return [r for r in json.load(open(P)).get(k,[]) if r['sure']] if os.path.exists(P) else []
     TR=json.load(open(f'{base.rt.H}/train_v6/labels/hitter_px.json'))
     if k in TR: return [r for r in TR[k] if r['bbox'] is not None]
     P=json.load(open(f'{base.art(k)}/players.json')); fps=base.meta(k).fps
@@ -57,7 +61,10 @@ def work(args):
     for f in os.listdir(src):
         if f.startswith(('probe','calibration','shuttle')) and not (tdir/f).exists(): os.symlink(src/f,tdir/f)
     shutil.copy(f'{base.PL}/tracks/{name}/{k}.json',tdir/'players.json')
-    c=base.rt.Ctx(k,str(tdir),f'{INP}/cands/{k}.json')
+    if not (tdir/'shuttle.json').exists():   # new videos: no production shuttle run; stub (Ctx/AmClip read it, both replace it)
+        json.dump({'video_id':base.meta(k).video_id,'points':[]},open(tdir/'shuttle.json','w'))
+    cp=Path(f'{base.PL}/cands/{k}.json'); cp=cp if cp.exists() else Path(f'{INP}/cands/{k}.json')
+    c=base.rt.Ctx(k,str(tdir),str(cp))
     try:
         from rallyiq.perception.players.postprocess import without_bridged
         from rallyiq.perception.shuttle import stage as S
@@ -68,16 +75,17 @@ def work(args):
     except ImportError: pass
     c.cands={f:[x for x in v if x[2]>=.3] for f,v in c.cands.items()}
     tr,_=c.run(peak=.3)
-    truth=AH.load_truth(INP,LAB[k])[k]; clip=AH.AmClip(k,tdir,truth); clip.shuttle=shuttle_from_contract(tr)
+    open(tdir/'shuttle_rt.json','w').write(tr.model_dump_json())
+    truth=AH.load_truth(INP,LAB[k])[k] if k in LAB else {'set':'held2','windows':[],'labels':[]}; clip=AH.AmClip(k,tdir,truth); clip.shuttle=shuttle_from_contract(tr)
     lp=LOVO/f'lovo_{k}.json'
     ev=replace(EventsConfig(),**{**AH.AMATEUR_BASE,'hit_scorer':str(lp if lp.exists() else LOVO/'full.json')})
-    preds=clip.predict_full(ev); s=AH.score_clip(clip,preds)
+    preds=clip.predict_full(ev); s=AH.score_clip(clip,preds) if k in LAB else {'tp':0,'fp':0,'fn':0}
     T=json.load(open(tdir/'players.json')); att,errs=attribution(k,T,preds,clip.fps)
     return k,{'hits':{x:s[x] for x in ('tp','fp','fn')},'attr':att,'errs':errs,'preds':preds}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('--keys'); a=ap.parse_args()
     keys=a.keys.split(',') if a.keys else base.DEV+base.HELD
-    out={}
+    hp=f'{base.PL}/ckpt/hits_{a.name}.json'; out=json.load(open(hp)) if os.path.exists(hp) else {}
     with Pool(int(os.environ.get('NP',3))) as p:
         for k,r in p.imap_unordered(work,[(k,a.name) for k in keys]): out[k]=r; print(k,r['hits'],r['attr'],flush=True)
     json.dump(out,open(f'{base.PL}/ckpt/hits_{a.name}.json','w'))
