@@ -231,6 +231,51 @@ def test_fill_short_gaps_respects_limit():
     assert all(len(f.players) == 0 for f in frames[4:20])
 
 
+def test_fill_occluded_gaps_bridges_only_hidden_players():
+    from rallyiq.perception.players.models import PlayerState
+    from rallyiq.perception.players.postprocess import fill_occluded_gaps, is_bridged
+
+    def st(pid, box, tid=0):
+        b = np.array(box, float)
+        return PlayerState(pid, tid, "far", b, np.ones((17, 3)), np.array([b[0], b[3]]), np.array([3.0, 11.0]), True,
+                           0.9, team="A" if pid in ("P1", "P3") else "B")
+
+    near = [100, 100, 200, 400]
+    frames = []
+    for i in range(40):
+        ps = [st("P2", near)]
+        if i <= 5:
+            ps.append(st("P4", [150, 120, 190, 250]))  # far player walking behind P2's box
+        if i >= 25:
+            ps.append(st("P4", [160, 120, 200, 250], tid=1))  # re-acquired with a new track id
+        if i in (0, 39):
+            ps.append(st("P1", [600, 100, 640, 230]))  # far from anyone: never bridged
+        frames.append(PlayerFrameResult(i, i * 33.3, ps))
+    added = fill_occluded_gaps(frames, max_gap=20)
+    assert added == 19
+    p4 = [p for p in frames[15].players if p.player_id == "P4"]
+    assert len(p4) == 1 and p4[0].interpolated and is_bridged(p4[0])
+    assert all(not any(p.player_id == "P1" for p in f.players) for f in frames[1:39])
+    # too long a gap: nothing added
+    frames2 = [PlayerFrameResult(f.frame, f.t_ms, [p for p in f.players if not p.interpolated]) for f in frames]
+    assert fill_occluded_gaps(frames2, max_gap=10) == 0
+
+
+def test_without_bridged_drops_bridged_boxes_only():
+    from rallyiq.contracts import PlayerTracks
+    from rallyiq.perception.players.postprocess import without_bridged
+
+    def det(pid, interp, conf):
+        return {"player_id": pid, "track_id": 0, "bbox": [0, 0, 10, 20], "keypoints": [[1, 1, conf]] * 17,
+                "confidence": 0.5, "interpolated": interp}
+
+    t = PlayerTracks.model_validate({"video_id": "v", "frames": [{"frame": 0, "t_ms": 0.0, "players": [
+        det("P1", False, 0.9), det("P2", True, 0.4), det("P3", True, 0.0)]}]})
+    out = without_bridged(t)
+    assert [p.player_id for p in out.frames[0].players] == ["P1", "P2"]
+    assert len(t.frames[0].players) == 3  # input untouched
+
+
 # -- contract adapter -------------------------------------------------------------
 
 def test_stage_output_matches_contract_and_reports_side_switch():

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Optional
 
 from ..contracts import EventsResult, PlayerTracks, Rally, ShotEvent, ShuttleTrack, team_of
+from ..perception.players.postprocess import is_bridged
 from .types import HitEvent, Keypoint, PlayerPose, PoseFrame, RallySegment, ShuttleObs
 
 _PLAYER_IDS = ("P1", "P2", "P3", "P4")
@@ -83,6 +84,8 @@ def poses_from_contract(tracks: Optional[PlayerTracks]) -> list[PoseFrame]:
         for d in pf.players:
             if d.on_court is False:
                 continue  # spectators, umpire, players on the next court
+            if is_bridged(d):
+                continue  # bridged while hidden (players.fill_occluded_gaps): no pose; events bridges it itself
             by = d.player_id in skip
             players.append(
                 PlayerPose(

@@ -106,6 +106,18 @@ class TrackerConfig:
     # Doubles: opponents sharing a half (feet away from the net) for this long.
     team_repair_s: float = 3.0
     net_margin_m: float = 0.6
+    # Image-space fallback gate (calibrated only; 0 = off). On low cameras the foot point of a player in mid court
+    # jumps 1-1.5 m along the court between frames (depth compression), so the court-metre gate dropped a near
+    # partner for ~0.8 s although the same box was there every frame (0241, players thread 2026-11-28). A candidate
+    # whose box overlaps the slot's last box by at least this IoU, within ``image_gate_max_missed`` frames, passes
+    # the gate at its edge cost.
+    image_gate_iou: float = 0.0
+    image_gate_max_missed: int = 8
+    # Re-acquisition of a long-lost doubles slot (0 = off): after the slot has been empty this long, its side memory
+    # stops applying and its colour term is scaled by ``lost_appearance_scale``, so a player standing on court is
+    # not kept out for a minute by a stale half/colour memory (0622: P4 empty for 62 s next to a free near player).
+    lost_relax_s: float = 0.0
+    lost_appearance_scale: float = 0.5
 
 
 @dataclass
@@ -124,6 +136,7 @@ class _Slot:
     side_sit_since: int | None = None
     side_out_since: int | None = None  # start of the current stretch past a sideline
     still_ema: np.ndarray | None = None  # smoothed position for the stillness test
+    bbox: np.ndarray | None = None  # last observed box (image-space fallback gate)
 
     def missed(self, frame: int) -> int:
         return frame - self.last_frame
@@ -133,6 +146,15 @@ class _Slot:
             return None
         dt = min(self.missed(frame), 10)  # don't extrapolate far
         return self.pos + self.vel * dt
+
+
+def _iou(a: np.ndarray, b: np.ndarray) -> float:
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    if w <= 0 or h <= 0:
+        return 0.0
+    i = w * h
+    return float(i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i))
 
 
 def _cand_pos(c: Candidate, calibrated: bool) -> np.ndarray:
@@ -209,6 +231,10 @@ class PlayerTracker:
         else:
             gate = slot.scale * (0.25 + cfg.gate_px_rel * min(n, 10) / 3)
         if d > gate:
+            if (calibrated and cfg.image_gate_iou > 0 and slot.bbox is not None
+                    and slot.missed(frame) <= cfg.image_gate_max_missed
+                    and _iou(slot.bbox, c.det.bbox) >= cfg.image_gate_iou):
+                return 1.0
             return float("inf")
         return d / gate
 
@@ -226,8 +252,16 @@ class PlayerTracker:
             cost += cfg.w_motion * cfg.reacquire_cost  # allowed but not free
         sim = similarity(slot.appearance, c.appearance)
         if sim is not None:
-            cost += cfg.w_appearance * (1.0 - sim)
+            w = cfg.w_appearance
+            if m is None and self._long_lost(slot, frame):
+                w *= cfg.lost_appearance_scale
+            cost += w * (1.0 - sim)
         return cost
+
+    def _long_lost(self, slot: _Slot, frame: int) -> bool:
+        cfg = self.cfg
+        return (self.doubles and cfg.lost_relax_s > 0 and slot.last_frame > -(10**8)
+                and slot.missed(frame) > cfg.lost_relax_s * cfg.fps)
 
     # -- main -----------------------------------------------------------------
     def update(
@@ -361,7 +395,7 @@ class PlayerTracker:
     def _move(self, src: int, dst: int) -> None:
         s = self.slots[src]
         moved = _Slot(self.slots[dst].player_id, s.track_id, s.pos, s.vel, s.scale, s.last_frame, s.appearance,
-                      s.side, s.still_since, s.still_at, s.side_sit_since, s.side_out_since, s.still_ema)
+                      s.side, s.still_since, s.still_at, s.side_sit_since, s.side_out_since, s.still_ema, s.bbox)
         self.slots[dst] = moved
         self.relabels[s.track_id] = moved.player_id
         self._release(s)
@@ -410,7 +444,7 @@ class PlayerTracker:
                 # Following it would keep the other half's player untracked for the rest of the clip.
                 contradicted = not self.doubles and any(
                     o.side == slot.side for j, o in enumerate(self.slots) if j != i and o.pos is not None)
-                if fresh[i] and slot.side is not None and not contradicted:
+                if fresh[i] and slot.side is not None and not contradicted and not self._long_lost(slot, frame):
                     want = 0 if slot.side == "near" else 1
                     total = total + (known[:, i] & (S[:, i] != want)) * cfg.side_memory_penalty
         if never_seen:
@@ -441,6 +475,7 @@ class PlayerTracker:
             slot.vel = 0.6 * slot.vel + 0.4 * v
         slot.pos = pos
         slot.scale = max(c.det.height, 1.0)
+        slot.bbox = np.asarray(c.det.bbox, dtype=np.float64)
         slot.last_frame = frame
         slot.side = side
         if c.appearance is not None:
