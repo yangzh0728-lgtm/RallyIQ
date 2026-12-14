@@ -15,6 +15,7 @@ Work folder on the T7: `/Volumes/T7/RallyIQ_training/shuttle_v12` (scripts, logs
 | Hit F1, the 11 non-qa6 / qa6 | 0.9127 / 0.6920 | 0.9150 / 0.7029 | |
 | New detector ft2: held-out tracking F1 (with 3D fit) | 0.779 | 0.821 | **no** |
 | ft2: hit F1, 17 videos | 0.8662 | 0.8157 (45 more missed hits) | no |
+| ft3 (ft2 + 3,852 near-contact shuttle points): hit F1, 17 videos | 0.8662 | 0.8195 (qa6 0.664) | no |
 
 ## What changed (code)
 
@@ -48,6 +49,13 @@ earlier loss was partly the biased metric. But end to end both lose hits (ft1 0.
 near contact, where the new detector has fewer points just before the hit, or the track is the same but the hit scorer
 (trained on the current detector's tracks) no longer fires. Score distributions are nearly identical, so a calibration does
 not help. Next: add near-contact frames to the detector training and retrain the hit scorer on ft2 tracks together.
+
+## ft3 (2026-12-12/13)
+
+To test the near-contact explanation, ft3 adds 3,852 track points within 0.12 s of reviewed hits (one-sided smooth-path test;
+a 32-point sample was about 85-90% on the shuttle). Own validation F1 0.912, TrackNet unchanged, but hit F1 is still 0.820, so
+the loss is not mainly missing near-contact training data: the hit scorer is tuned to the current detector's tracks. A
+detector change needs the hit scorer retrained with it (hit-detection thread). Not shipped.
 
 ## Remaining
 
