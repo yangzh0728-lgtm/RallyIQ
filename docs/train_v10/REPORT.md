@@ -11,7 +11,7 @@ Branch `claude/train-v10` = `claude/train-v9` + the broadcast-profile sequence h
 | R fallback: TCN probability stacked into the v3b scorer | 0.860 | 0.843, CI [-0.036, -0.001] | no |
 | R2: ShuttleSet-only TCN as broadcast hit detector, integrated, 14 held-out test clips | 0.780 | 0.815, per-match CI [-0.016, +0.069] | no |
 | R3: same model, grouped 5-fold by match over 43 ShuttleSet matches (102 clips), evaluation decode | 0.787 | 0.863, per-match CI [+0.063, +0.090] | |
-| R3: same, the shipped code path (segment_events, hitter on the model's side) | 0.787 | **0.811**, CI [+0.012, +0.037] | **yes, broadcast profile only** |
+| R3: same, the shipped code path (segment_events, hitter on the model's side) | 0.787 | **0.811**, CI [+0.008, +0.041] (corrected 2026-11-29: repeated matches counted in the bootstrap; was [+0.012, +0.037]) | **yes, broadcast profile only** |
 | S: pose + shuttle window stroke classifier, own trusted LOVO | 77.2% (court_v2 + residual) | 71.4%, CI [-0.114, -0.008] | no |
 | S: same, fresh set (63 matched) | 55.6% | 55.6% | no |
 | S-B: classifier probabilities as residual inputs | 77.2% | 75.7% | no |
@@ -37,7 +37,7 @@ per fold the TCN is retrained on the other matches only and its threshold / gap 
 peaks kept inside the rules pipeline's rallies +-0.3 s. Evaluation decode: 0.787 -> 0.863, CI [+0.063, +0.090]. I then ran
 the real pipeline code with the same fold models: at first no gain (0.786). Two integration bugs: the model read the
 off-court-masked shuttle track instead of the raw one it was trained on, and the hitter was any nearest player instead of
-the player on the side the model predicts. Fixed to match the specification: **0.811, CI [+0.012, +0.037]**. The rest of the
+the player on the side the model predicts. Fixed to match the specification: **0.811, CI [+0.008, +0.041]** (corrected 2026-11-29; was [+0.012, +0.037]). The rest of the
 gap is hits with no player track nearby (the rules path loses the same). Shipped: `events.hit_model` ("rules" default,
 "seq"), `rallyiq/events/seqhits.py` (numpy inference, 1.5 MB weights trained on all 102 clips, 3 seeds),
 `RALLYIQ_PIPELINE_PROFILE=broadcast` turns it on. `own` and unset are unchanged (rules), so the 17 own videos, the fresh set

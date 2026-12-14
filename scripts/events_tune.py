@@ -54,14 +54,18 @@ class Clip:
     def __init__(self, cid: str, label: dict[str, Any], art: Path, offset_ms: float):
         self.cid, self.label, self.offset_ms = cid, label, offset_ms
         self.meta = VideoMeta.model_validate_json((art / "probe.json").read_text())
-        self.shuttle = shuttle_from_contract(ShuttleTrack.model_validate_json((art / "shuttle.json").read_text()))
+        self.track = ShuttleTrack.model_validate_json((art / "shuttle.json").read_text())
         pp = art / "players.json"
         players = PlayerTracks.model_validate_json(pp.read_text()) if pp.exists() else None
-        self.poses = poses_from_contract(players)
+        self.players = players
+        cp = art / "calibration.json"
+        from rallyiq.contracts import CourtCalibration
+        self.calibration = CourtCalibration.model_validate_json(cp.read_text()) if cp.exists() else None
         self.fmt = players.match_format if players is not None else "singles"
 
     def predict(self, cfg: EventsConfig) -> dict[str, Any]:
-        rallies = segment_events(self.shuttle, self.poses, cfg, video_end_ms=float(self.meta.duration_ms))
+        from rallyiq.events.stage import events_from_artifacts  # same call as the events stage (audit 2026-11-29)
+        rallies = events_from_artifacts(self.track, self.players, self.calibration, self.meta, cfg)
         ev = events_to_contract(self.meta.video_id, rallies, self.fmt)
         fps = float(self.meta.fps)
         t = lambda f: self.offset_ms + f * 1000.0 / fps  # noqa: E731

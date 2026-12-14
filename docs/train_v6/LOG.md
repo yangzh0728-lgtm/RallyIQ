@@ -69,7 +69,7 @@
   test-match clips hit F1 61.1 -> 61.9, rally F1 73.9 -> 81.8 (bundled scorer). No drop.
 - Label round B1 (labels/v6_decisions.txt -> labels/amateur_v6.json): 30 detections in labelled windows with no label,
   from base/ft1 re-detected tracks, read from review/unlab/r_NN.jpg: 14 hits, 9 not-hits, 7 unsure. qa6 untouched.
-- D: fresh videos own_20260529_0005/0007/0009 (never labelled, not in any training): 3 fixed 40 s windows each at 20/50/80 %
+- D: fresh videos own_20260529_0005/0007/0009 (not in any scorer training; note 2026-11-29: 0009 is DJI_0009, a main-era tuning video, and window 1 lies inside its tuning clip -> dev, not fresh): 3 fixed 40 s windows each at 20/50/80 %
   of the video, every pipeline hit and rules candidate read by me: 246 rows, 87 hits (labels/d/*.txt).
   v6 pipeline (v5 tracker + replayed players, bundled scorer) F1 0.798 (0005 0.857, 0007 0.737, 0009 0.806).
 

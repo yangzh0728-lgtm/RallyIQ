@@ -126,6 +126,10 @@ def segment_events(
         from . import dead_ball as DB
 
         DB.apply(rallies, poses, DB.get_model(cfg.dead_ball), fps_ms)
+    if cfg.one_swing_ms > 0:
+        from .swing_merge import merge_same_swing
+
+        merge_same_swing(rallies, poses, cfg.one_swing_ms)
     for rally in rallies:
         _decide_rally(rally, cfg)
     return rallies

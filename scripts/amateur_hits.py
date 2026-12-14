@@ -76,8 +76,20 @@ def art_dir(root: Path, key: str) -> Path:
     return root / "prelabels" / "amateur_prelabels_r2" / "artifacts" / key.replace("own_2026", "")
 
 
+SPLIT = json.loads((ROOT / "evaluation" / "own_split.json").read_text())["videos"]
+
+
+def check_split(keys) -> None:
+    """Refuse locked-test videos (evaluation/own_split.json) unless RALLYIQ_SCORE_TEST=1 (the once-per-round scoring)."""
+    bad = sorted(k for k in keys if SPLIT.get(k, {}).get("split", "dev") != "dev")
+    if bad and os.environ.get("RALLYIQ_SCORE_TEST") != "1":
+        raise ValueError(f"test-split videos {bad}: remove them from dev/training label files "
+                         "(scoring the locked test once per round: RALLYIQ_SCORE_TEST=1)")
+
+
 def load_truth(root: Path, labels: Optional[Path]) -> dict[str, dict[str, Any]]:
-    """key -> {"set", "windows" [(s, e)] seconds, "labels" [{t, kind pos|neg|ign, side, hitter}]}."""
+    """key -> {"set", "windows" [(s, e)] seconds, "labels" [{t, kind pos|neg|ign, side, hitter}]}.
+    Locked-test videos are refused unless RALLYIQ_SCORE_TEST=1 (check_split)."""
     out: dict[str, dict[str, Any]] = {}
     v1 = json.loads((root / "hits_truth.json").read_text())
     v2 = json.loads((root / "hits_truth_v2.json").read_text())
@@ -100,6 +112,7 @@ def load_truth(root: Path, labels: Optional[Path]) -> dict[str, dict[str, Any]]:
                 labs.append({"t": float(h["t"]), "kind": kind, "side": h.get("side"), "hitter": h.get("hitter"),
                              "stroke": h.get("stroke"), "status": st, "r3": h.get("review") == "claude_v3_r3"})
             out[key] = {"set": "am7", "windows": [tuple(w) for w in d["windows"][key]], "labels": labs}
+    check_split(out)
     return out
 
 
@@ -112,6 +125,7 @@ class AmClip(LH.Clip):
         self.truth = truth
         meta = json.loads(read_json(art, "probe"))
         self.fps, self.duration_ms, self.video_id = float(meta["fps"]), float(meta["duration_ms"]), meta["video_id"]
+        self.frame_size = (int(meta["width"]), int(meta["height"]))  # as the events stage passes it (audit 2026-11-29)
         self.offset = 0
         sh = ShuttleTrack.model_validate_json(read_json(art, "shuttle"))
         pj = read_json(art, "players")

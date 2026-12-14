@@ -2,7 +2,7 @@
 
 Why: the hitter is the player nearest the shuttle in the image. On a camera behind one baseline the far
 player is small and often has no pose at the contact frame, so the near player wins the proximity contest.
-On DJI_0009 13 of 26 far-player hits at real hit times went to the near player; the alternation rules then
+On DJI_0009 (= own_20260529_0009, dev evidence, evaluation/own_split.json) 13 of 26 far-player hits at real hit times went to the near player; the alternation rules then
 saw "the same player twice" and dropped real hits (``self_feed``) or flagged them.
 
 In singles the hitting side alternates. This step treats the side (near / far) of every confident candidate

@@ -63,6 +63,6 @@ for ARM,EXTRA in (('r3',[]),('fb',FBK)):
     RES[ARM]=res
 json.dump(RES,open(os.path.expanduser('~/Desktop/RallyIQ/train_v11/ckpt/kf_fb.json'),'w'))
 res=RES['r3']; mm=sorted({v['match'] for v in res.values()})
-def Fa(arm,nm,ms): return F(sum(np.array(v[nm]) for v in RES[arm].values() if v['match'] in ms))
+def Fa(arm,nm,ms): return F(sum(np.array(v[nm])*list(ms).count(v['match']) for v in RES[arm].values())  # repeated matches count (audit 2026-11-29))
 rng=random.Random(0); ds=sorted(Fa('fb','seq',s)-Fa('r3','seq',s) for s in ([rng.choice(mm) for _ in mm] for _ in range(5000)))
 print('matches',len(mm),'rules %.4f r3 %.4f fb %.4f diff fb-r3 %+.4f CI [%+.4f, %+.4f]'%(Fa('r3','rules',mm),Fa('r3','seq',mm),Fa('fb','seq',mm),Fa('fb','seq',mm)-Fa('r3','seq',mm),ds[125],ds[4875]))

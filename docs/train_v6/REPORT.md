@@ -16,7 +16,7 @@ Plan and keep rules: `PLAN.md`. A change ships only if it wins on its own target
 | Hit F1 on the v5 labels (amateur_v4) | 0.859 | 0.859 | |
 | ShuttleSet test, 14 clips, hit F1 (rules) | 78.3 (65.0) | 78.3 (65.0) | |
 | TrackNet public test, shuttle F1 / acc | tracks unchanged | tracks unchanged | |
-| Fresh test: 3 never-labelled videos, 87 hits labelled by me | – | F1 **0.798** (P 0.80, R 0.79) | new held-out set |
+| Former "fresh" test (now dev, see train_v12 AUDIT.md): 3 videos, 87 hits labelled by me | – | F1 **0.798** (P 0.80, R 0.79) | new held-out set |
 | Sheet errors a / b / c / m (68 v5 sheets) | 2 / 8 / 0 / 3 | 2 / 8 / 0 / 3 (tracks unchanged) | |
 | Off-court player frames | v5 | = v5 (players unchanged) | |
 | Detector fine-tuned on own hard examples (ft1): own per-frame F1 | 0.919 | 0.962 (hard frames 0.575 -> 0.894) | **no**, see below |
@@ -81,7 +81,7 @@ create no hits.
 
 ## Phase D: fresh held-out videos
 
-own_20260529_0005, 0007 and 0009 (Quest courts, singles; run by own-v12 but never labelled; copied to the Desktop, players
+own_20260529_0005, 0007 and 0009 (Quest courts, singles; run by own-v12; 0009 = DJI_0009, used for main-era events tuning (correction 2026-11-29); copied to the Desktop, players
 replayed with the v5/v6 code from new pose dumps). Three 40 s windows per video at 20 / 50 / 80 % of its length, chosen by
 position only. I read every pipeline hit and every rules candidate in them (52 sheets, 246 rows): 87 hits, 22 unsure.
 v6: 69 TP, 17 FP, 18 FN, **F1 0.798** (0005 0.857, 0007 0.737, 0009 0.806). Most false hits are between rallies (a player
