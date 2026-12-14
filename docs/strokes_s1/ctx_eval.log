@@ -1,0 +1,4 @@
+prod  own trusted 0.802 (320/399) | own all 0.674 (666/988) | fresh 0.557 (34/61)
+R     own trusted 0.890 (355/399) | own all 0.715 (706/988) | fresh 0.689 (42/61)
+RC    own trusted 0.882 (352/399) | own all 0.689 (681/988) | fresh 0.689 (42/61)
+RC - R: trusted [-0.023, +0.011] all [-0.036, -0.011]

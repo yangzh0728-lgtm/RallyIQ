@@ -1,0 +1,7 @@
+FB rows 20597 [2239 1365  677 1816 1368  703  322  459 2271 4726 1646 3005]
+FB held-out matches acc 0.403
+FB classifier alone on own (blind) all 0.128
+prod  own trusted 0.785 (212/270) | own all 0.651 (437/671) | fresh 0.557 (34/61)
+R     own trusted 0.878 (237/270) | own all 0.690 (463/671) | fresh 0.672 (41/61)
+RF    own trusted 0.893 (241/270) | own all 0.693 (465/671) | fresh 0.656 (40/61)
+RF - R: trusted [-0.007, +0.039] all [-0.016, +0.020]

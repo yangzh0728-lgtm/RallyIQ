@@ -42,3 +42,25 @@ Caveat found: the v11 review sheets showed the production stroke guess; on the 6
   Apache-2.0) CLS + mean-patch per frame.
 - Model: residual-style logistic layer on top of log p(prod) with PCA-reduced crop features (PCA fitted inside each fold),
   L2 chosen by inner LOVO. Same LOVO / CI / fresh rules; compared with prod on blind-consensus labels.
+
+## C: rally context (pre-registered 2026-12-12, before running)
+- RC = shipped residual features + previous / next shot's log p(court x video) in the same rally (+ missing flags), lambda by
+  inner LOVO over {0.003, 0.01, 0.03, 0.1}. Compared with R (shipped recipe, blind labels) on rows_v2 / blind_v2, LOVO over 19
+  videos. Ship if trusted CI > 0 and fresh not lower.
+
+## P: FineBadminton visual pretraining (pre-registered 2026-12-12, before running)
+- fb_emb.py: hitter crops (RTMO box at the hit's start_frame) + frozen DINOv2-S embeddings for the 20,757 FineBadminton hits.
+- Classifier on FineBadminton embeddings (classes mapped to ours: serve->short/long by subtype, kill->smash, net lift->lift,
+  push shot->push, drop shot->drop, cross-court net shot->cross_net, others same), logistic / small MLP.
+- Transfer arm RF = shipped residual features + the FB classifier's 12 log-probabilities on own crops, lambda by inner LOVO;
+  compared with R on rows_v1 / blind_v1 (rows with crops). Same ship rule.
+
+### P result: not shipped (RF - R trusted CI [-0.007, +0.039], fresh 65.6% < 67.2%).
+
+## G: gradient boosting on own rows (pre-registered 2026-12-12 17:30 UTC)
+- GB = sklearn HistGradientBoosting on [log p(court x video) (12), court features X (17), rise/fall/oh, V (12)], trained on own
+  blind-labelled rows (unsure weight 0.5), max_depth 3, lr 0.05, 200 iters, l2 1.0 (fixed, no search). Output blended with
+  R's probabilities: p = R^(1-a) * GB^a, a in {0.25, 0.5, 0.75} picked by inner LOVO. LOVO over 19 videos on rows_v2 / blind_v2.
+  Ship if trusted CI vs R > 0 and fresh not lower.
+
+### G result: not shipped by the rule (trusted CI [-0.003, +0.047]); all rows CI [+0.024, +0.069], fresh 68.9 -> 73.8. Promising; retest when more videos are blind-labelled.
