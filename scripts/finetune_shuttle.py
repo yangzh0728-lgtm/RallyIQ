@@ -55,7 +55,11 @@ def clip_labels(doc: dict, start_ms: int) -> dict[int, tuple[float, float] | Non
 
 def split_by_time(labels: dict, frac: float) -> tuple[dict, dict]:
     frames = sorted(labels)
-    cut = frames[int(len(frames) * frac)] if frames else 0
+    if not frames:
+        return {}, {}
+    i = int(len(frames) * frac)
+    # frac >= 1 (no validation share) keeps every frame for training instead of indexing past the end
+    cut = frames[i] if i < len(frames) else frames[-1] + 1
     return {f: v for f, v in labels.items() if f < cut}, {f: v for f, v in labels.items() if f >= cut}
 
 
