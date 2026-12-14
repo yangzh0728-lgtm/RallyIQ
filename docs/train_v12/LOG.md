@@ -247,3 +247,9 @@ other 7 new videos are not better. Fresh set not run (no arm passed the primary 
   Dev (21 videos) is 0.849, so hard views cost ~3 points; misses outnumber false hits ~1.7 : 1 there.
 - Z1 result (pre-registered; broadcast TCN + 300 AICUP clips, grouped 5-fold by ShuttleSet match, 43 matches): r3 0.8626 ->
   ac 0.8704, diff +0.0077, match CI [-0.0027, +0.0178]. CI includes 0 -> not shipped (broadcast profile stays R3).
+- 2026-12-12 miss diagnosis (dev, scripts/miss_diag.py + miss_diag2.py): of 167 missed true hits, 101 have no candidate even
+  at conf 0.01 (100 inside a detected rally, 92 with >= 9 shuttle detections nearby); relaxed generation reaches only 28 of
+  them. 66 have a candidate the scorer rejects (median prob 0.23). The remaining misses need a better shuttle track at the
+  contact (tracking thread), not a different scorer.
+- K1 result (pre-registered, candidate-generation grid, bundled v3b scorer): dev 0.8490 -> 0.8446 nested, video CI
+  [-0.011, +0.001], session CI [-0.015, -0.001]. Looser generation adds more false hits than it recovers. Not shipped.

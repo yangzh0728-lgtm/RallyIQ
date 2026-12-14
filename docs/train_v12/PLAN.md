@@ -175,3 +175,12 @@ the locked test is scored once at the end of the round for whatever ships.
 labels/test_hardview.json (train_v11 folder; 7 videos 3505, 0255, 0256, 0257, 0312_01, 0302_01, 0302_05; 956 hits incl. 425 sure,
 186 unsure_hit ignored, 1,056 not_a_hit) sha256 3aee1123cb36a316a1a307b60bcffe7b9dc3786c7219a62de23e9513001fc370.
 Scored once per round (RALLYIQ_SCORE_TEST=1), only for whatever ships.
+
+## v14 pre-registration (2026-12-12 ~10:15 LA, dev only; locked test already scored this round)
+Miss diagnosis on dev (scripts/miss_diag.py, miss_diag2.py; shipped v3b, 21 videos): 167 missed true hits. 101 have no candidate
+at all even at conf 0.01 (100 of them inside a detected rally, 92 with >= 9 shuttle detections within +-0.3 s), 66 have a
+candidate the scorer rejects (median prob 0.23). Relaxing generation (turn 20 deg, speed ratio 1.15, NMS gap 180 ms) gives a
+candidate for 28 of the 101; NMS gap 120 ms alone for 16.
+- K1 (candidate generation, bundled v3b scorer unchanged): grid min_turn_deg {35, 25}, speed_jump_ratio {1.8, 1.4},
+  min_hit_gap_ms {280, 200} (8 configs incl. shipped); config chosen by nested leave-one-session-out on dev F1; ship rule as
+  before (dev per-video CI of the gain > 0 and session CI > 0). No other configs after seeing results.
