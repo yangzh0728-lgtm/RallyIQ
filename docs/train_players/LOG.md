@@ -55,3 +55,5 @@
 - 0302_01 and 0312_01 are also in the hits thread's locked hard-view test: report only, no tuning on them.
   Tuning set for attribution: own_20260320_0238 and own_20260324_0242 (doubles, no test role), prep running (queue_dev2.sh).
 - 0302_01 errors: 3 wrong-half (61.0, 89.07 serve by a weakly detected far player, 89.77), 3 partner mix (9.5, 102.7, 192.0), 1 untracked.
+- 2026-12-14: tuning-set prep finished (pose dumps + shuttle candidates for own_20260320_0238 and own_20260324_0242).
+  Next: predict hits, label hitters, then work on wrong-half / partner attribution on this set.
