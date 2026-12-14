@@ -1,0 +1,9 @@
+FEATS=['rise', 'fall', 'oh', 'first'] LAM=0.003 UW=0.5
+base  own trusted 0.643 (247/384) | own all 0.568 (415/731) | old-11 trusted 0.659 (91/138) | new-6 trusted 0.634 (156/246) | fresh 0.444 (28/63) sure 0.652 (15/23)
+prod  own trusted 0.841 (323/384) | own all 0.722 (528/731) | old-11 trusted 0.768 (106/138) | new-6 trusted 0.882 (217/246) | fresh 0.556 (35/63) sure 0.652 (15/23)
+old   own trusted 0.823 (316/384) | own all 0.705 (515/731) | old-11 trusted 0.761 (105/138) | new-6 trusted 0.858 (211/246) | fresh 0.540 (34/63) sure 0.652 (15/23)
+all   own trusted 0.849 (326/384) | own all 0.731 (534/731) | old-11 trusted 0.768 (106/138) | new-6 trusted 0.894 (220/246) | fresh 0.556 (35/63) sure 0.652 (15/23)
+all - old: trusted per-video CI [-0.015, +0.057]
+all - prod: trusted per-video CI [-0.029, +0.052]
+prod - base: trusted per-video CI [+0.127, +0.250]
+errors (all arm, trusted): [(('lift', 'net_shot'), 7), (('long_serve', 'lift'), 6), (('clear', 'lift'), 5), (('lift', 'clear'), 3), (('long_serve', 'short_serve'), 3), (('short_serve', 'net_shot'), 3), (('smash', 'net_kill'), 2), (('smash', 'drop'), 2)]
