@@ -52,3 +52,9 @@ by > 5% on dev, test or new; near not worse by > 5%. Visual sheet on new (green 
 Fails the pre-registered rule (far jitter not >= 5% better on dev or test; new loses 3 far players with a usable direction).
 Not shipped. Flip averaging does steady the heel/toe while the foot is planted (heel wander -7 to -14%, toe-direction change
 -1 deg everywhere), so if foot direction quality becomes the goal it is worth a new pre-registered test; it doubles feet cost.
+
+## S: split-step (启动步) check, set A (2026-12-12, WIP)
+29 lower-body strips (10 fps, -0.4..+0.4 s around the opponent's hit; 14 detected, 15 not) from dev/test singles clips,
+judged blind by me before opening the key (split_check/my_labels.txt). Every one I called a split step was detected (6/6),
+but 6 detections I call plain running steps or push-offs (precision about 50% on decided cases); 7 unsure. Set B (32 strips
+from the new videos) is rendered for an independent check of any rule change; not judged yet.
