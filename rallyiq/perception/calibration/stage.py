@@ -85,3 +85,69 @@ def run(ctx: StageContext) -> CourtCalibration:
         notes = [f"segment start: {s.reason}"] + s.notes
         out.append(to_contract_segment(s.start_frame, s.end_frame, s.calibration, notes))
     return CourtCalibration(video_id=meta.video_id, segments=out)
+
+
+SNAP_NOTE = "corners snapped to the court lines of the frame"
+
+
+def _read_frame(video_path: str, frame_index: int):
+    import cv2
+
+    cap = cv2.VideoCapture(str(video_path))
+    try:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, int(frame_index)))
+        ok, img = cap.read()
+        return img if ok else None
+    finally:
+        cap.release()
+
+
+def refine_manual(cal: CourtCalibration, read_frame) -> CourtCalibration:
+    """Snap user-clicked corners to the painted lines of a frame of each segment.
+
+    The web page sends 4 rough corner clicks; ``calibrate_from_points`` with an image
+    moves them onto the visible lines (only when that improves the line fit and no
+    corner moves more than ~1% of the frame diagonal). ``read_frame(i)`` returns a
+    BGR frame or None. Segments without a readable frame, or already snapped, are
+    returned unchanged, so this is safe to run on every pipeline run.
+    """
+    import numpy as np
+
+    from .calibrate import calibrate_from_points
+
+    out = []
+    for seg in cal.segments:
+        if seg.method != "manual" or not seg.image_corners or len(seg.image_corners) != 4 or any(n.startswith(SNAP_NOTE) for n in seg.notes):
+            out.append(seg)
+            continue
+        try:
+            img = read_frame((seg.start_frame + seg.end_frame) // 2)
+        except Exception:  # noqa: BLE001 - an unreadable frame keeps the clicks as they are
+            img = None
+        if img is None:
+            out.append(seg)
+            continue
+        fc = calibrate_from_points(seg.image_corners, image=img)
+        corners = [[float(x), float(y)] for x, y in fc.to_image(list(cm.CORNERS.values()))]
+        moved = float(np.max(np.linalg.norm(np.asarray(corners) - np.asarray(seg.image_corners, float), axis=1)))
+        if moved < 0.05:
+            out.append(seg.model_copy(update={"notes": [*seg.notes, SNAP_NOTE + " (no change)"]}))
+            continue
+        names = [k.name for k in seg.keypoints] if len(seg.keypoints) == 4 else [
+            "near_left_corner", "near_right_corner", "far_right_corner", "far_left_corner"]
+        out.append(seg.model_copy(update={
+            "homography": fc.court_from_image.tolist(),
+            "image_corners": corners,
+            "keypoints": [CourtKeypoint(name=n, image=c, court=list(xy)) for n, c, xy in
+                          zip(names, corners, cm.CORNERS.values())],
+            "notes": [*seg.notes, f"{SNAP_NOTE} (corners moved up to {moved:.1f} px)"],
+        }))
+    return cal.model_copy(update={"segments": out})
+
+
+def apply_manual(cal: CourtCalibration, video_path) -> CourtCalibration:
+    """Runner hook: refine a manual calibration against the video; fall back to the clicks on any error."""
+    try:
+        return refine_manual(cal, lambda i: _read_frame(str(video_path), i))
+    except Exception:  # noqa: BLE001 - never lose a user's manual court
+        return cal
